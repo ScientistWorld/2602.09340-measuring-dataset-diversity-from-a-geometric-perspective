@@ -45,13 +45,13 @@ Given a point cloud or embedding set, the method builds a Vietoris-Rips filtrati
 
 `PLDiv(X) = 1/4 * sum_i (death_i - birth_i)^2`.
 
-For H0, all finite births are zero and the finite death times are exactly the minimum-spanning-tree edge lengths of the distance graph, so the implementation computes Euclidean pairwise distances, extracts MST lifetimes, and applies the closed form. A sparse variant computes the same H0 PLDiv expression on a k-nearest-neighbor graph as a scaled-down analogue of sparse Rips computation.
+For H0, all finite births are zero and the finite death times are exactly the minimum-spanning-tree edge lengths of the distance graph, so the implementation computes Euclidean pairwise distances, extracts MST lifetimes, and applies the closed form. The paper's epsilon sparse-Rips scalability variant is documented in the paper but is not claimed as reproduced here.
 
 ## Main Claims
 
 Benchmark primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
 
-Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability.
+Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability. This reproduction validates the axiom and curvature-regression claims; text, image, and sparse-runtime experiments remain future work.
 
 ---
 
@@ -63,16 +63,24 @@ The benchmark reports four experiment groups:
 
 - `synthetic_geometry_pairs`: fraction of eight A/B point-cloud pairs for which the metric assigns the higher score to the intended more diverse group. Higher is better. The mean directional margin and number of correct pairs are secondary metrics.
 - `toy_diversity_order`: whether four toy datasets are ranked in the expected diversity order D1 > D2 > D3 > D4. Higher `monotonic_order` and larger D1-D4 gap are better.
-- `axiomatic_properties`: numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and metric-dilation claims. Lower relative errors and collapsed-cloud score are better; positive effective-size and monotonic scaling indicators should be 1.
+- `axiomatic_properties`: numerical checks for minimum-on-collapse, permutation invariance, duplicate-point invariance, and metric-dilation behavior. Lower relative errors and collapsed-cloud score are better; positive effective-size and monotonic scaling indicators should be 1.
 - `curvature_regression`: mean squared error, R2, and Pearson correlation from predicting curvature labels using a scalar diversity score with an RBF-kernel SVR and 5-fold cross-validation. Lower MSE is better; higher R2 and Pearson are better.
 
 ## Baselines and Targets
 
-Reference targets are copied into `scoring/reference.json` from the paper's reported synthetic, toy, and curvature tables. Baselines include Vendi Score, DCScore, and MagArea variants. A strong method should match the paper's perfect pair consistency on synthetic geometry and improve over the listed baselines on curvature MSE.
+Reference targets are copied into `scoring/reference.json` from the source study's reported synthetic, toy, and curvature tables. Baselines include common reference-free diversity metrics. A strong method should achieve perfect or near-perfect pair consistency on synthetic geometry and improve over the listed baselines on curvature MSE.
 
 ## Evaluation Protocol
 
-Run a candidate method to write artifact files under `outputs/`, then run `bash scripts/evaluate.sh`. The evaluator reads those artifacts and writes `scoring/scores.json`. The curvature task uses deterministic 5-fold cross-validation with seed 2026. Evaluation code must not import candidate method code.
+Run a candidate method to write artifact files under `outputs/<method_name>/results.json`, then run `bash scripts/evaluate.sh`. The evaluator reads those artifacts and writes `scoring/scores.json`. The curvature task uses deterministic 5-fold cross-validation with seed 2026. Evaluation code must not import candidate method code.
+
+Each candidate artifact should contain:
+
+- `method`: method identifier used as the score key.
+- `synthetic_pair_scores`: mapping from pair name to `A` and `B` scalar diversity scores.
+- `toy_diversity_scores`: mapping from `D1` through `D4` to scalar diversity scores.
+- `axiom_checks`: scalar scores for `base`, `permuted`, `with_duplicate`, `identical`, `scaled`, and `scale_factor`.
+- `curvature`: object with `labels` and scalar diversity `scores` arrays of the same length.
 
 ---
 
@@ -236,6 +244,45 @@ Run a candidate method to write artifact files under `outputs/`, then run `bash 
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-12 03:36] - secondary_claims
+- Implemented and scored H0 PLDiv on synthetic geometry pairs, toy diversity ordering, and a curvature-regression substitute using the paper's SVR protocol.
+- Added numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and quadratic scaling claims.
+- Packaged reusable scripts, evaluator, scoring targets, and environment files.
+
+### [2026-06-12 04:05] - core_claim_plus
+- Continuation audit found the implementation and evaluator separation are sound.
+- Reset active milestone to `core_claim_plus` while a CPU container job regenerates stale scores with the newly added effective-size axiom metrics.
+
+### [2026-06-12 03:42] - secondary_claims
+- CPU container verification job `599284ce-f18` completed successfully with exit code 0.
+- Regenerated PLDiv, baseline, and evaluator artifacts; structural checks passed and follow-up validation now keeps official scores limited to the reproduced paper method.
+- Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 9 total (8 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 04:29] - secondary_claims
+- CPU container verification job `ad1c4603-906` completed successfully with exit code 0.
+- The packaged environment regenerated outputs, train/test scores, and `validate.py --compare` reported all scoring and structure checks passed.
+- Final verification is complete at `secondary_claims`.
+
+### [2026-06-12 04:25] - secondary_claims
+- Final verification cleanup checked scoring validation, import separation, train/test wiring, method-agnostic documentation, and reusable evaluation scripts.
+- Made the evaluator enumerate arbitrary candidate artifacts and cleaned from-scratch-visible wording so it no longer leaks method-specific terminology.
+- Kept the milestone at `secondary_claims` and submitted a CPU container verification job for the updated evaluator.
+
+### [2026-06-12 04:19] - secondary_claims
+- Audited scoring integrity and removed the kNN-MST approximation from official sparse-PLDiv claims because it is not the paper's epsilon sparse-Rips method.
+- Kept the milestone based on exact H0 PLDiv, synthetic/toy geometry results, curvature-regression reproduction, and axiom checks.
+- Submitted a CPU container verification job to regenerate scores with the cleaned exact-PLDiv-only scoring schema.
 
 ### [2026-06-12 03:36] - secondary_claims
 - Implemented and scored H0 PLDiv on synthetic geometry pairs, toy diversity ordering, and a curvature-regression substitute using the paper's SVR protocol.
