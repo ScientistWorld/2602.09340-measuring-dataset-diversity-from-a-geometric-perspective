@@ -157,6 +157,30 @@ Run a candidate method to write artifact files under `outputs/`, then run `bash 
 
 </details>
 
+### Iteration 4: gpt-5.5 (designer_stage_1)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 03:36] - secondary_claims
+- Implemented and scored H0 PLDiv on synthetic geometry pairs, toy diversity ordering, and a curvature-regression substitute using the paper's SVR protocol.
+- Added numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and quadratic scaling claims.
+- Packaged reusable scripts, evaluator, scoring targets, and environment files.
+
+### [2026-06-12 04:05] - core_claim_plus
+- Continuation audit found the implementation and evaluator separation are sound.
+- Reset active milestone to `core_claim_plus` while a CPU container job regenerates stale scores with the newly added effective-size axiom metrics.
+
+### [2026-06-12 03:42] - secondary_claims
+- CPU container verification job `599284ce-f18` completed successfully with exit code 0.
+- Regenerated PLDiv, baseline, and evaluator artifacts; structural checks passed and follow-up validation now keeps official scores limited to the reproduced paper method.
+- Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
+
+</details>
+
 
 ---
 
