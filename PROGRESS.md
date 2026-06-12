@@ -24,6 +24,7 @@
 
 ## Issues
 
+- Continuation audit found `scoring/scores.json` was stale after adding effective-size axiom metrics; a CPU container verification job is submitted to regenerate method, baseline, and scoring artifacts.
 - The exact Turkes et al. curvature dataset is not bundled with the paper, so this reproduction uses a tracked procedural curvature substitute.
 - Fixed a NumPy 2.x compatibility bug in the MagArea baseline by switching to `np.trapezoid`.
 - Tightened the procedural toy and hole/filled generators after the partial PLDiv artifact showed ambiguous ordering in those two cases.

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -9,5 +9,9 @@
 - Added numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and quadratic scaling claims.
 - Packaged reusable scripts, evaluator, scoring targets, and environment files.
 
+### [2026-06-12 04:05] - core_claim_plus
+- Continuation audit found the implementation and evaluator separation are sound.
+- Reset active milestone to `core_claim_plus` while a CPU container job regenerates stale scores with the newly added effective-size axiom metrics.
+
 ## Stop Justification
-- Current packaged reproduction reaches `secondary_claims`; text, image, and large-scale runtime experiments remain out of scope for this submission.
+- Pending verification job should restore `secondary_claims` once `scores.json` includes the effective-size axiom metrics and baseline scores.

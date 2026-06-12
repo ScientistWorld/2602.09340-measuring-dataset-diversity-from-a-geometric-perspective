@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: secondary_claims
-notes: "CPU container verification: rerun PLDiv, baselines, evaluator with effective-size axiom metrics, and validate comparison."
+milestone: core_claim_plus
+notes: "Continuation audit found stale scores after adding effective-size axiom metrics. CPU container job reruns PLDiv, baselines, evaluator, and validate.py --compare."
