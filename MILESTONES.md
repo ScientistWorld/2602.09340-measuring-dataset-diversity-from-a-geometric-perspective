@@ -24,4 +24,4 @@
 - Final CPU container job passed `validate.py --compare` with PLDiv scoring 8/8 synthetic pairs, exact toy ordering, near-zero axiom errors, and curvature MSE 0.0249.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: core geometric claims and one secondary theoretical claim are reproduced and packaged. Text, image, and large-scale runtime experiments remain out of scope for this lightweight environment.
+- Completed at milestone `secondary_claims`.
