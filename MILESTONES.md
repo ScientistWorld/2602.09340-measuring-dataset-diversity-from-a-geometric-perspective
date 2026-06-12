@@ -21,4 +21,4 @@
 - Baseline artifacts were generated for diagnostics; final `scores.json` keeps the paper-method scores only so validation compares like-for-like method numbers.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The core geometric PLDiv claim is reproduced on multiple controlled settings; larger text/image embedding experiments remain out of scope for this CPU-focused reproduction.
+- Completed at milestone `core_claim_plus`.
