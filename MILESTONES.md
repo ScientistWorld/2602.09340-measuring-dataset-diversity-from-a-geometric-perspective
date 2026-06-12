@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 04:37] - secondary_claims
+- Completed final verification audit for gym readiness.
+- Removed generated `jobs/` and `trajectory/` artifacts from git tracking while preserving reusable source, data, evaluation, and scoring files.
+- Revalidated the workspace with `python validate.py --compare`; the milestone remains `secondary_claims`.
+
 ### [2026-06-12 04:33] - secondary_claims
 - Re-audited the completed workspace with two delegated checks covering method integrity and evaluation/scoring separation.
 - Confirmed exact H0 PLDiv is implemented via MST lifetimes and the closed-form persistence-landscape area, while non-paper kNN approximation is excluded from official claims.
