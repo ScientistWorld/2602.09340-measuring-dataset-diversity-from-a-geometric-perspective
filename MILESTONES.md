@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -18,5 +18,10 @@
 - Reproduced the paper's curvature-regression protocol on a tracked procedural substitute with PLDiv MSE 0.0249, R2 0.9818, and Pearson 0.9915.
 - Packaged reusable baseline, method, evaluation, scoring, download, and reproduction scripts with `eval/` separated from `method/`.
 
+### [2026-06-12 03:33] - secondary_claims
+- Added and validated the paper's axiomatic-property checks for permutation symmetry, twin invariance, and metric scaling.
+- Fixed H0 duplicate handling so zero-distance duplicate points contribute zero-death merges, preserving the twin property.
+- Final CPU container job passed `validate.py --compare` with PLDiv scoring 8/8 synthetic pairs, exact toy ordering, near-zero axiom errors, and curvature MSE 0.0249.
+
 ## Stop Justification
-- Not stopped; submitting a CPU compute job to rerun and validate the packaged reproduction.
+- Stopping at `secondary_claims`: core geometric claims and one secondary theoretical claim are reproduced and packaged. Text, image, and large-scale runtime experiments remain out of scope for this lightweight environment.

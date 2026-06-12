@@ -14,12 +14,13 @@
 - First CPU smoke test failed before evaluation because NumPy 2.x removed `np.trapz`; the method artifact was produced successfully.
 - Second CPU smoke test succeeded. PLDiv matched the paper's synthetic geometry target with 8/8 correct pairs and matched the toy diversity ordering, but the first procedural curvature substitute produced weak PLDiv curvature regression (`mse` 1.89, Pearson 0.13), so it does not yet support the full geometry-awareness target.
 - Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Sparse PLDiv produced the same scores on this small benchmark. Baseline artifacts are generated for diagnostic comparison, but final `scores.json` reports only the reproduced PLDiv methods because the procedural substitute changes baseline scales relative to the paper tables.
-- Continuing work adds a secondary-claim axiom experiment. It is ready for a CPU compute rerun and will be reflected in `scores.json` after `scripts/run.sh` completes.
+- Final expanded CPU run succeeded after fixing duplicate handling. PLDiv satisfies the axiom checks with numerical-zero permutation and twin errors (`1.23e-16` each), exact quadratic scaling error 0.0, and `scale_monotonic` 1.0.
 
 ## Remaining
 
 - Text embedding, image embedding, and large-scale runtime experiments from the paper are not reproduced.
 - The exact external curvature dataset is not included; this environment uses a tracked procedural substitute with the same regression protocol.
+- The final milestone is `secondary_claims`; reaching `majority` would require adding the paper's text embedding, image embedding, or large-scale runtime evaluations.
 
 ## Issues
 
