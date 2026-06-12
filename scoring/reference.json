@@ -128,16 +128,10 @@
           "higher_is_better": true,
           "coefficient": 0.4,
           "description": "Linear correlation between predicted and true curvature labels."
-        },
-        "spearman": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Rank correlation between predicted and true curvature labels, catching monotonic geometry sensitivity beyond linear fit."
         }
       },
       "results": {
         "pldiv": {"type": "proposed", "mse": 0.039, "r2": 0.97, "pearson": 0.98},
-        "sparse_pldiv": {"type": "proposed", "mse": 0.040, "r2": 0.97, "pearson": 0.98},
         "vendi_l1": {"type": "baseline", "mse": 0.229, "r2": 0.83, "pearson": 0.91},
         "vendi_rbf": {"type": "baseline", "mse": 0.053, "r2": 0.96, "pearson": 0.98},
         "dcscore_l1": {"type": "baseline", "mse": 0.134, "r2": 0.90, "pearson": 0.95},

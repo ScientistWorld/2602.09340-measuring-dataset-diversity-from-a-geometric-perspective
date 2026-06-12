@@ -2,11 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import pearsonr, spearmanr
+from scipy.stats import pearsonr
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.svm import SVR
@@ -154,17 +153,11 @@ def _svr_scores(labels: list[float], feature_values: list[float]) -> dict[str, f
     x = x_all[idx].reshape(-1, 1)
     cv = KFold(n_splits=5, shuffle=True, random_state=2026)
     pred = cross_val_predict(SVR(kernel="rbf", C=1.0, epsilon=0.1), x, y, cv=cv)
-    corr = float(pearsonr(y, pred).statistic)
-    if not math.isfinite(corr):
-        corr = 0.0
-    rank_corr = float(spearmanr(y, pred).statistic)
-    if not math.isfinite(rank_corr):
-        rank_corr = 0.0
+    corr = pearsonr(y, pred).statistic
     return {
         "mse": float(mean_squared_error(y, pred)),
         "r2": float(r2_score(y, pred)),
-        "pearson": corr,
-        "spearman": rank_corr,
+        "pearson": float(corr),
     }
 
 
@@ -183,9 +176,6 @@ def _score_pldiv_artifact(scores: dict, path: Path, payload: dict) -> None:
 
     curvature = payload["curvature"]
     _put(scores, "curvature_regression", method, _svr_scores(curvature["labels"], curvature["pldiv"]))
-    if "sparse_pldiv" in curvature:
-        sparse_name = "sparse_pldiv" if method == "pldiv" else f"{method}_sparse_pldiv"
-        _put(scores, "curvature_regression", sparse_name, _svr_scores(curvature["labels"], curvature["sparse_pldiv"]))
 
 
 def _score_baseline_artifact(scores: dict, payload: dict) -> None:

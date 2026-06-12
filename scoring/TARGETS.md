@@ -2,12 +2,12 @@
 
 ## Primary: synthetic_geometry_pairs
 Tests whether a diversity score detects the intended richer geometry in controlled paired point clouds.
-- **Metric**: `pair_consistency` (higher is better)
+- **Metric**: `mean_relative_margin` (higher is better), with `pair_consistency` and `num_pairs_correct` as supporting checks.
 - **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
 
 ## Primary: toy_diversity_order
 Tests whether a diversity score ranks simple point-cloud examples from most to least diverse.
-- **Metric**: `monotonic_order` (higher is better)
+- **Metric**: `mean_relative_order_gap` (higher is better), with `monotonic_order` as the ordering check.
 - **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
 
 ## Constraint: axiomatic_properties

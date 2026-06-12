@@ -127,7 +127,6 @@ def main() -> None:
         scores["experiments"]["curvature_regression"] = {
             "results": {
                 "pldiv": _svr_scores(curv["labels"], curv["pldiv"]),
-                "sparse_pldiv": _svr_scores(curv["labels"], curv["sparse_pldiv"]),
             }
         }
 

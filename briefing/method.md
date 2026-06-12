@@ -10,10 +10,10 @@ Given a point cloud or embedding set, the method builds a Vietoris-Rips filtrati
 
 `PLDiv(X) = 1/4 * sum_i (death_i - birth_i)^2`.
 
-For H0, all finite births are zero and the finite death times are exactly the minimum-spanning-tree edge lengths of the distance graph, so the implementation computes Euclidean pairwise distances, extracts MST lifetimes, and applies the closed form. A sparse variant computes the same H0 PLDiv expression on a k-nearest-neighbor graph as a scaled-down analogue of sparse Rips computation.
+For H0, all finite births are zero and the finite death times are exactly the minimum-spanning-tree edge lengths of the distance graph, so the implementation computes Euclidean pairwise distances, extracts MST lifetimes, and applies the closed form. The paper's epsilon sparse-Rips scalability variant is documented in the paper but is not claimed as reproduced here.
 
 ## Main Claims
 
 Benchmark primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
 
-Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability.
+Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability. This reproduction validates the axiom and curvature-regression claims; text, image, and sparse-runtime experiments remain future work.

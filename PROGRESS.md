@@ -13,15 +13,15 @@
 - Paper reference numbers are in `scoring/reference.json`.
 - First CPU smoke test failed before evaluation because NumPy 2.x removed `np.trapz`; the method artifact was produced successfully.
 - Second CPU smoke test succeeded. PLDiv matched the paper's synthetic geometry target with 8/8 correct pairs and matched the toy diversity ordering, but the first procedural curvature substitute produced weak PLDiv curvature regression (`mse` 1.89, Pearson 0.13), so it does not yet support the full geometry-awareness target.
-- Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Sparse PLDiv produced the same scores on this small benchmark. Baseline artifacts can be generated for diagnostics, but official `scoring/scores.json` reports only the paper method so strict paper-consistency checks compare like with like.
+- Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Baseline artifacts can be generated for diagnostics, but official `scoring/scores.json` reports only the reproduced exact PLDiv method so strict paper-consistency checks compare like with like.
 - Final expanded CPU run succeeded after fixing duplicate handling. PLDiv satisfies the axiom checks with numerical-zero permutation and twin errors (`1.23e-16` each), exact quadratic scaling error 0.0, collapsed-cloud score 0.0, positive effective-size check 1.0, and `scale_monotonic` 1.0.
 - Continuation verification job `599284ce-f18` reran `scripts/run.sh` inside the container with 0 GPUs, regenerated PLDiv and baseline artifacts, wrote `scoring/scores.json`, and passed the structural checks in `python validate.py --compare`.
 
 ## Remaining
 
-- Text embedding, image embedding, and large-scale runtime experiments from the paper are not reproduced.
+- Text embedding, image embedding, sparse-Rips scalability, and large-scale runtime experiments from the paper are not reproduced.
 - The exact external curvature dataset is not included; this environment uses a tracked procedural substitute with the same regression protocol.
-- The final milestone is `secondary_claims`; reaching `majority` would require adding the paper's text embedding, image embedding, or large-scale runtime evaluations.
+- The final milestone is `secondary_claims`; reaching `majority` would require adding the paper's text embedding, image embedding, sparse-Rips scalability, or large-scale runtime evaluations.
 
 ## Issues
 

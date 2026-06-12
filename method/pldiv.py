@@ -85,12 +85,12 @@ def pldiv(points: np.ndarray) -> float:
     return pldiv_from_distance_matrix(pairwise_distances(points))
 
 
-def sparse_pldiv(points: np.ndarray, k_neighbors: int = 12) -> float:
-    """Approximate PLDiv by computing an MST on a k-nearest-neighbor graph.
+def knn_mst_pldiv(points: np.ndarray, k_neighbors: int = 12) -> float:
+    """Diagnostic kNN-MST approximation of H0 PLDiv.
 
-    The paper's sparse Rips variant prunes the graph before H0 persistence.
-    This implementation keeps the same computation family for scalable tests:
-    it builds a symmetric kNN graph and computes an MST over available edges.
+    This is not the paper's sparse Rips construction, which uses an epsilon
+    sparse Rips filtration. It is kept as an internal scalability diagnostic
+    and is deliberately not reported as a reproduced paper result.
     """
 
     distances = pairwise_distances(points)

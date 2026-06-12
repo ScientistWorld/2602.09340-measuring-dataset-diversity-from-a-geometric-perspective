@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from data.synthetic_generators import curvature_cases, synthetic_pair_cases, toy_diversity_cases
-from method.pldiv import pldiv, sparse_pldiv
+from method.pldiv import pldiv
 
 
 def main() -> None:
@@ -46,11 +46,9 @@ def main() -> None:
 
     clouds, labels = curvature_cases(seed=args.seed, n_clouds=args.curvature_clouds, n_points=120)
     curvature_values = np.asarray([pldiv(cloud) for cloud in clouds], dtype=float)
-    sparse_values = np.asarray([sparse_pldiv(cloud, k_neighbors=10) for cloud in clouds], dtype=float)
     results["curvature"] = {
         "labels": labels.tolist(),
         "pldiv": curvature_values.tolist(),
-        "sparse_pldiv": sparse_values.tolist(),
     }
 
     out = Path(args.out)

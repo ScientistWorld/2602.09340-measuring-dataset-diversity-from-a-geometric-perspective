@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 04:19] - secondary_claims
+- Audited scoring integrity and removed the kNN-MST approximation from official sparse-PLDiv claims because it is not the paper's epsilon sparse-Rips method.
+- Kept the milestone based on exact H0 PLDiv, synthetic/toy geometry results, curvature-regression reproduction, and axiom checks.
+- Submitted a CPU container verification job to regenerate scores with the cleaned exact-PLDiv-only scoring schema.
+
 ### [2026-06-12 03:36] - secondary_claims
 - Implemented and scored H0 PLDiv on synthetic geometry pairs, toy diversity ordering, and a curvature-regression substitute using the paper's SVR protocol.
 - Added numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and quadratic scaling claims.
