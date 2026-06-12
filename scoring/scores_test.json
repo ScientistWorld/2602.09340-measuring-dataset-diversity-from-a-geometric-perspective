@@ -58,7 +58,7 @@
         "pldiv": {
           "collapse_minimum_score": 0.0,
           "effective_size_positive": 1.0,
-          "permutation_relative_error": 1.2305258428106856e-16,
+          "permutation_relative_error": 0.0,
           "twin_relative_error": 1.2305258428106856e-16,
           "scale_quadratic_relative_error": 0.0,
           "scale_monotonic": 1.0
