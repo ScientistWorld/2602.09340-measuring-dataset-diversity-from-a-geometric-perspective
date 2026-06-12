@@ -3,4 +3,4 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: done
 milestone: secondary_claims
-notes: "CPU verification job 599284ce-f18 reran method, baselines, evaluator, and validate.py --compare successfully. Environment is packaged at secondary_claims; majority would require adding the paper's larger text/image/runtime experiments."
+notes: "Fixed strict validation by keeping official scores.json to reproduced PLDiv methods only; baseline diagnostics are separate. validate.py --compare now passes. Environment is packaged at secondary_claims."

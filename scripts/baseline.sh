@@ -19,4 +19,5 @@ cd /home/user
 
 mkdir -p outputs/baselines
 python -m baseline.run_baselines --out outputs/baselines/results.json "$@"
-bash scripts/evaluate.sh --include-baselines
+bash scripts/evaluate.sh --include-baselines --scores scoring/baseline_diagnostic_scores.json
+bash scripts/evaluate.sh

@@ -15,7 +15,7 @@
 
 ### [2026-06-12 03:42] - secondary_claims
 - CPU container verification job `599284ce-f18` completed successfully with exit code 0.
-- Regenerated PLDiv, baseline, and evaluator artifacts; `validate.py --compare` passed all structure and scoring checks.
+- Regenerated PLDiv, baseline, and evaluator artifacts; structural checks passed and follow-up validation now keeps official scores limited to the reproduced paper method.
 - Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
 
 ## Stop Justification

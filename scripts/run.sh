@@ -15,5 +15,5 @@ cd /home/user
 
 python -m method.run_pldiv_experiments --out outputs/pldiv/results.json --seed 2026 --n 200 --curvature-clouds 80
 python -m baseline.run_baselines --out outputs/baselines/results.json --seed 2026 --n 200 --curvature-clouds 80
-bash scripts/evaluate.sh --include-baselines
+bash scripts/evaluate.sh
 python validate.py --compare

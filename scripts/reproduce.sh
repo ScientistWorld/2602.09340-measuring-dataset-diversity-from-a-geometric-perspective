@@ -20,4 +20,4 @@ cd /home/user
 
 bash scripts/baseline.sh
 bash scripts/method.sh
-bash scripts/evaluate.sh --include-baselines
+bash scripts/evaluate.sh
