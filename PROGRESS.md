@@ -13,14 +13,14 @@
 - Paper reference numbers are in `scoring/reference.json`.
 - First CPU smoke test failed before evaluation because NumPy 2.x removed `np.trapz`; the method artifact was produced successfully.
 - Second CPU smoke test succeeded. PLDiv matched the paper's synthetic geometry target with 8/8 correct pairs and matched the toy diversity ordering, but the first procedural curvature substitute produced weak PLDiv curvature regression (`mse` 1.89, Pearson 0.13), so it does not yet support the full geometry-awareness target.
-- Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Sparse PLDiv produced the same scores on this small benchmark. Baseline artifacts are generated for diagnostic comparison, but final `scores.json` reports only the reproduced PLDiv methods because the procedural substitute changes baseline scales relative to the paper tables.
-- Final expanded CPU run succeeded after fixing duplicate handling. PLDiv satisfies the axiom checks with numerical-zero permutation and twin errors (`1.23e-16` each), exact quadratic scaling error 0.0, and `scale_monotonic` 1.0.
+- Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Sparse PLDiv produced the same scores on this small benchmark. Baseline artifacts are generated and the submitted verification run scores them through the same evaluator for comparison.
+- Final expanded CPU run succeeded after fixing duplicate handling. PLDiv satisfies the axiom checks with numerical-zero permutation and twin errors (`1.23e-16` each), exact quadratic scaling error 0.0, collapsed-cloud score 0.0, positive effective-size check 1.0, and `scale_monotonic` 1.0.
 
 ## Remaining
 
 - Text embedding, image embedding, and large-scale runtime experiments from the paper are not reproduced.
 - The exact external curvature dataset is not included; this environment uses a tracked procedural substitute with the same regression protocol.
-- The final milestone is `secondary_claims`; reaching `majority` would require adding the paper's text embedding, image embedding, or large-scale runtime evaluations.
+- The current milestone is `secondary_claims`; reaching `majority` would require adding the paper's text embedding, image embedding, or large-scale runtime evaluations.
 
 ## Issues
 
@@ -28,7 +28,7 @@
 - Fixed a NumPy 2.x compatibility bug in the MagArea baseline by switching to `np.trapezoid`.
 - Tightened the procedural toy and hole/filled generators after the partial PLDiv artifact showed ambiguous ordering in those two cases.
 - Revised the curvature generator so labels control both curvature family and metric scale, matching the paper's motivation that curvature changes available metric volume.
-- The final scoring contract omits baseline methods from `scores.json` to avoid invalid paper-number consistency checks on substitute-data baseline scales; baseline raw outputs remain under ignored `outputs/baselines/` after reproduction runs.
+- Baseline methods are scored when `scripts/baseline.sh`, `scripts/reproduce.sh`, or `scripts/run.sh` invoke the evaluator with `--include-baselines`; baseline raw outputs remain under ignored `outputs/baselines/` after reproduction runs.
 - Added the axiom experiment as a secondary claim because it is one of the paper's theoretical properties and can be validated without external data.
 - The first axiom job exposed a small duplicate/twin invariance error (`twin_relative_error` about 0.0017). The cause was SciPy's sparse MST dropping zero-weight duplicate edges. Fixed H0 lifetime extraction to use a dense Kruskal path when zero off-diagonal distances are present, preserving zero-death duplicate merges.
 

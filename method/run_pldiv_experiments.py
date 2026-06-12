@@ -32,12 +32,14 @@ def main() -> None:
     base_points = axiom_rng.normal(0.0, 1.0, size=(args.n, 3))
     permuted_points = base_points[axiom_rng.permutation(base_points.shape[0])]
     duplicated_points = np.vstack([base_points, base_points[0:1]])
+    identical_points = np.zeros_like(base_points)
     scale_factor = 2.0
     base_value = pldiv(base_points)
     results["axiom_checks"] = {
         "base": base_value,
         "permuted": pldiv(permuted_points),
         "with_duplicate": pldiv(duplicated_points),
+        "identical": pldiv(identical_points),
         "scaled": pldiv(scale_factor * base_points),
         "scale_factor": scale_factor,
     }

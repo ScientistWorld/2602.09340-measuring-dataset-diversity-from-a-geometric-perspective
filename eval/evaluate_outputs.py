@@ -100,6 +100,8 @@ def main() -> None:
         scores["experiments"]["axiomatic_properties"] = {
             "results": {
                 "pldiv": {
+                    "collapse_minimum_score": abs(float(axiom["identical"])),
+                    "effective_size_positive": float(base > float(axiom["identical"])),
                     "permutation_relative_error": abs(float(axiom["permuted"]) - base) / denom,
                     "twin_relative_error": abs(float(axiom["with_duplicate"]) - base) / denom,
                     "scale_quadratic_relative_error": abs(float(axiom["scaled"]) - expected_scaled) / scaled_denom,

@@ -19,4 +19,4 @@ cd /home/user
 
 mkdir -p outputs/baselines
 python -m baseline.run_baselines --out outputs/baselines/results.json "$@"
-bash scripts/evaluate.sh
+bash scripts/evaluate.sh --include-baselines

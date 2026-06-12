@@ -14,6 +14,6 @@ For H0, all finite births are zero and the finite death times are exactly the mi
 
 ## Main Claims
 
-Primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
+Benchmark primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
 
 Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability.

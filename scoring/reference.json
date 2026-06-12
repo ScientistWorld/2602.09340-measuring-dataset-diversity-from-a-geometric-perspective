@@ -36,6 +36,8 @@
       "weight": 0.15,
       "primary_metric": "permutation_relative_error",
       "metrics": {
+        "collapse_minimum_score": {"higher_is_better": false, "coefficient": -1.0},
+        "effective_size_positive": {"higher_is_better": true, "coefficient": 0.5},
         "permutation_relative_error": {"higher_is_better": false, "coefficient": -1.0},
         "twin_relative_error": {"higher_is_better": false, "coefficient": -1.0},
         "scale_quadratic_relative_error": {"higher_is_better": false, "coefficient": -1.0},
@@ -44,6 +46,8 @@
       "results": {
         "pldiv": {
           "type": "proposed",
+          "collapse_minimum_score": 0.0,
+          "effective_size_positive": 1.0,
           "permutation_relative_error": 0.0,
           "twin_relative_error": 0.0,
           "scale_quadratic_relative_error": 0.0,
