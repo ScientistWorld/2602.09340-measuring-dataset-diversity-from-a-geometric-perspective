@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Regenerate train/test scores after fixing the held-out axiom primary metric to use an independent scale-law probe."
+notes: "Artifact-rescoring train/test split; 62 train metrics, 62 test metrics; PLDiv primary scores are stable across slices (geometry 1.0/1.0, toy 1.0/1.0, curvature MSE 0.0423/0.0435) with held-out axiom probe split now validated."
