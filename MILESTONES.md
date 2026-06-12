@@ -19,4 +19,4 @@
 - Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
 
 ## Stop Justification
-- Stopping at `secondary_claims` because the reusable environment is packaged and verified, while reaching `majority` would require adding the paper's larger text, image, or runtime experiments.
+- Completed at milestone `secondary_claims`.

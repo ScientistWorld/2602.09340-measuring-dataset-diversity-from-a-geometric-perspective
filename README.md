@@ -49,7 +49,7 @@ For H0, all finite births are zero and the finite death times are exactly the mi
 
 ## Main Claims
 
-Primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
+Benchmark primary claim: PLDiv captures geometric and topological structural diversity better than existing diversity metrics on controlled synthetic point clouds and curvature-labeled point clouds.
 
 Secondary claims: PLDiv satisfies core diversity axioms, is interpretable through persistence lifetimes, works across text and image embeddings, and can be approximated with sparse filtrations for improved scalability.
 
@@ -59,10 +59,11 @@ Secondary claims: PLDiv satisfies core diversity axioms, is interpretable throug
 
 ## Metrics
 
-The benchmark reports three experiment groups:
+The benchmark reports four experiment groups:
 
 - `synthetic_geometry_pairs`: fraction of eight A/B point-cloud pairs for which the metric assigns the higher score to the intended more diverse group. Higher is better. The mean directional margin and number of correct pairs are secondary metrics.
 - `toy_diversity_order`: whether four toy datasets are ranked in the expected diversity order D1 > D2 > D3 > D4. Higher `monotonic_order` and larger D1-D4 gap are better.
+- `axiomatic_properties`: numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and metric-dilation claims. Lower relative errors and collapsed-cloud score are better; positive effective-size and monotonic scaling indicators should be 1.
 - `curvature_regression`: mean squared error, R2, and Pearson correlation from predicting curvature labels using a scalar diversity score with an RBF-kernel SVR and 5-fold cross-validation. Lower MSE is better; higher R2 and Pearson are better.
 
 ## Baselines and Targets
@@ -132,12 +133,36 @@ Run a candidate method to write artifact files under `outputs/`, then run `bash 
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-12 03:36] - secondary_claims
+- Implemented and scored H0 PLDiv on synthetic geometry pairs, toy diversity ordering, and a curvature-regression substitute using the paper's SVR protocol.
+- Added numerical checks for the paper's effective-size, permutation symmetry, twin invariance, and quadratic scaling claims.
+- Packaged reusable scripts, evaluator, scoring targets, and environment files.
+
+### [2026-06-12 04:05] - core_claim_plus
+- Continuation audit found the implementation and evaluator separation are sound.
+- Reset active milestone to `core_claim_plus` while a CPU container job regenerates stale scores with the newly added effective-size axiom metrics.
+
+### [2026-06-12 03:42] - secondary_claims
+- CPU container verification job `599284ce-f18` completed successfully with exit code 0.
+- Regenerated PLDiv, baseline, and evaluator artifacts; `validate.py --compare` passed all structure and scoring checks.
+- Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.
