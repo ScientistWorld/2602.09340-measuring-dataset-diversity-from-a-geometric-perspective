@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: none
-notes: "CPU smoke test: run PLDiv method, baseline diversity metrics, evaluation, and validate score comparison."
+notes: "Retry CPU smoke test after fixing NumPy 2.x MagArea compatibility and synthetic ordering."
