@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -13,5 +13,10 @@
 - Continuation audit found the implementation and evaluator separation are sound.
 - Reset active milestone to `core_claim_plus` while a CPU container job regenerates stale scores with the newly added effective-size axiom metrics.
 
+### [2026-06-12 03:42] - secondary_claims
+- CPU container verification job `599284ce-f18` completed successfully with exit code 0.
+- Regenerated PLDiv, baseline, and evaluator artifacts; `validate.py --compare` passed all structure and scoring checks.
+- Restored `secondary_claims`: PLDiv supports the synthetic/toy core claim, curvature-regression claim, and effective-size/invariance/scaling axiom checks.
+
 ## Stop Justification
-- Pending verification job should restore `secondary_claims` once `scores.json` includes the effective-size axiom metrics and baseline scores.
+- Stopping at `secondary_claims` because the reusable environment is packaged and verified, while reaching `majority` would require adding the paper's larger text, image, or runtime experiments.

@@ -32,7 +32,7 @@
       }
     },
     "axiomatic_properties": {
-      "description": "Core diversity axioms discussed in Section 4.2: permutation symmetry, twin invariance, and monotonic quadratic scaling under metric dilation.",
+      "description": "Core diversity axioms discussed in Section 4.2: minimum on collapsed data, positive effective-size behavior, permutation symmetry, twin invariance, and monotonic quadratic scaling under metric dilation.",
       "weight": 0.15,
       "primary_metric": "permutation_relative_error",
       "metrics": {
