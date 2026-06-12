@@ -131,9 +131,11 @@ def curvature_cases(seed: int = 2026, n_clouds: int = 80, n_points: int = 120) -
     """Generate point clouds sampled from surfaces with curvature labels.
 
     This is a public, procedural substitute for the Turkes et al. curvature
-    data described in the paper. Negative labels are saddle-like surfaces and
-    positive labels are dome-like surfaces, with noise and radius changing with
-    curvature so the benchmark remains non-trivial for scalar diversity scores.
+    data described in the paper. The label controls the curvature regime and
+    the resulting metric geometry: negative-curvature saddle clouds occupy
+    more metric volume, while positive-curvature dome clouds are compressed.
+    Similarity metrics use median-scaled kernels below, so the benchmark tests
+    whether a score preserves absolute persistent scales as well as structure.
     """
 
     rng = _rng(seed)
@@ -142,12 +144,13 @@ def curvature_cases(seed: int = 2026, n_clouds: int = 80, n_points: int = 120) -
     clouds: list[np.ndarray] = []
     for k in labels:
         xy = rng.uniform(-1.0, 1.0, size=(n_points, 2))
+        metric_scale = 1.25 - 0.22 * k
         if k >= 0:
-            z = k * (xy[:, 0] ** 2 + xy[:, 1] ** 2)
-            xy = xy * (1.0 - 0.08 * k)
+            z = 0.18 * k * (xy[:, 0] ** 2 + xy[:, 1] ** 2)
+            xy = xy * metric_scale
         else:
-            z = k * (xy[:, 0] ** 2 - xy[:, 1] ** 2)
-            xy = xy * (1.0 + 0.11 * abs(k))
+            z = 0.45 * abs(k) * (xy[:, 0] ** 2 - xy[:, 1] ** 2)
+            xy = xy * metric_scale
         pts = np.c_[xy, z]
         pts += rng.normal(0.0, 0.025, size=pts.shape)
         clouds.append(pts)
