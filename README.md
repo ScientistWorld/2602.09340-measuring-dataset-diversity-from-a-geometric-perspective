@@ -108,7 +108,7 @@ Run a candidate method to write artifact files under `outputs/`, then run `bash 
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `core_claim`.
