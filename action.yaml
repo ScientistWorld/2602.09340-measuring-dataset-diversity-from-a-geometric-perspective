@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Deterministic 50/50-style split: 4 train and 4 test geometry pairs, even/odd curvature clouds, split toy-order checks, shared axiom constraints; train/test scripts written, scores produced later."
