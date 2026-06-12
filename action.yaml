@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU reproduction rerun after revising procedural curvature substitute; expect synthetic targets to remain correct and curvature regression to improve."
+milestone: core_claim_plus
+notes: "Reproduced PLDiv core geometric claim on synthetic geometry pairs, toy ordering, and curvature regression; final validation passed."
