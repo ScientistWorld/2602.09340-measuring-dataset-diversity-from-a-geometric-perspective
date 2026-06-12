@@ -79,7 +79,7 @@
         "permutation_relative_error": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Relative score change after permuting the same point cloud, testing ordering symmetry."
+          "description": "Relative error for the slice's primary axiom probe: permutation symmetry on train and quadratic scale-law consistency on held-out test."
         },
         "twin_relative_error": {
           "higher_is_better": false,

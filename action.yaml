@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run train/test slice scorers against frozen outputs, including existing baselines for saturation and method-set checks."
+notes: "Regenerate train/test scores after fixing the held-out axiom primary metric to use an independent scale-law probe."

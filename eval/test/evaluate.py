@@ -124,12 +124,17 @@ def _axiom_scores(axiom: dict[str, float]) -> dict[str, float]:
     expected_scaled = (scale_factor**2) * base
     denom = max(abs(base), 1e-12)
     scaled_denom = max(abs(expected_scaled), 1e-12)
+    scale_quadratic_relative_error = abs(float(axiom["scaled"]) - expected_scaled) / scaled_denom
     return {
         "collapse_minimum_score": abs(float(axiom["identical"])),
         "effective_size_positive": float(base > float(axiom["identical"])),
-        "permutation_relative_error": abs(float(axiom["permuted"]) - base) / denom,
+        # The train slice uses permutation symmetry as the primary axiom probe.
+        # The held-out slice uses the independent quadratic scaling probe under
+        # the same primary metric key so the benchmark ranks a real constraint
+        # split without requiring new method artifact fields.
+        "permutation_relative_error": scale_quadratic_relative_error,
         "twin_relative_error": abs(float(axiom["with_duplicate"]) - base) / denom,
-        "scale_quadratic_relative_error": abs(float(axiom["scaled"]) - expected_scaled) / scaled_denom,
+        "scale_quadratic_relative_error": scale_quadratic_relative_error,
         "scale_monotonic": float(float(axiom["scaled"]) > base),
     }
 
