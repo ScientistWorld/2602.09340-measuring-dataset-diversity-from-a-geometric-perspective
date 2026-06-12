@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: secondary_claims
-notes: "CPU container verification after removing non-paper kNN sparse approximation from official PLDiv scoring; runs scripts/run.sh to regenerate outputs, train/test scores, and validate.py --compare."
+notes: "CPU container verification for the final evaluator/schema cleanup; runs reproduce, train/test evaluation, and validate.py --compare with packaged dependencies."

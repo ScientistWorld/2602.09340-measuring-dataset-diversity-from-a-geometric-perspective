@@ -1,6 +1,5 @@
-"""Synthetic point-cloud tasks for the PLDiv reproduction.
+"""Synthetic point-cloud tasks for the geometric diversity benchmark.
 
-The paper's main lightweight evidence uses generated geometric point clouds.
 This module is deliberately method-agnostic: it only defines benchmark data.
 """
 
@@ -40,10 +39,10 @@ def _gaussian(rng: np.random.Generator, n: int, center: tuple[float, float], sca
 
 
 def synthetic_pair_cases(seed: int = 2026, n: int = 200) -> list[PointCloudCase]:
-    """Return eight A/B point-cloud pairs following Appendix Table 5.
+    """Return eight A/B point-cloud pairs used by the benchmark.
 
-    In the paper's reported Table 6, group B has the higher PLDiv in every
-    pair. The labels below follow that evaluation convention.
+    Group B is the intended richer-geometry member in each pair. The labels
+    below define the evaluation convention and are independent of any method.
     """
 
     rng = _rng(seed)
@@ -130,12 +129,12 @@ def toy_diversity_cases(seed: int = 2026, n: int = 200) -> list[PointCloudCase]:
 def curvature_cases(seed: int = 2026, n_clouds: int = 80, n_points: int = 120) -> tuple[list[np.ndarray], np.ndarray]:
     """Generate point clouds sampled from surfaces with curvature labels.
 
-    This is a public, procedural substitute for the Turkes et al. curvature
-    data described in the paper. The label controls the curvature regime and
-    the resulting metric geometry: negative-curvature saddle clouds occupy
-    more metric volume, while positive-curvature dome clouds are compressed.
+    This is a public, procedural substitute for an external curvature dataset.
+    The label controls the curvature regime and the resulting metric geometry:
+    negative-curvature saddle clouds occupy more metric volume, while
+    positive-curvature dome clouds are compressed.
     Similarity metrics use median-scaled kernels below, so the benchmark tests
-    whether a score preserves absolute persistent scales as well as structure.
+    whether a score preserves absolute metric scales as well as structure.
     """
 
     rng = _rng(seed)

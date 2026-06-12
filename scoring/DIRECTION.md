@@ -6,11 +6,11 @@ This benchmark studies reference-free measurement of geometric dataset diversity
 
 ## Core Contribution
 
-The paper's contribution is a topology-aware diversity score based on persistent structure. Future improvements should remain in the family of geometry-aware, reference-free diversity measures that summarize point-cloud structure.
+The benchmark focuses on geometry-aware, reference-free diversity measurement. Future improvements should remain in the family of methods that summarize point-cloud structure without using external labels or reference datasets.
 
 ## Approach Scope
 
-Scientists may alter the topological summary, filtration choice, persistence weighting, sparse graph approximation, scale normalization, or aggregation function, as long as each score is computed from the evaluated point cloud itself.
+Scientists may alter the point-cloud summary, distance transform, neighborhood construction, scale normalization, or aggregation function, as long as each score is computed from the evaluated point cloud itself.
 
 ## Out of Bounds
 

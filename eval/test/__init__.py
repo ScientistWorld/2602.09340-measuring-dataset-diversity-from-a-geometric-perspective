@@ -1,1 +1,1 @@
-"""Held-out test-slice evaluator for the PLDiv benchmark."""
+"""Held-out test-slice evaluator for the geometric diversity benchmark."""

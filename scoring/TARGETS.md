@@ -11,7 +11,7 @@ Tests whether a diversity score ranks simple point-cloud examples from most to l
 - **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
 
 ## Constraint: axiomatic_properties
-Tests whether the diversity score satisfies the paper's basic effective-size, invariance, and scaling properties.
+Tests whether the diversity score satisfies basic effective-size, invariance, and scaling properties.
 - **Metrics**: `collapse_minimum_score`, `permutation_relative_error`, `twin_relative_error`, and `scale_quadratic_relative_error` (lower is better); `effective_size_positive` and `scale_monotonic` (higher is better)
 - **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
 

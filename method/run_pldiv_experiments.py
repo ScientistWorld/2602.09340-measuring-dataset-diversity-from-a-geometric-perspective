@@ -23,10 +23,10 @@ def main() -> None:
     pair_values: dict[str, dict[str, float]] = {}
     for case in synthetic_pair_cases(seed=args.seed, n=args.n):
         pair_values.setdefault(case.experiment, {})[case.group] = pldiv(case.points)
-    results["synthetic_pair_pldiv"] = pair_values
+    results["synthetic_pair_scores"] = pair_values
 
     toy_values = {case.group: pldiv(case.points) for case in toy_diversity_cases(seed=args.seed, n=args.n)}
-    results["toy_diversity_pldiv"] = toy_values
+    results["toy_diversity_scores"] = toy_values
 
     axiom_rng = np.random.default_rng(args.seed + 17)
     base_points = axiom_rng.normal(0.0, 1.0, size=(args.n, 3))
@@ -48,7 +48,7 @@ def main() -> None:
     curvature_values = np.asarray([pldiv(cloud) for cloud in clouds], dtype=float)
     results["curvature"] = {
         "labels": labels.tolist(),
-        "pldiv": curvature_values.tolist(),
+        "scores": curvature_values.tolist(),
     }
 
     out = Path(args.out)

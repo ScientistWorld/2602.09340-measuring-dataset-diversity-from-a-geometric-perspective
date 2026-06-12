@@ -3,7 +3,7 @@
 #
 # This script must be SELF-CONTAINED using only code in eval/.
 # Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+# candidate method code is hidden from a scientist agent.
 #
 # Design it so that anyone following the same output format can run
 # this script to evaluate their results.
@@ -14,9 +14,13 @@
 # Experiment and metric names must match the keys in scoring/reference.json.
 # This file is read by the system for automated comparison.
 #
+# Candidate artifacts are discovered from outputs/*/results.json by default.
+# Each artifact should contain synthetic_pair_scores, toy_diversity_scores,
+# axiom_checks, and curvature scores as described in briefing/evaluation.md.
+#
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   ./evaluate.sh
+#   ./evaluate.sh --method-output outputs/my_method/results.json
 #
 # Called from run.sh after training, or independently.
 

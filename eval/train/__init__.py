@@ -1,1 +1,1 @@
-"""Visible train-slice evaluator for the PLDiv benchmark."""
+"""Visible train-slice evaluator for the geometric diversity benchmark."""

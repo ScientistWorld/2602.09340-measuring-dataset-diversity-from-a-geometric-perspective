@@ -160,17 +160,20 @@ def _put(scores: dict, experiment: str, method: str, metrics: dict[str, float]) 
     scores["experiments"].setdefault(experiment, {"results": {}})["results"][method] = metrics
 
 
-def _score_pldiv_artifact(scores: dict, path: Path, payload: dict) -> None:
-    if "synthetic_pair_pldiv" not in payload:
+def _score_candidate_artifact(scores: dict, path: Path, payload: dict) -> None:
+    pair_values = payload.get("synthetic_pair_scores", payload.get("synthetic_pair_pldiv"))
+    if pair_values is None:
         return
 
     method = _method_key(path, payload)
-    _put(scores, "synthetic_geometry_pairs", method, _pair_scores(payload["synthetic_pair_pldiv"]))
-    _put(scores, "toy_diversity_order", method, _toy_scores(payload["toy_diversity_pldiv"]))
+    _put(scores, "synthetic_geometry_pairs", method, _pair_scores(pair_values))
+    toy_values = payload.get("toy_diversity_scores", payload.get("toy_diversity_pldiv"))
+    _put(scores, "toy_diversity_order", method, _toy_scores(toy_values))
     _put(scores, "axiomatic_properties", method, _axiom_scores(payload["axiom_checks"]))
 
     curvature = payload["curvature"]
-    _put(scores, "curvature_regression", method, _svr_scores(curvature["labels"], curvature["pldiv"]))
+    curvature_scores = curvature.get("scores", curvature.get("pldiv"))
+    _put(scores, "curvature_regression", method, _svr_scores(curvature["labels"], curvature_scores))
 
 
 def _score_baseline_artifact(scores: dict, payload: dict) -> None:
@@ -209,7 +212,7 @@ def main() -> None:
         payload = _read_json(path)
         if payload.get("method") == "baselines" or "synthetic_pair_baselines" in payload:
             continue
-        _score_pldiv_artifact(scores, path, payload)
+        _score_candidate_artifact(scores, path, payload)
 
     if args.include_baselines:
         _score_baseline_artifact(scores, _read_json(Path(args.baseline_output)))

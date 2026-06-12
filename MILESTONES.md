@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 04:25] - secondary_claims
+- Final verification cleanup checked scoring validation, import separation, train/test wiring, method-agnostic documentation, and reusable evaluation scripts.
+- Made the evaluator enumerate arbitrary candidate artifacts and cleaned from-scratch-visible wording so it no longer leaks method-specific terminology.
+- Kept the milestone at `secondary_claims` and submitted a CPU container verification job for the updated evaluator.
+
 ### [2026-06-12 04:19] - secondary_claims
 - Audited scoring integrity and removed the kNN-MST approximation from official sparse-PLDiv claims because it is not the paper's epsilon sparse-Rips method.
 - Kept the milestone based on exact H0 PLDiv, synthetic/toy geometry results, curvature-regression reproduction, and axiom checks.
