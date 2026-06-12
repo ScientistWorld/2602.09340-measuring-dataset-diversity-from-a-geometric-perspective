@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "Retry CPU smoke test after fixing NumPy 2.x MagArea compatibility and synthetic ordering."
+milestone: method_runs
+notes: "CPU reproduction rerun after revising procedural curvature substitute; expect synthetic targets to remain correct and curvature regression to improve."
