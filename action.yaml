@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Validated standard reproduction plus proposed-method train/test split; split primaries use non-saturated relative margins/order gaps; validate.py --compare passes for PLDiv synthetic/toy, axiom, and curvature claims."
+notes: "Audited fresh-clone packaging: no external downloads required, no banned shared paths found, scripts parse, validate.py --post-design passes; added jobs/ to .gitignore."
