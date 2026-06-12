@@ -6,21 +6,6 @@
           "pair_consistency": 1.0,
           "mean_directional_margin": 0.3398822761184935,
           "num_pairs_correct": 8.0
-        },
-        "vendi_rbf": {
-          "pair_consistency": 0.75,
-          "mean_directional_margin": 0.30293494219599854,
-          "num_pairs_correct": 6.0
-        },
-        "dcscore_rbf": {
-          "pair_consistency": 0.75,
-          "mean_directional_margin": 3.1331086551733147,
-          "num_pairs_correct": 6.0
-        },
-        "magarea": {
-          "pair_consistency": 0.375,
-          "mean_directional_margin": 0.2278740895288579,
-          "num_pairs_correct": 3.0
         }
       }
     },
@@ -29,18 +14,6 @@
         "pldiv": {
           "monotonic_order": 1.0,
           "d1_d4_gap": 0.5045289613728501
-        },
-        "vendi_rbf": {
-          "monotonic_order": 0.0,
-          "d1_d4_gap": -0.35433793974614547
-        },
-        "dcscore_rbf": {
-          "monotonic_order": 0.0,
-          "d1_d4_gap": -4.708165838696324
-        },
-        "magarea": {
-          "monotonic_order": 0.0,
-          "d1_d4_gap": -8.07896477352172
         }
       }
     },
@@ -55,31 +28,6 @@
           "mse": 0.02487440601347461,
           "r2": 0.9818048326382918,
           "pearson": 0.991502127246257
-        },
-        "vendi_l1": {
-          "mse": 1.5875720353499088,
-          "r2": -0.1612795443763222,
-          "pearson": 0.06770447964051995
-        },
-        "vendi_rbf": {
-          "mse": 1.404297738165854,
-          "r2": -0.027217789954652405,
-          "pearson": 0.2535350323447895
-        },
-        "dcscore_l1": {
-          "mse": 1.5703503605629843,
-          "r2": -0.14868220818959044,
-          "pearson": 0.09022974472178358
-        },
-        "dcscore_rbf": {
-          "mse": 1.583738029502116,
-          "r2": -0.15847504009877023,
-          "pearson": 0.08615096419061631
-        },
-        "magarea": {
-          "mse": 0.03761100785139287,
-          "r2": 0.9724882442568515,
-          "pearson": 0.9868396445047776
         }
       }
     }

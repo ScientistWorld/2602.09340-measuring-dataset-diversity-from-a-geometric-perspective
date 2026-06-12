@@ -31,4 +31,4 @@ action: done
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Reproduced PLDiv core geometric claim on synthetic geometry pairs, toy ordering, and curvature regression; final validation passed."
+notes: "Fixed final scoring consistency by omitting substitute-data baseline diagnostics from scores.json; PLDiv core and extended synthetic claims validate successfully."

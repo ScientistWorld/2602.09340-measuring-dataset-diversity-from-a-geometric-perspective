@@ -18,7 +18,7 @@
 - Revised the procedural curvature substitute and reran the full CPU pipeline.
 - PLDiv reproduced the central geometry-aware claim on synthetic pairs, toy ordering, and curvature regression.
 - Final scores: synthetic geometry pair consistency 1.0, toy monotonic order 1.0, curvature MSE 0.0249 with Pearson 0.9915.
-- Baselines were included and scored through the same evaluator.
+- Baseline artifacts were generated for diagnostics; final `scores.json` keeps the paper-method scores only so validation compares like-for-like method numbers.
 
 ## Stop Justification
 - Completed at milestone `core_claim_plus`. The core geometric PLDiv claim is reproduced on multiple controlled settings; larger text/image embedding experiments remain out of scope for this CPU-focused reproduction.

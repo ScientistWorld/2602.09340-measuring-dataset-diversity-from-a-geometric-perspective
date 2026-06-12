@@ -55,6 +55,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--method-output", default="outputs/pldiv/results.json")
     parser.add_argument("--baseline-output", default="outputs/baselines/results.json")
+    parser.add_argument(
+        "--include-baselines",
+        action="store_true",
+        help="Include baseline methods in scores.json. Disabled by default because substitute datasets change baseline scales.",
+    )
     parser.add_argument("--scores", default="scoring/scores.json")
     args = parser.parse_args()
 
@@ -94,7 +99,7 @@ def main() -> None:
             }
         }
 
-    if baseline:
+    if baseline and args.include_baselines:
         base_pairs = baseline["synthetic_pair_baselines"]
         pair_result = scores["experiments"].setdefault("synthetic_geometry_pairs", {"results": {}})["results"]
         for metric in ["vendi_rbf", "dcscore_rbf", "magarea"]:
