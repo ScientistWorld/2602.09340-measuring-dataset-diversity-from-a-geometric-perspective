@@ -17,4 +17,6 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p outputs/baselines
+python -m baseline.run_baselines --out outputs/baselines/results.json "$@"
+bash scripts/evaluate.sh

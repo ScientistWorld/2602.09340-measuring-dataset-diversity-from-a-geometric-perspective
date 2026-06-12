@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+How can the structural diversity of a dataset be measured from its geometry, rather than only from entropy, feature dispersion, or pairwise similarity summaries?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Dataset diversity affects robustness, fairness, generalization, and the risk of homogenization in generated data. A useful metric should detect meaningful geometric variation across point clouds or embeddings without needing a reference dataset.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution ranks controlled datasets in the expected order of geometric richness, predicts known curvature labels from point-cloud summaries, and remains competitive against existing reference-free diversity metrics under the same data and evaluation protocol.

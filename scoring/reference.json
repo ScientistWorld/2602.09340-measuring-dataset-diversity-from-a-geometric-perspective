@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "description": "Synthetic 2D point-cloud pair comparison from Appendix Table 6; each metric should rank group B above group A across the eight geometry pairs.",
+      "weight": 0.45,
+      "primary_metric": "pair_consistency",
+      "metrics": {
+        "pair_consistency": {"higher_is_better": true, "coefficient": 1.0},
+        "mean_directional_margin": {"higher_is_better": true, "coefficient": 0.2},
+        "num_pairs_correct": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "mean_directional_margin": 0.18, "num_pairs_correct": 8.0},
+        "vendi_rbf": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 1.21, "num_pairs_correct": 7.0},
+        "dcscore_rbf": {"type": "baseline", "pair_consistency": 0.375, "mean_directional_margin": -0.06, "num_pairs_correct": 3.0},
+        "magarea": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 21.49, "num_pairs_correct": 7.0}
+      }
+    },
+    "toy_diversity_order": {
+      "description": "Toy diversity examples from Figure 1 and Appendix Table 4; metric should rank D1 > D2 > D3 > D4.",
+      "weight": 0.2,
+      "primary_metric": "monotonic_order",
+      "metrics": {
+        "monotonic_order": {"higher_is_better": true, "coefficient": 1.0},
+        "d1_d4_gap": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "pldiv": {"type": "proposed", "monotonic_order": 1.0, "d1_d4_gap": 0.48},
+        "vendi_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 113.32},
+        "dcscore_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 0.35},
+        "magarea": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 82.7}
+      }
+    },
+    "curvature_regression": {
+      "description": "Curvature prediction from diversity scores using SVR with RBF kernel and 5-fold cross-validation, following Section 5.2 and Appendix D.4.",
+      "weight": 0.35,
+      "primary_metric": "mse",
+      "metrics": {
+        "mse": {"higher_is_better": false, "coefficient": -1.0},
+        "r2": {"higher_is_better": true, "coefficient": 0.5},
+        "pearson": {"higher_is_better": true, "coefficient": 0.4}
+      },
+      "results": {
+        "pldiv": {"type": "proposed", "mse": 0.039, "r2": 0.97, "pearson": 0.98},
+        "sparse_pldiv": {"type": "proposed", "mse": 0.040, "r2": 0.97, "pearson": 0.98},
+        "vendi_l1": {"type": "baseline", "mse": 0.229, "r2": 0.83, "pearson": 0.91},
+        "vendi_rbf": {"type": "baseline", "mse": 0.053, "r2": 0.96, "pearson": 0.98},
+        "dcscore_l1": {"type": "baseline", "mse": 0.134, "r2": 0.90, "pearson": 0.95},
+        "dcscore_rbf": {"type": "baseline", "mse": 0.052, "r2": 0.96, "pearson": 0.98},
+        "magarea": {"type": "baseline", "mse": 0.120, "r2": 0.91, "pearson": 0.95}
+      }
+    }
+  }
+}

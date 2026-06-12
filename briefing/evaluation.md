@@ -1,15 +1,17 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The benchmark reports three experiment groups:
+
+- `synthetic_geometry_pairs`: fraction of eight A/B point-cloud pairs for which the metric assigns the higher score to the intended more diverse group. Higher is better. The mean directional margin and number of correct pairs are secondary metrics.
+- `toy_diversity_order`: whether four toy datasets are ranked in the expected diversity order D1 > D2 > D3 > D4. Higher `monotonic_order` and larger D1-D4 gap are better.
+- `curvature_regression`: mean squared error, R2, and Pearson correlation from predicting curvature labels using a scalar diversity score with an RBF-kernel SVR and 5-fold cross-validation. Lower MSE is better; higher R2 and Pearson are better.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+Reference targets are copied into `scoring/reference.json` from the paper's reported synthetic, toy, and curvature tables. Baselines include Vendi Score, DCScore, and MagArea variants. A strong method should match the paper's perfect pair consistency on synthetic geometry and improve over the listed baselines on curvature MSE.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run a candidate method to write artifact files under `outputs/`, then run `bash scripts/evaluate.sh`. The evaluator reads those artifacts and writes `scoring/scores.json`. The curvature task uses deterministic 5-fold cross-validation with seed 2026. Evaluation code must not import candidate method code.

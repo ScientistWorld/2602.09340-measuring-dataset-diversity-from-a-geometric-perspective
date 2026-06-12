@@ -1,14 +1,16 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2602.09340
+- **Title:** Measuring Dataset Diversity from a Geometric Perspective
+- **Domain:** Dataset evaluation / topological data analysis
+- **TL;DR:** The paper proposes PLDiv, a persistence-landscape diversity score that measures dataset diversity from geometric structure.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper argues that common diversity metrics based on entropy, similarity spectra, or dispersion miss structural geometry in datasets. It introduces PLDiv, which computes persistent homology, summarizes features with persistence landscapes, and scores diversity by integrating those landscapes. The main experiments show that PLDiv ranks controlled synthetic geometries correctly and predicts curvature labels better than Vendi Score, DCScore, and MagArea. Additional text and image embedding experiments suggest the metric transfers across modalities.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- Synthetic geometry pairs: PLDiv ranks the intended more diverse cloud higher in all 8/8 pairs.
+- Curvature regression: PLDiv reports MSE 0.039, compared with 0.052-0.229 for reported baseline variants.
+- Image label-diversity correlation: PLDiv reports Pearson correlation 0.998 for both evaluated image embedding models.

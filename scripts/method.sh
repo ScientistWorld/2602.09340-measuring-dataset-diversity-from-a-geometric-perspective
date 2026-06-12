@@ -10,5 +10,6 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+mkdir -p outputs/pldiv
+python -m method.run_pldiv_experiments --out outputs/pldiv/results.json "$@"
+bash scripts/evaluate.sh

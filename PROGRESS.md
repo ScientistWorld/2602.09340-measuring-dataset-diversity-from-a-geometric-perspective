@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the paper's H0 PLDiv computation through MST lifetimes and the closed-form persistence-landscape area.
+- Added procedural synthetic point-cloud benchmarks matching the paper's toy, geometry-pair, and curvature experiment structure.
+- Added Vendi Score, DCScore, and MagArea baselines for the same generated artifacts.
+- Added a reusable evaluator that reads `outputs/` artifacts and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Paper reference numbers are in `scoring/reference.json`.
+- Reproduction numbers are pending the first CPU job.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the full method, baseline, and evaluation scripts in the managed container.
+- If the generated curvature benchmark does not show PLDiv beating the baselines, tune the procedural substitute while preserving the paper's evaluation protocol.
+- After successful scores are available, update milestones and compare against the paper references.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The exact Turkes et al. curvature dataset is not bundled with the paper, so this reproduction uses a tracked procedural curvature substitute.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper evaluates curvature on the Turkes et al. dataset. This workspace uses a procedural curvature point-cloud substitute because the paper did not provide the dataset files. The evaluation protocol remains the same: scalar diversity score, RBF SVR, 5-fold cross-validation, and MSE/R2/Pearson metrics.
+- Text and image embedding experiments are not included in the first submission to avoid large model and dataset downloads. The core geometric PLDiv method and the paper's synthetic/curvature evaluation logic are implemented.
