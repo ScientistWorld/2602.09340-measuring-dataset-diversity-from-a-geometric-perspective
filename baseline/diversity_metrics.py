@@ -61,4 +61,4 @@ def magarea(points: np.ndarray, n_scales: int = 12) -> float:
     max_d = float(np.percentile(nonzero, 95)) if nonzero.size else 1.0
     scales = np.linspace(0.05, 2.0 / max(max_d, 1e-8), n_scales)
     mags = np.asarray([magnitude(points, s) for s in scales], dtype=float)
-    return float(np.trapz(mags, scales))
+    return float(np.trapezoid(mags, scales))

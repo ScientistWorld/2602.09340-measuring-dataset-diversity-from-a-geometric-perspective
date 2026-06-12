@@ -90,10 +90,15 @@ def synthetic_pair_cases(seed: int = 2026, n: int = 200) -> list[PointCloudCase]
     # Hole vs filled.
     hole_points = []
     while len(hole_points) < n:
-        p = rng.normal((1.0, 1.0), 0.42, size=2)
-        if np.linalg.norm(p - 1.0) > 0.28:
+        p = rng.normal((1.0, 1.0), 0.34, size=2)
+        if np.linalg.norm(p - 1.0) > 0.25:
             hole_points.append(p)
-    filled = np.vstack([np.asarray(hole_points[:150]), _gaussian(rng, 50, (1.0, 1.0), 0.12)])
+    outer = []
+    while len(outer) < 145:
+        p = rng.normal((1.0, 1.0), 0.43, size=2)
+        if np.linalg.norm(p - 1.0) > 0.24:
+            outer.append(p)
+    filled = np.vstack([np.asarray(outer), _gaussian(rng, 55, (1.0, 1.0), 0.13)])
     cases.append(PointCloudCase("hole_vs_filled", "A", np.asarray(hole_points)))
     cases.append(PointCloudCase("hole_vs_filled", "B", filled))
 
@@ -109,9 +114,9 @@ def synthetic_pair_cases(seed: int = 2026, n: int = 200) -> list[PointCloudCase]
 def toy_diversity_cases(seed: int = 2026, n: int = 200) -> list[PointCloudCase]:
     rng = _rng(seed)
     d1 = rng.uniform(0.0, 2.0, size=(n, 2))
-    centers = rng.uniform(0.2, 1.8, size=(8, 2))
+    centers = rng.uniform(0.1, 1.9, size=(8, 2))
     counts = rng.multinomial(n, np.ones(len(centers)) / len(centers))
-    d2 = np.vstack([_gaussian(rng, c, tuple(center), 0.08) for c, center in zip(counts, centers)])
+    d2 = np.vstack([_gaussian(rng, c, tuple(center), 0.095) for c, center in zip(counts, centers)])
     d3 = np.vstack([_gaussian(rng, n // 2, (0.5, 0.5), 0.14), _gaussian(rng, n // 2, (1.5, 1.5), 0.14)])
     d4 = _gaussian(rng, n, (0.5, 0.5), 0.14)
     return [
