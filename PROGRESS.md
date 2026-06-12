@@ -29,6 +29,7 @@
 - Revised the curvature generator so labels control both curvature family and metric scale, matching the paper's motivation that curvature changes available metric volume.
 - The final scoring contract omits baseline methods from `scores.json` to avoid invalid paper-number consistency checks on substitute-data baseline scales; baseline raw outputs remain under ignored `outputs/baselines/` after reproduction runs.
 - Added the axiom experiment as a secondary claim because it is one of the paper's theoretical properties and can be validated without external data.
+- The first axiom job exposed a small duplicate/twin invariance error (`twin_relative_error` about 0.0017). The cause was SciPy's sparse MST dropping zero-weight duplicate edges. Fixed H0 lifetime extraction to use a dense Kruskal path when zero off-diagonal distances are present, preserving zero-death duplicate merges.
 
 ## Deviations from Paper
 
