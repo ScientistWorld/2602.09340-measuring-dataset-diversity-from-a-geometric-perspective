@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 04:29] - secondary_claims
+- CPU container verification job `ad1c4603-906` completed successfully with exit code 0.
+- The packaged environment regenerated outputs, train/test scores, and `validate.py --compare` reported all scoring and structure checks passed.
+- Final verification is complete at `secondary_claims`.
+
 ### [2026-06-12 04:25] - secondary_claims
 - Final verification cleanup checked scoring validation, import separation, train/test wiring, method-agnostic documentation, and reusable evaluation scripts.
 - Made the evaluator enumerate arbitrary candidate artifacts and cleaned from-scratch-visible wording so it no longer leaks method-specific terminology.

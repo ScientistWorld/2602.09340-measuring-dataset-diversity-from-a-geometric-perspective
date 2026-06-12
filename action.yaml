@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "CPU container verification for the final evaluator/schema cleanup; runs reproduce, train/test evaluation, and validate.py --compare with packaged dependencies."
+notes: "Final verification passed; CPU container job ad1c4603-906 regenerated outputs and validate.py --compare reported all checks passed."

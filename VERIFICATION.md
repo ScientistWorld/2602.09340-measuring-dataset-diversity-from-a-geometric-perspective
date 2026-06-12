@@ -13,12 +13,12 @@ The workspace claimed `secondary_claims`. The reproduced exact H0 diversity meth
 - Updated train/test evaluators and the reproduced method artifact schema to use generic fields: `synthetic_pair_scores`, `toy_diversity_scores`, and `curvature.scores`.
 - Cleaned method-agnostic documentation and data/eval docstrings, and clarified the reusable artifact contract in `briefing/evaluation.md`.
 - Re-ran lightweight verification: Python bytecode compilation, `python validate.py --compare`, import-separation grep, and method-leak grep over from-scratch-visible files.
-- Direct login-node execution of `scripts/evaluate.sh` was blocked because the bare Python environment lacks `numpy`; the packaged container installs the required dependencies, so a CPU container verification job is being submitted.
+- Direct login-node execution of `scripts/evaluate.sh` was blocked because the bare Python environment lacks `numpy`; CPU container job `ad1c4603-906` then verified the packaged environment successfully.
 
 ## Final Judgment
-The workspace is provisionally ready to serve as a gym in both improve and from-scratch modes, pending the submitted CPU container verification of the updated evaluator. Evaluation now reads candidate outputs through a generic schema, scoring validation passes, and the visible problem/evaluation files no longer disclose the reproduced method.
+The workspace is ready to serve as a gym in both improve and from-scratch modes. Evaluation now reads candidate outputs through a generic schema, scoring validation passes, the visible problem/evaluation files no longer disclose the reproduced method, and CPU container job `ad1c4603-906` regenerated outputs and completed `validate.py --compare` with all checks passed.
 
 - Milestone: secondary_claims
-- Ready for gym use: partial
+- Ready for gym use: yes
 - Confidence: medium
 - Key limitation: Evaluation uses tracked procedural substitutes and does not cover the source paper's text, image, or sparse-runtime experiments.
