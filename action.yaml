@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Regenerate proposed-only train/test split scores after removing diagnostic baselines from split validation path, then run validate.py --compare."
+notes: "Validated standard reproduction plus proposed-method train/test split; split primaries use non-saturated relative margins/order gaps; validate.py --compare passes for PLDiv synthetic/toy, axiom, and curvature claims."

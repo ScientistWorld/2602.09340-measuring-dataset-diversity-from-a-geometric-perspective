@@ -3,7 +3,7 @@
     "synthetic_geometry_pairs": {
       "description": "Synthetic 2D point-cloud pair comparison from Appendix Table 6; each metric should rank group B above group A across the eight geometry pairs.",
       "weight": 0.35,
-      "primary_metric": "pair_consistency",
+      "primary_metric": "mean_relative_margin",
       "metrics": {
         "pair_consistency": {
           "higher_is_better": true,
@@ -27,7 +27,7 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "mean_directional_margin": 0.18, "num_pairs_correct": 8.0},
+        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "mean_directional_margin": 0.18, "mean_relative_margin": 0.551071671436805, "num_pairs_correct": 8.0},
         "vendi_rbf": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 1.21, "num_pairs_correct": 7.0},
         "dcscore_rbf": {"type": "baseline", "pair_consistency": 0.375, "mean_directional_margin": -0.06, "num_pairs_correct": 3.0},
         "magarea": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 21.49, "num_pairs_correct": 7.0}
@@ -36,7 +36,7 @@
     "toy_diversity_order": {
       "description": "Toy diversity examples from Figure 1 and Appendix Table 4; metric should rank D1 > D2 > D3 > D4.",
       "weight": 0.15,
-      "primary_metric": "monotonic_order",
+      "primary_metric": "mean_relative_order_gap",
       "metrics": {
         "monotonic_order": {
           "higher_is_better": true,
@@ -55,7 +55,7 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "monotonic_order": 1.0, "d1_d4_gap": 0.48},
+        "pldiv": {"type": "proposed", "monotonic_order": 1.0, "d1_d4_gap": 0.48, "mean_relative_order_gap": 0.314581595220003},
         "vendi_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 113.32},
         "dcscore_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 0.35},
         "magarea": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 82.7}

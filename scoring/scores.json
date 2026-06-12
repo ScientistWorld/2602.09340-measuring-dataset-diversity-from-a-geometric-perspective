@@ -5,7 +5,8 @@
         "pldiv": {
           "pair_consistency": 1.0,
           "mean_directional_margin": 0.3398822761184935,
-          "num_pairs_correct": 8.0
+          "num_pairs_correct": 8.0,
+          "mean_relative_margin": 0.551071671436805
         }
       }
     },
@@ -13,7 +14,8 @@
       "results": {
         "pldiv": {
           "monotonic_order": 1.0,
-          "d1_d4_gap": 0.5045289613728501
+          "d1_d4_gap": 0.5045289613728501,
+          "mean_relative_order_gap": 0.314581595220003
         }
       }
     },

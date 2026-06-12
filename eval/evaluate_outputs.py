@@ -33,6 +33,10 @@ def _ordered(values: dict[str, float]) -> bool:
     return values["B"] > values["A"]
 
 
+def _relative_gap(left: float, right: float) -> float:
+    return (left - right) / max(abs(left) + abs(right), 1e-12)
+
+
 def _monotonic_desc(values: dict[str, float]) -> bool:
     order = [values[key] for key in ["D1", "D2", "D3", "D4"]]
     return all(a > b for a, b in zip(order, order[1:]))
@@ -71,11 +75,16 @@ def main() -> None:
         pair_values = method["synthetic_pair_pldiv"]
         consistent = sum(1 for name in PAIR_EXPERIMENTS if _ordered(pair_values[name]))
         margins = [pair_values[name]["B"] - pair_values[name]["A"] for name in PAIR_EXPERIMENTS]
+        relative_margins = [
+            _relative_gap(float(pair_values[name]["B"]), float(pair_values[name]["A"]))
+            for name in PAIR_EXPERIMENTS
+        ]
         scores["experiments"]["synthetic_geometry_pairs"] = {
             "results": {
                 "pldiv": {
                     "pair_consistency": consistent / len(PAIR_EXPERIMENTS),
                     "mean_directional_margin": float(np.mean(margins)),
+                    "mean_relative_margin": float(np.mean(relative_margins)),
                     "num_pairs_correct": float(consistent),
                 }
             }
@@ -87,6 +96,10 @@ def main() -> None:
                 "pldiv": {
                     "monotonic_order": float(_monotonic_desc(toy_values)),
                     "d1_d4_gap": float(toy_values["D1"] - toy_values["D4"]),
+                    "mean_relative_order_gap": float(np.mean([
+                        _relative_gap(float(toy_values[left]), float(toy_values[right]))
+                        for left, right in [("D1", "D2"), ("D2", "D3"), ("D3", "D4")]
+                    ])),
                 }
             }
         }
@@ -124,9 +137,14 @@ def main() -> None:
         for metric in ["vendi_rbf", "dcscore_rbf", "magarea"]:
             consistent = sum(1 for name in PAIR_EXPERIMENTS if base_pairs[name]["B"][metric] > base_pairs[name]["A"][metric])
             margins = [base_pairs[name]["B"][metric] - base_pairs[name]["A"][metric] for name in PAIR_EXPERIMENTS]
+            relative_margins = [
+                _relative_gap(float(base_pairs[name]["B"][metric]), float(base_pairs[name]["A"][metric]))
+                for name in PAIR_EXPERIMENTS
+            ]
             pair_result[metric] = {
                 "pair_consistency": consistent / len(PAIR_EXPERIMENTS),
                 "mean_directional_margin": float(np.mean(margins)),
+                "mean_relative_margin": float(np.mean(relative_margins)),
                 "num_pairs_correct": float(consistent),
             }
 
@@ -137,6 +155,10 @@ def main() -> None:
             toy_result[metric] = {
                 "monotonic_order": float(_monotonic_desc(values)),
                 "d1_d4_gap": float(values["D1"] - values["D4"]),
+                "mean_relative_order_gap": float(np.mean([
+                    _relative_gap(float(values[left]), float(values[right]))
+                    for left, right in [("D1", "D2"), ("D2", "D3"), ("D3", "D4")]
+                ])),
             }
 
         base_curv = baseline["curvature"]

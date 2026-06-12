@@ -8,24 +8,6 @@
           "mean_directional_margin": 0.37832815600356823,
           "mean_relative_margin": 0.5367162202140929,
           "num_pairs_correct": 4.0
-        },
-        "vendi_rbf": {
-          "pair_consistency": 0.75,
-          "mean_directional_margin": 0.31621850218908376,
-          "mean_relative_margin": 0.04664541970344921,
-          "num_pairs_correct": 3.0
-        },
-        "dcscore_rbf": {
-          "pair_consistency": 0.75,
-          "mean_directional_margin": 2.520487503193933,
-          "mean_relative_margin": 0.13337910915334972,
-          "num_pairs_correct": 3.0
-        },
-        "magarea": {
-          "pair_consistency": 0.0,
-          "mean_directional_margin": -0.4388385059577996,
-          "mean_relative_margin": -0.0741034242790022,
-          "num_pairs_correct": 0.0
         }
       }
     },
@@ -35,21 +17,6 @@
           "monotonic_order": 1.0,
           "d1_d4_gap": 0.5045289613728501,
           "mean_relative_order_gap": 0.22408094976038184
-        },
-        "vendi_rbf": {
-          "monotonic_order": 1.0,
-          "d1_d4_gap": -0.35433793974614547,
-          "mean_relative_order_gap": 0.10432308824745198
-        },
-        "dcscore_rbf": {
-          "monotonic_order": 1.0,
-          "d1_d4_gap": -4.708165838696324,
-          "mean_relative_order_gap": 0.248329080848851
-        },
-        "magarea": {
-          "monotonic_order": 0.5,
-          "d1_d4_gap": -8.07896477352172,
-          "mean_relative_order_gap": 0.028110348387276454
         }
       }
     },
@@ -78,36 +45,6 @@
           "r2": 0.9677565057198013,
           "pearson": 0.9850583730115898,
           "spearman": 0.9853658536585368
-        },
-        "vendi_l1": {
-          "mse": 1.3995364134152848,
-          "r2": -0.06771632177846132,
-          "pearson": 0.18545710110506133,
-          "spearman": 0.14727954971857413
-        },
-        "vendi_rbf": {
-          "mse": 1.2206423895638792,
-          "r2": 0.06876320623085597,
-          "pearson": 0.3631392543792712,
-          "spearman": 0.32720450281425895
-        },
-        "dcscore_l1": {
-          "mse": 1.3854878010126737,
-          "r2": -0.05699853507650432,
-          "pearson": 0.17370004955797286,
-          "spearman": 0.08761726078799251
-        },
-        "dcscore_rbf": {
-          "mse": 1.3935028849745392,
-          "r2": -0.06311329985466729,
-          "pearson": 0.14832593383352285,
-          "spearman": 0.15103189493433397
-        },
-        "magarea": {
-          "mse": 0.10620776956235148,
-          "r2": 0.918973334330988,
-          "pearson": 0.9614862259739089,
-          "spearman": 0.9664165103189495
         }
       }
     }
