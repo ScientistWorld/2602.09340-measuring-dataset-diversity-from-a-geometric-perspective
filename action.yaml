@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run the standard reproduction pipeline and validate core PLDiv synthetic/toy, curvature, and axiom scores with the current run.sh."
+notes: "Regenerate proposed-only train/test split scores after removing diagnostic baselines from split validation path, then run validate.py --compare."
