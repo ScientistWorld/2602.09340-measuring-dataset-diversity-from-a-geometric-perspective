@@ -1,9 +1,9 @@
 #!/bin/bash
-# Compute job for the ResearchGym train/test evaluation split.
+# Standard compute job for reproducing the paper's core PLDiv results.
 
 set -e
 
 cd /home/user
 
-bash scripts/evaluate_train.sh --include-baselines
-bash scripts/evaluate_test.sh
+bash scripts/reproduce.sh
+python validate.py --compare

@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
 test: false
-notes: "Artifact-rescoring train/test split; 62 train metrics, 62 test metrics; PLDiv primary scores are stable across slices (geometry 1.0/1.0, toy 1.0/1.0, curvature MSE 0.0423/0.0435) with held-out axiom probe split now validated."
+milestone: secondary_claims
+notes: "Run the standard reproduction pipeline and validate core PLDiv synthetic/toy, curvature, and axiom scores with the current run.sh."
