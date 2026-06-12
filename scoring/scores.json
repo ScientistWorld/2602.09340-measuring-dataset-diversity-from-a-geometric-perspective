@@ -5,8 +5,8 @@
         "pldiv": {
           "pair_consistency": 1.0,
           "mean_directional_margin": 0.3398822761184935,
-          "num_pairs_correct": 8.0,
-          "mean_relative_margin": 0.551071671436805
+          "mean_relative_margin": 0.5510716714368051,
+          "num_pairs_correct": 8.0
         }
       }
     },
