@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Audited fresh-clone packaging: no external downloads required, no banned shared paths found, scripts parse, validate.py --post-design passes; added jobs/ to .gitignore."
+notes: "CPU container verification after removing non-paper kNN sparse approximation from official PLDiv scoring; runs scripts/run.sh to regenerate outputs, train/test scores, and validate.py --compare."
