@@ -137,7 +137,7 @@ Run a candidate method to write artifact files under `outputs/`, then run `bash 
 
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Completed at milestone `core_claim_plus`.
