@@ -17,6 +17,16 @@
         }
       }
     },
+    "axiomatic_properties": {
+      "results": {
+        "pldiv": {
+          "permutation_relative_error": 1.2305258428106856e-16,
+          "twin_relative_error": 0.0017165514414948643,
+          "scale_quadratic_relative_error": 0.0,
+          "scale_monotonic": 1.0
+        }
+      }
+    },
     "curvature_regression": {
       "results": {
         "pldiv": {
