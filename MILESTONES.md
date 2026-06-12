@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-12 04:33] - secondary_claims
+- Re-audited the completed workspace with two delegated checks covering method integrity and evaluation/scoring separation.
+- Confirmed exact H0 PLDiv is implemented via MST lifetimes and the closed-form persistence-landscape area, while non-paper kNN approximation is excluded from official claims.
+- Re-ran `python validate.py --compare` locally; scoring, import separation, train/test wiring, and artifact-based evaluation checks all passed.
+
 ### [2026-06-12 04:29] - secondary_claims
 - CPU container verification job `ad1c4603-906` completed successfully with exit code 0.
 - The packaged environment regenerated outputs, train/test scores, and `validate.py --compare` reported all scoring and structure checks passed.

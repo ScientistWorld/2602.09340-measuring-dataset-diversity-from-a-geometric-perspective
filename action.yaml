@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed; CPU container job ad1c4603-906 regenerated outputs and validate.py --compare reported all checks passed."
+notes: "Final verification passed; CPU container job ad1c4603-906 regenerated outputs, local validate.py --compare passed again, and delegated audits found no blocking method or scoring integrity issues."
