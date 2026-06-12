@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Improvements: added bounded relative-gap metrics for geometry/toy splits, added curvature Spearman metric, downweighted raw scale-sensitive gaps, completed metric descriptions. Notes: axiomatic test still reuses the same artifact fields; runner should verify new metric keys and aggregation expectations."
+notes: "Run train/test slice scorers against frozen outputs, including existing baselines for saturation and method-set checks."
