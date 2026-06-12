@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: added bounded relative-gap metrics for geometry/toy splits, added curvature Spearman metric, downweighted raw scale-sensitive gaps, completed metric descriptions. Notes: axiomatic test still reuses the same artifact fields; runner should verify new metric keys and aggregation expectations."

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import pearsonr
+from scipy.stats import pearsonr, spearmanr
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.svm import SVR
@@ -81,6 +81,7 @@ def _ordered(values: dict[str, float]) -> bool:
 def _pair_scores(pair_values: dict[str, dict[str, float]], metric: str | None = None) -> dict[str, float]:
     correct = 0
     margins: list[float] = []
+    relative_margins: list[float] = []
     for name in PAIR_SLICE:
         values = pair_values[name]
         if metric is None:
@@ -91,19 +92,29 @@ def _pair_scores(pair_values: dict[str, dict[str, float]], metric: str | None = 
             b_value = float(values["B"][metric])
         correct += int(b_value > a_value)
         margins.append(b_value - a_value)
+        relative_margins.append((b_value - a_value) / max(abs(a_value) + abs(b_value), 1e-12))
 
     return {
         "pair_consistency": correct / len(PAIR_SLICE),
         "mean_directional_margin": float(np.mean(margins)),
+        "mean_relative_margin": float(np.mean(relative_margins)),
         "num_pairs_correct": float(correct),
     }
 
 
 def _toy_scores(toy_values: dict[str, float]) -> dict[str, float]:
-    ordered = sum(float(toy_values[left]) > float(toy_values[right]) for left, right in TOY_ORDER_CHECKS)
+    ordered = 0
+    relative_gaps: list[float] = []
+    for left, right in TOY_ORDER_CHECKS:
+        left_value = float(toy_values[left])
+        right_value = float(toy_values[right])
+        ordered += int(left_value > right_value)
+        relative_gaps.append((left_value - right_value) / max(abs(left_value) + abs(right_value), 1e-12))
+
     return {
         "monotonic_order": ordered / len(TOY_ORDER_CHECKS),
         "d1_d4_gap": float(toy_values["D1"]) - float(toy_values["D4"]),
+        "mean_relative_order_gap": float(np.mean(relative_gaps)),
     }
 
 
@@ -141,10 +152,14 @@ def _svr_scores(labels: list[float], feature_values: list[float]) -> dict[str, f
     corr = float(pearsonr(y, pred).statistic)
     if not math.isfinite(corr):
         corr = 0.0
+    rank_corr = float(spearmanr(y, pred).statistic)
+    if not math.isfinite(rank_corr):
+        rank_corr = 0.0
     return {
         "mse": float(mean_squared_error(y, pred)),
         "r2": float(r2_score(y, pred)),
         "pearson": corr,
+        "spearman": rank_corr,
     }
 
 

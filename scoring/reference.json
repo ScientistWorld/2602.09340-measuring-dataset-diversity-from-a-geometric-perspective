@@ -5,9 +5,26 @@
       "weight": 0.35,
       "primary_metric": "pair_consistency",
       "metrics": {
-        "pair_consistency": {"higher_is_better": true, "coefficient": 1.0},
-        "mean_directional_margin": {"higher_is_better": true, "coefficient": 0.2},
-        "num_pairs_correct": {"higher_is_better": true, "coefficient": 0.5}
+        "pair_consistency": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of controlled geometry pairs where the richer-structure cloud receives the higher diversity score."
+        },
+        "mean_directional_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Mean raw signed gap between richer-structure and paired alternative clouds; downweighted because arbitrary score scaling can inflate it."
+        },
+        "mean_relative_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean bounded signed gap normalized by each pair's score magnitudes, reducing incentives to game raw score scale."
+        },
+        "num_pairs_correct": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Count of controlled geometry pairs with the richer-structure cloud ranked higher."
+        }
       },
       "results": {
         "pldiv": {"type": "proposed", "pair_consistency": 1.0, "mean_directional_margin": 0.18, "num_pairs_correct": 8.0},
@@ -21,8 +38,21 @@
       "weight": 0.15,
       "primary_metric": "monotonic_order",
       "metrics": {
-        "monotonic_order": {"higher_is_better": true, "coefficient": 1.0},
-        "d1_d4_gap": {"higher_is_better": true, "coefficient": 0.3}
+        "monotonic_order": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of checked toy point-cloud order relations that match the expected diversity ordering."
+        },
+        "d1_d4_gap": {
+          "higher_is_better": true,
+          "coefficient": 0.05,
+          "description": "Raw separation between the most and least diverse toy clouds; downweighted because arbitrary score scaling can inflate it."
+        },
+        "mean_relative_order_gap": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean bounded normalized gap over checked toy ordering relations, rewarding calibrated separation without raw scale inflation."
+        }
       },
       "results": {
         "pldiv": {"type": "proposed", "monotonic_order": 1.0, "d1_d4_gap": 0.48},
@@ -36,12 +66,36 @@
       "weight": 0.15,
       "primary_metric": "permutation_relative_error",
       "metrics": {
-        "collapse_minimum_score": {"higher_is_better": false, "coefficient": -1.0},
-        "effective_size_positive": {"higher_is_better": true, "coefficient": 0.5},
-        "permutation_relative_error": {"higher_is_better": false, "coefficient": -1.0},
-        "twin_relative_error": {"higher_is_better": false, "coefficient": -1.0},
-        "scale_quadratic_relative_error": {"higher_is_better": false, "coefficient": -1.0},
-        "scale_monotonic": {"higher_is_better": true, "coefficient": 0.5}
+        "collapse_minimum_score": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Absolute diversity assigned to an all-identical collapsed cloud; lower values enforce the minimum-diversity axiom."
+        },
+        "effective_size_positive": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Indicator that a non-collapsed cloud scores above the collapsed-cloud value."
+        },
+        "permutation_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Relative score change after permuting the same point cloud, testing ordering symmetry."
+        },
+        "twin_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Relative score change after adding an exact duplicate point, testing redundancy invariance."
+        },
+        "scale_quadratic_relative_error": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Relative error from the expected quadratic score scaling under uniform metric dilation."
+        },
+        "scale_monotonic": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Indicator that uniform dilation increases the diversity score."
+        }
       },
       "results": {
         "pldiv": {
@@ -60,9 +114,26 @@
       "weight": 0.35,
       "primary_metric": "mse",
       "metrics": {
-        "mse": {"higher_is_better": false, "coefficient": -1.0},
-        "r2": {"higher_is_better": true, "coefficient": 0.5},
-        "pearson": {"higher_is_better": true, "coefficient": 0.4}
+        "mse": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean squared error of fixed-protocol curvature prediction from the submitted diversity scores."
+        },
+        "r2": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Coefficient of determination for curvature prediction under the fixed regression protocol."
+        },
+        "pearson": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Linear correlation between predicted and true curvature labels."
+        },
+        "spearman": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Rank correlation between predicted and true curvature labels, catching monotonic geometry sensitivity beyond linear fit."
+        }
       },
       "results": {
         "pldiv": {"type": "proposed", "mse": 0.039, "r2": 0.97, "pearson": 0.98},
