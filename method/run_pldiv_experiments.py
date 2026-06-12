@@ -28,6 +28,20 @@ def main() -> None:
     toy_values = {case.group: pldiv(case.points) for case in toy_diversity_cases(seed=args.seed, n=args.n)}
     results["toy_diversity_pldiv"] = toy_values
 
+    axiom_rng = np.random.default_rng(args.seed + 17)
+    base_points = axiom_rng.normal(0.0, 1.0, size=(args.n, 3))
+    permuted_points = base_points[axiom_rng.permutation(base_points.shape[0])]
+    duplicated_points = np.vstack([base_points, base_points[0:1]])
+    scale_factor = 2.0
+    base_value = pldiv(base_points)
+    results["axiom_checks"] = {
+        "base": base_value,
+        "permuted": pldiv(permuted_points),
+        "with_duplicate": pldiv(duplicated_points),
+        "scaled": pldiv(scale_factor * base_points),
+        "scale_factor": scale_factor,
+    }
+
     clouds, labels = curvature_cases(seed=args.seed, n_clouds=args.curvature_clouds, n_points=120)
     curvature_values = np.asarray([pldiv(cloud) for cloud in clouds], dtype=float)
     sparse_values = np.asarray([sparse_pldiv(cloud, k_neighbors=10) for cloud in clouds], dtype=float)

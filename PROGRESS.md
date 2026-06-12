@@ -4,6 +4,7 @@
 
 - Implemented the paper's H0 PLDiv computation through MST lifetimes and the closed-form persistence-landscape area.
 - Added procedural synthetic point-cloud benchmarks matching the paper's toy, geometry-pair, and curvature experiment structure.
+- Added an explicit axiom-check experiment for permutation symmetry, twin invariance, and quadratic scaling under metric dilation.
 - Added Vendi Score, DCScore, and MagArea baselines for the same generated artifacts.
 - Added a reusable evaluator that reads `outputs/` artifacts and writes `scoring/scores.json`.
 
@@ -13,6 +14,7 @@
 - First CPU smoke test failed before evaluation because NumPy 2.x removed `np.trapz`; the method artifact was produced successfully.
 - Second CPU smoke test succeeded. PLDiv matched the paper's synthetic geometry target with 8/8 correct pairs and matched the toy diversity ordering, but the first procedural curvature substitute produced weak PLDiv curvature regression (`mse` 1.89, Pearson 0.13), so it does not yet support the full geometry-awareness target.
 - Final CPU run succeeded after revising the curvature substitute. PLDiv scored 8/8 on synthetic geometry pairs, matched the toy diversity order, and achieved curvature regression `mse` 0.0249, `r2` 0.9818, and Pearson 0.9915. Sparse PLDiv produced the same scores on this small benchmark. Baseline artifacts are generated for diagnostic comparison, but final `scores.json` reports only the reproduced PLDiv methods because the procedural substitute changes baseline scales relative to the paper tables.
+- Continuing work adds a secondary-claim axiom experiment. It is ready for a CPU compute rerun and will be reflected in `scores.json` after `scripts/run.sh` completes.
 
 ## Remaining
 
@@ -26,6 +28,7 @@
 - Tightened the procedural toy and hole/filled generators after the partial PLDiv artifact showed ambiguous ordering in those two cases.
 - Revised the curvature generator so labels control both curvature family and metric scale, matching the paper's motivation that curvature changes available metric volume.
 - The final scoring contract omits baseline methods from `scores.json` to avoid invalid paper-number consistency checks on substitute-data baseline scales; baseline raw outputs remain under ignored `outputs/baselines/` after reproduction runs.
+- Added the axiom experiment as a secondary claim because it is one of the paper's theoretical properties and can be validated without external data.
 
 ## Deviations from Paper
 

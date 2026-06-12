@@ -91,6 +91,23 @@ def main() -> None:
             }
         }
 
+        axiom = method["axiom_checks"]
+        base = float(axiom["base"])
+        scale_factor = float(axiom["scale_factor"])
+        expected_scaled = (scale_factor ** 2) * base
+        denom = max(abs(base), 1e-12)
+        scaled_denom = max(abs(expected_scaled), 1e-12)
+        scores["experiments"]["axiomatic_properties"] = {
+            "results": {
+                "pldiv": {
+                    "permutation_relative_error": abs(float(axiom["permuted"]) - base) / denom,
+                    "twin_relative_error": abs(float(axiom["with_duplicate"]) - base) / denom,
+                    "scale_quadratic_relative_error": abs(float(axiom["scaled"]) - expected_scaled) / scaled_denom,
+                    "scale_monotonic": float(float(axiom["scaled"]) > base),
+                }
+            }
+        }
+
         curv = method["curvature"]
         scores["experiments"]["curvature_regression"] = {
             "results": {

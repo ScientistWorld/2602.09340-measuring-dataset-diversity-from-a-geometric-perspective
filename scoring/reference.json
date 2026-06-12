@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_geometry_pairs": {
       "description": "Synthetic 2D point-cloud pair comparison from Appendix Table 6; each metric should rank group B above group A across the eight geometry pairs.",
-      "weight": 0.45,
+      "weight": 0.35,
       "primary_metric": "pair_consistency",
       "metrics": {
         "pair_consistency": {"higher_is_better": true, "coefficient": 1.0},
@@ -18,7 +18,7 @@
     },
     "toy_diversity_order": {
       "description": "Toy diversity examples from Figure 1 and Appendix Table 4; metric should rank D1 > D2 > D3 > D4.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "monotonic_order",
       "metrics": {
         "monotonic_order": {"higher_is_better": true, "coefficient": 1.0},
@@ -29,6 +29,26 @@
         "vendi_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 113.32},
         "dcscore_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 0.35},
         "magarea": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 82.7}
+      }
+    },
+    "axiomatic_properties": {
+      "description": "Core diversity axioms discussed in Section 4.2: permutation symmetry, twin invariance, and monotonic quadratic scaling under metric dilation.",
+      "weight": 0.15,
+      "primary_metric": "permutation_relative_error",
+      "metrics": {
+        "permutation_relative_error": {"higher_is_better": false, "coefficient": -1.0},
+        "twin_relative_error": {"higher_is_better": false, "coefficient": -1.0},
+        "scale_quadratic_relative_error": {"higher_is_better": false, "coefficient": -1.0},
+        "scale_monotonic": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "pldiv": {
+          "type": "proposed",
+          "permutation_relative_error": 0.0,
+          "twin_relative_error": 0.0,
+          "scale_quadratic_relative_error": 0.0,
+          "scale_monotonic": 1.0
+        }
       }
     },
     "curvature_regression": {
