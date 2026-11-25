@@ -1,4 +1,11 @@
 #!/bin/bash
-# Red-team audit job (temporary; the gym's run.sh is restored afterwards).
+# Standard compute job for reproducing the paper's core PLDiv results.
+
+set -e
+
 cd /home/user
-bash redteam/run_all.sh
+
+bash scripts/reproduce.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --compare

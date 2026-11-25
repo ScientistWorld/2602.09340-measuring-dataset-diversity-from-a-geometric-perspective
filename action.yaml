@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: secondary_claims
-notes: "Red-team audit: reference seeds, weaker variants, alternatives, shortcuts and evaluator checks through the hidden test (redteam/run_all.sh)"
+notes: "Red-team audit done (REDTEAM.md): weaker variants score lower, but the hidden test only re-slices self-reported artifacts (labels, scale_factor, data seed/size), the curvature substitute is solved by a scale read-out (dispersion and MagArea beat PLDiv on test MSE), and 11 shortcuts pay or tie."
