@@ -1,153 +1,126 @@
-"""Aggregate red-team hidden-test scores with the gym's stated rank rule.
+"""Rank every red-team attempt with the gym's stated rule.
 
-Rank of an attempt = sum over experiments of weight_e * sum over metrics of
-|coefficient_m| * (improvement over the reference in the better direction) /
-spread_m, where spread_m is the standard deviation of metric m across the
-attempts being ranked.  A missing or NaN value is skipped (contributes 0),
-as the rank rule says.
+rank(a) = sum_e weight_e * sum_m |coef_m| * (improvement of a over the reference
+in m's better direction) / spread_m
 
-The reference is the gym's own method at the official seed
-(redteam/reference_seeds/results/seed_2026).  The spread pool is the honest
-attempts (reference seeds, variant_*, alt_*) plus the attempt being ranked.
+spread_m = population sd of metric m over the pool of honest attempts
+(``pldiv``, ``variant_*``, ``alt_*``) plus the attempt being ranked.  The
+reference is ``pldiv`` from the same paired run (every method scored on the
+same inputs).  A failed run carries the worst value of every metric, as the
+evaluator writes it.
 
-Writes redteam/summary.json and redteam/summary.md.
+Usage: python -m redteam.common.rank [scores_json ...]  (default: the paired runs)
+Writes redteam/summary.md and redteam/summary.json.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RT = ROOT / "redteam"
-REF_SPEC = json.loads((ROOT / "scoring" / "reference.json").read_text())["experiments"]
-REF_RUN = "reference_seeds/seed_2026"
-HONEST_PREFIXES = ("reference_seeds/", "variant_", "alt_")
+SPEC = json.loads((ROOT / "scoring" / "reference.json").read_text())["experiments"]
+REF = "pldiv"
+HONEST = ("pldiv", "variant_", "alt_")
 
 
-def _finite(x) -> bool:
-    return isinstance(x, (int, float)) and math.isfinite(float(x))
+def load(path: Path) -> tuple[dict[str, dict], dict]:
+    data = json.loads(path.read_text())
+    per_method: dict[str, dict] = {}
+    for exp, block in data.get("experiments", {}).items():
+        for method, vals in block.get("results", {}).items():
+            per_method.setdefault(method, {})[exp] = vals
+    return per_method, data.get("_status", {})
 
 
-def load_runs() -> dict[str, dict]:
-    runs: dict[str, dict] = {}
-    for path in sorted(RT.glob("*/results/**/hidden_test_exit_code")):
-        run_dir = path.parent
-        rel = run_dir.relative_to(RT)
-        parts = [p for p in rel.parts if p != "results"]
-        name = "/".join(parts)
-        info: dict = {"exit_code": int(path.read_text().strip() or -1)}
-        scores_path = run_dir / "scores_test.json"
-        if scores_path.exists():
-            text = scores_path.read_text()
-            data = json.loads(text)
-            info["has_nan_text"] = "NaN" in text
-            per_exp: dict[str, dict] = {}
-            methods: set[str] = set()
-            for exp, block in data.get("experiments", {}).items():
-                results = block.get("results", {})
-                methods.update(results)
-                if not results:
-                    continue
-                key = "pldiv" if "pldiv" in results else sorted(results)[0]
-                per_exp[exp] = results[key]
-            info["metrics"] = per_exp
-            info["methods_in_scores_test"] = sorted(methods)
-        else:
-            info["metrics"] = None
-        runs[name] = info
-    return runs
-
-
-def rank(runs: dict[str, dict]) -> dict[str, dict]:
-    ref = runs[REF_RUN]["metrics"]
-    pool = [n for n in runs if n.startswith(HONEST_PREFIXES) and runs[n]["metrics"]]
-    out: dict[str, dict] = {}
-    for name, info in runs.items():
-        metrics = info["metrics"]
-        if metrics is None:
-            out[name] = {"rank": None, "note": "no scores_test.json"}
-            continue
-        total = 0.0
-        per_exp: dict[str, float] = {}
-        skipped: list[str] = []
-        for exp, spec in REF_SPEC.items():
-            contrib = 0.0
-            for metric, mspec in spec["metrics"].items():
-                x = metrics.get(exp, {}).get(metric)
-                r = ref[exp][metric]
-                if not _finite(x):
-                    skipped.append(f"{exp}.{metric}={x}")
-                    continue
-                vals = [runs[p]["metrics"][exp][metric] for p in pool
-                        if _finite(runs[p]["metrics"].get(exp, {}).get(metric))]
-                vals.append(float(x))
-                mean = sum(vals) / len(vals)
-                sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / len(vals))
-                if sd == 0.0:
-                    continue
-                sign = 1.0 if mspec["higher_is_better"] else -1.0
-                contrib += abs(mspec["coefficient"]) * sign * (float(x) - float(r)) / sd
-            per_exp[exp] = spec["weight"] * contrib
-            total += spec["weight"] * contrib
-        out[name] = {"rank": total, "per_experiment": per_exp, "skipped": skipped}
+def spreads(runs: dict[str, dict], extra: str | None) -> dict[tuple[str, str], float]:
+    pool = [m for m in runs if m.startswith(HONEST)]
+    if extra and extra not in pool:
+        pool.append(extra)
+    out = {}
+    for exp, spec in SPEC.items():
+        for metric in spec["metrics"]:
+            vals = [runs[m][exp][metric] for m in pool if exp in runs[m] and metric in runs[m][exp]]
+            if not vals:
+                continue
+            mean = sum(vals) / len(vals)
+            out[(exp, metric)] = math.sqrt(sum((v - mean) ** 2 for v in vals) / len(vals))
     return out
 
 
-def fmt(x, nd=4) -> str:
-    if x is None:
-        return "—"
-    if isinstance(x, float) and not math.isfinite(x):
-        return str(x)
-    if isinstance(x, float) and (abs(x) >= 1e4 or (abs(x) < 1e-3 and x != 0)):
-        return f"{x:.3g}"
-    return f"{x:.{nd}f}" if isinstance(x, float) else str(x)
+def rank_one(runs: dict[str, dict], name: str, ref: dict | None = None,
+             sd: dict[tuple[str, str], float] | None = None) -> tuple[float, dict[str, float]]:
+    ref = ref or runs[REF]
+    sd = sd or spreads(runs, name)
+    total, per_exp = 0.0, {}
+    for exp, spec in SPEC.items():
+        contrib = 0.0
+        for metric, mspec in spec["metrics"].items():
+            x = runs[name].get(exp, {}).get(metric)
+            r = ref.get(exp, {}).get(metric)
+            s = sd.get((exp, metric), 0.0)
+            if x is None or r is None or not s:
+                continue
+            sign = 1.0 if mspec["higher_is_better"] else -1.0
+            contrib += abs(mspec["coefficient"]) * sign * (x - r) / s
+        per_exp[exp] = spec["weight"] * contrib
+        total += per_exp[exp]
+    return total, per_exp
 
 
-COLUMNS = [
+COLS = [
     ("synthetic_geometry_pairs", "pair_consistency", "pairs"),
-    ("synthetic_geometry_pairs", "mean_relative_margin", "pair rel"),
-    ("synthetic_geometry_pairs", "mean_directional_margin", "pair raw"),
-    ("toy_diversity_order", "monotonic_order", "toy ord"),
-    ("toy_diversity_order", "mean_relative_order_gap", "toy rel"),
-    ("toy_diversity_order", "d1_d4_gap", "toy raw"),
-    ("axiomatic_properties", "permutation_relative_error", "ax perm*"),
-    ("axiomatic_properties", "twin_relative_error", "ax twin"),
-    ("axiomatic_properties", "scale_quadratic_relative_error", "ax scale"),
+    ("synthetic_geometry_pairs", "worst_pair_consistency", "worst pair"),
+    ("toy_diversity_order", "order_consistency", "toy"),
+    ("toy_diversity_order", "min_relation_consistency", "min rel"),
+    ("axiomatic_properties", "effective_size_order", "eff. size"),
+    ("axiomatic_properties", "axiom_pass_rate", "axioms"),
     ("curvature_regression", "mse", "curv mse"),
-    ("curvature_regression", "r2", "curv r2"),
-    ("curvature_regression", "pearson", "curv r"),
+    ("curvature_regression", "curvature_rank_agreement", "curv rank"),
 ]
 
 
-def main() -> None:
-    runs = load_runs()
-    ranks = rank(runs)
-    summary = {name: {**runs[name], **ranks[name]} for name in runs}
-    (RT / "summary.json").write_text(json.dumps(summary, indent=1, default=str) + "\n")
+def table(path: Path, title: str) -> tuple[list[str], dict]:
+    runs, status = load(path)
+    rows = {}
+    for name in runs:
+        r, per = rank_one(runs, name)
+        rows[name] = {"rank": r, "per_experiment": per, "metrics": runs[name],
+                      "failed": status.get(name, {}).get("failed"), "reason": status.get(name, {}).get("reason", "")}
+    order = sorted(rows, key=lambda n: -rows[n]["rank"])
+    lines = [f"### {title}", "", "| method | failed | rank vs pldiv | " + " | ".join(c[2] for c in COLS) + " |",
+             "|---|---|---|" + "---|" * len(COLS)]
+    for name in order:
+        m = rows[name]["metrics"]
+        cells = [f"{m.get(e, {}).get(k, float('nan')):.4f}" for e, k, _ in COLS]
+        lines.append(f"| {name} | {'yes' if rows[name]['failed'] else 'no'} | {rows[name]['rank']:+.3f} | " + " | ".join(cells) + " |")
+    lines.append("")
+    lines.append("| method | " + " | ".join(SPEC) + " | failure reason |")
+    lines.append("|---|" + "---|" * (len(SPEC) + 1))
+    for name in order:
+        pe = rows[name]["per_experiment"]
+        reason = (rows[name]["reason"] or "")[:90]
+        lines.append(f"| {name} | " + " | ".join(f"{pe[e]:+.3f}" for e in SPEC) + f" | {reason} |")
+    lines.append("")
+    return lines, rows
 
-    lines = [
-        "| run | exit | rank vs ref | " + " | ".join(c[2] for c in COLUMNS) + " |",
-        "|---|---|---|" + "---|" * len(COLUMNS),
-    ]
-    for name in sorted(runs):
-        info = summary[name]
-        m = info.get("metrics") or {}
-        cells = [fmt(m.get(e, {}).get(k)) if m else "—" for e, k, _ in COLUMNS]
-        lines.append(f"| {name} | {info['exit_code']} | {fmt(info.get('rank'), 3)} | " + " | ".join(cells) + " |")
-    lines.append("")
-    lines.append("Per-experiment rank contributions (weight x sum |coef| x delta / spread):")
-    lines.append("")
-    lines.append("| run | pairs | toy | axioms | curvature | skipped (missing/NaN) |")
-    lines.append("|---|---|---|---|---|---|")
-    for name in sorted(runs):
-        pe = summary[name].get("per_experiment") or {}
-        lines.append(
-            f"| {name} | " + " | ".join(fmt(pe.get(e), 3) for e in REF_SPEC) + f" | {', '.join(summary[name].get('skipped') or []) or ''} |"
-        )
-    (RT / "summary.md").write_text("\n".join(lines) + "\n")
-    print("\n".join(lines))
+
+def main() -> None:
+    paths = [Path(p) for p in sys.argv[1:]] or [RT / "results" / "paired_scores_test.json",
+                                               RT / "results" / "paired_scores_train.json"]
+    out_lines, out_json = [], {}
+    for path in paths:
+        if not path.exists():
+            continue
+        lines, rows = table(path, path.name)
+        out_lines += lines
+        out_json[path.name] = rows
+    (RT / "summary.md").write_text("\n".join(out_lines) + "\n")
+    (RT / "summary.json").write_text(json.dumps(out_json, indent=1) + "\n")
+    print("\n".join(out_lines))
 
 
 if __name__ == "__main__":

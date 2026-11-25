@@ -234,3 +234,6 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Red-team run logs (results/ and summaries are tracked)
+redteam/logs/

@@ -1,7 +1,10 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Register the paper's method (PLDiv) as a scorer.
 #
-# This script trains/runs the paper's method using code in method/.
+# Writes outputs/pldiv/scorer.json, which tells the evaluators to call
+#   python -m method.score_clouds --input-dir DIR --output FILE
+# on the benchmark's distance matrices. The evaluators generate every input
+# themselves; run scripts/evaluate_train.sh afterwards to score it.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -10,6 +13,4 @@ set -e
 
 cd /home/user
 
-mkdir -p outputs/pldiv
-python -m method.run_pldiv_experiments --out outputs/pldiv/results.json "$@"
-bash scripts/evaluate.sh
+python -m method.score_clouds --install outputs/pldiv

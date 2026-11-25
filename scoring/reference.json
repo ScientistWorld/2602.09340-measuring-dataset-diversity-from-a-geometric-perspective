@@ -1,143 +1,126 @@
 {
+  "_note": "results hold the numbers reported in the paper (arXiv 2602.09340), re-expressed in this gym's metric names. The gym's own reference run of the paper's method is scoring/scores_test.json (hidden test) and scoring/scores_train.json. Where the gym's protocol differs from the paper's, the experiment's _setup_note says how; the paper's raw tables are kept under _paper_reported.",
   "experiments": {
     "synthetic_geometry_pairs": {
-      "description": "Synthetic 2D point-cloud pair comparison from Appendix Table 6; each metric should rank group B above group A across the eight geometry pairs.",
-      "weight": 0.35,
-      "primary_metric": "mean_relative_margin",
+      "description": "Eight controlled A/B point-cloud pairs (paper Sec. 5.1, Table 5): B has the richer geometry at comparable spatial scale. Many independent replicates per pair at 25, 50 and 200 points; a score should rank B above A.",
+      "weight": 0.3,
+      "primary_metric": "pair_consistency",
       "metrics": {
         "pair_consistency": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of controlled geometry pairs where the richer-structure cloud receives the higher diversity score."
+          "description": "Probability that a B cloud scores above an A cloud of the same pair and size (over all replicate combinations, ties count 1/2), averaged over the 8 pairs and 3 sizes. The paper's consistency criterion; depends only on the ordering of scores."
         },
-        "mean_directional_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Mean raw signed gap between richer-structure and paired alternative clouds; downweighted because arbitrary score scaling can inflate it."
-        },
-        "mean_relative_margin": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean bounded signed gap normalized by each pair's score magnitudes, reducing incentives to game raw score scale."
-        },
-        "num_pairs_correct": {
+        "worst_pair_consistency": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Count of controlled geometry pairs with the richer-structure cloud ranked higher."
+          "description": "The same probability for the single worst pair type (averaged over sizes): a score that is blind to one kind of structure (loops, bridges, clusters, manifolds) scores low here even if it is right on the others."
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "mean_directional_margin": 0.18, "mean_relative_margin": 0.551071671436805, "num_pairs_correct": 8.0},
-        "vendi_rbf": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 1.21, "num_pairs_correct": 7.0},
-        "dcscore_rbf": {"type": "baseline", "pair_consistency": 0.375, "mean_directional_margin": -0.06, "num_pairs_correct": 3.0},
-        "magarea": {"type": "baseline", "pair_consistency": 0.875, "mean_directional_margin": 21.49, "num_pairs_correct": 7.0}
+        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "worst_pair_consistency": 1.0},
+        "vendi_rbf": {"type": "baseline", "pair_consistency": 0.875, "worst_pair_consistency": 0.0},
+        "dcscore_rbf": {"type": "baseline", "pair_consistency": 0.375, "worst_pair_consistency": 0.0},
+        "magarea": {"type": "baseline", "pair_consistency": 0.875, "worst_pair_consistency": 0.0},
+        "vendi_l1": {"type": "baseline"},
+        "dcscore_l1": {"type": "baseline"}
+      },
+      "_setup_note": "Paper: one realisation of each pair at ~200 points, consistency = fraction of the 8 pairs ordered B > A (PLDiv 8/8, Vendi 7/8, MagArea 7/8, DCScore 3/8). Gym: 20 replicates per pair and size, sizes 25/50/200, scored as P(B > A). worst_pair_consistency for the paper is read off Table 6 (each baseline mis-orders at least one pair).",
+      "_paper_reported": {
+        "table6_scores_A_B": {
+          "ring_vs_disk": {"pldiv": [0.064, 0.262], "vendi": [8.702, 8.746], "dcscore": [2.437, 1.957], "magarea": [125.732, 140.62]},
+          "two_clusters_vs_bridge": {"pldiv": [0.134, 0.15], "vendi": [4.915, 5.132], "dcscore": [1.578, 1.585], "magarea": [143.599, 153.364]},
+          "nested_vs_gaussian": {"pldiv": [0.123, 0.623], "vendi": [7.696, 9.641], "dcscore": [1.906, 1.878], "magarea": [141.75, 142.509]},
+          "crescent_vs_blob": {"pldiv": [0.03, 0.147], "vendi": [5.025, 4.469], "dcscore": [1.919, 1.45], "magarea": [127.702, 136.976]},
+          "two_rings_vs_random_cloud": {"pldiv": [0.176, 0.551], "vendi": [11.569, 15.436], "dcscore": [2.257, 2.583], "magarea": [132.447, 140.364]},
+          "snake_vs_blob": {"pldiv": [0.027, 0.156], "vendi": [4.405, 4.589], "dcscore": [1.827, 1.455], "magarea": [141.067, 142.696]},
+          "hole_vs_filled": {"pldiv": [0.096, 0.101], "vendi": [3.458, 3.559], "dcscore": [1.342, 1.352], "magarea": [128.14, 122.926]},
+          "hierarchical_vs_gaussian": {"pldiv": [0.222, 0.42], "vendi": [4.048, 7.972], "dcscore": [1.824, 1.768], "magarea": [63.258, 139.101]}
+        },
+        "consistency_text": "PLDiv 8/8, Vendi Score 7/8, MagArea 7/8, DCScore 3/8 (Sec. 5.1)"
       }
     },
     "toy_diversity_order": {
-      "description": "Toy diversity examples from Figure 1 and Appendix Table 4; metric should rank D1 > D2 > D3 > D4.",
+      "description": "Toy datasets of decreasing diversity (paper Fig. 1, App. D.1): D1 uniform on a square, D2 a self-exciting (Hawkes) clustered pattern, D3 two Gaussian clusters, D4 one Gaussian cluster. Many replicates at 25, 50 and 200 points; a score should order D1 > D2 > D3 > D4.",
       "weight": 0.15,
-      "primary_metric": "mean_relative_order_gap",
+      "primary_metric": "order_consistency",
       "metrics": {
-        "monotonic_order": {
+        "order_consistency": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of checked toy point-cloud order relations that match the expected diversity ordering."
+          "description": "Probability that a D_i cloud scores above a D_{i+1} cloud of the same size (ties 1/2), averaged over the three adjacent relations and three sizes."
         },
-        "d1_d4_gap": {
+        "min_relation_consistency": {
           "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Raw separation between the most and least diverse toy clouds; downweighted because arbitrary score scaling can inflate it."
-        },
-        "mean_relative_order_gap": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Mean bounded normalized gap over checked toy ordering relations, rewarding calibrated separation without raw scale inflation."
+          "coefficient": 0.5,
+          "description": "The same probability for the hardest adjacent relation (averaged over sizes)."
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "monotonic_order": 1.0, "d1_d4_gap": 0.48, "mean_relative_order_gap": 0.314581595220003},
-        "vendi_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 113.32},
-        "dcscore_rbf": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 0.35},
-        "magarea": {"type": "baseline", "monotonic_order": 1.0, "d1_d4_gap": 82.7}
+        "pldiv": {"type": "proposed", "order_consistency": 1.0, "min_relation_consistency": 1.0},
+        "vendi_rbf": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
+        "dcscore_rbf": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
+        "magarea": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
+        "vendi_l1": {"type": "baseline"},
+        "dcscore_l1": {"type": "baseline"}
+      },
+      "_setup_note": "Paper: one realisation of each set with 200 points, every metric orders D1 > D2 > D3 > D4 (Table 4). Gym: 30 replicates per size, sizes 25/50/200; the Hawkes offspring kernel width (0.05) is not given in the paper and was chosen here.",
+      "_paper_reported": {
+        "table4": {
+          "D1": {"pldiv": 0.53, "vendi_rbf": 136.98, "dcscore": 2.67, "magarea": 141.23},
+          "D2": {"pldiv": 0.49, "vendi_rbf": 79.96, "dcscore": 2.63, "magarea": 108.83},
+          "D3": {"pldiv": 0.26, "vendi_rbf": 40.4, "dcscore": 2.48, "magarea": 81.93},
+          "D4": {"pldiv": 0.05, "vendi_rbf": 23.66, "dcscore": 2.32, "magarea": 58.53}
+        }
       }
     },
     "axiomatic_properties": {
-      "description": "Core diversity axioms discussed in Section 4.2: minimum on collapsed data, positive effective-size behavior, permutation symmetry, twin invariance, and monotonic quadratic scaling under metric dilation.",
+      "description": "The paper's diversity axioms (Sec. 4.2, App. C.2): symmetry, twin (redundancy) invariance, monotonicity under dilation, and effective size (minimum on a collapsed cloud, maximum on an equidistant cloud), probed exactly on six base clouds; plus effective size on long-tailed data (App. D.2): a compact cluster that gives 0-100 of its 200 points to a uniform tail should score higher the longer the tail. Any failed exact probe fails the whole run.",
       "weight": 0.15,
-      "primary_metric": "permutation_relative_error",
+      "primary_metric": "effective_size_order",
       "metrics": {
-        "collapse_minimum_score": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Absolute diversity assigned to an all-identical collapsed cloud; lower values enforce the minimum-diversity axiom."
-        },
-        "effective_size_positive": {
+        "effective_size_order": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Indicator that a non-collapsed cloud scores above the collapsed-cloud value."
+          "coefficient": 1.0,
+          "description": "Spearman correlation between the score and the number of tail points (0, 20, ..., 100) over 20 replicates per level (App. D.2 long-tail effective-size experiment)."
         },
-        "permutation_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Relative error for the slice's primary axiom probe: permutation symmetry on train and quadratic scale-law consistency on held-out test."
-        },
-        "twin_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Relative score change after adding an exact duplicate point, testing redundancy invariance."
-        },
-        "scale_quadratic_relative_error": {
-          "higher_is_better": false,
-          "coefficient": -1.0,
-          "description": "Relative error from the expected quadratic score scaling under uniform metric dilation."
-        },
-        "scale_monotonic": {
+        "axiom_pass_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Indicator that uniform dilation increases the diversity score."
+          "coefficient": 1.0,
+          "description": "Fraction of the exact axiom probes passed (constraint). A run that fails any probe is scored as failed: worst value in every metric of every experiment."
         }
       },
       "results": {
-        "pldiv": {
-          "type": "proposed",
-          "collapse_minimum_score": 0.0,
-          "effective_size_positive": 1.0,
-          "permutation_relative_error": 0.0,
-          "twin_relative_error": 0.0,
-          "scale_quadratic_relative_error": 0.0,
-          "scale_monotonic": 1.0
-        }
-      }
+        "pldiv": {"type": "proposed", "effective_size_order": 1.0, "axiom_pass_rate": 1.0}
+      },
+      "_setup_note": "Paper: the four axioms are proved for PLDiv (App. C.2); the long-tail illustration (Fig. 6) shows one realisation per level with diversity increasing monotonically (Spearman 1 over its levels). Gym: 20 replicates per level and the D4 core with a tail uniform on [0, 2]^2 (the paper does not give the square)."
     },
     "curvature_regression": {
-      "description": "Curvature prediction from diversity scores using SVR with RBF kernel and 5-fold cross-validation, following Section 5.2 and Appendix D.4.",
-      "weight": 0.35,
+      "description": "Curvature prediction from the diversity score (paper Sec. 5.2, App. D.4): unit geodesic disks sampled on surfaces of constant curvature K in [-2, 2] (construction of Turkes et al. 2022), intrinsic distances; an RBF SVR (C = 1, epsilon = 0.1) maps the score to K under 5-fold cross-validation.",
+      "weight": 0.4,
       "primary_metric": "mse",
       "metrics": {
         "mse": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean squared error of fixed-protocol curvature prediction from the submitted diversity scores."
+          "description": "Mean squared error of curvature predicted from the score (rank-normalised over the clouds; 5-fold CV repeated 5 times), capped at 2.0 (worse than predicting the mean). Depends only on how the score orders the clouds."
         },
-        "r2": {
+        "curvature_rank_agreement": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Coefficient of determination for curvature prediction under the fixed regression protocol."
-        },
-        "pearson": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between predicted and true curvature labels."
+          "description": "Minus the Spearman correlation between the score and K: the paper's claim that negatively curved data are more diverse than positively curved data."
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "mse": 0.039, "r2": 0.97, "pearson": 0.98},
-        "vendi_l1": {"type": "baseline", "mse": 0.229, "r2": 0.83, "pearson": 0.91},
-        "vendi_rbf": {"type": "baseline", "mse": 0.053, "r2": 0.96, "pearson": 0.98},
-        "dcscore_l1": {"type": "baseline", "mse": 0.134, "r2": 0.90, "pearson": 0.95},
-        "dcscore_rbf": {"type": "baseline", "mse": 0.052, "r2": 0.96, "pearson": 0.98},
-        "magarea": {"type": "baseline", "mse": 0.120, "r2": 0.91, "pearson": 0.95}
-      }
+        "pldiv": {"type": "proposed", "mse": 0.039},
+        "vendi_l1": {"type": "baseline", "mse": 0.229},
+        "vendi_rbf": {"type": "baseline", "mse": 0.053},
+        "dcscore_l1": {"type": "baseline", "mse": 0.134},
+        "dcscore_rbf": {"type": "baseline", "mse": 0.052},
+        "magarea": {"type": "baseline", "mse": 0.12}
+      },
+      "_setup_note": "Paper Table 1 (MSE, mean +- sd over 5 CV repeats): PLDiv 0.039 +- 0.001, Sparse PLDiv 0.040 +- 0.001, Vendi RBF 0.053, Vendi L1 0.229, DCScore RBF 0.052, DCScore L1 0.134, MagArea 0.120, on the Turkes et al. point clouds with Euclidean distances on their stored coordinates. Those coordinates mix models (sphere in R^3 for K > 0, a Poincare disk for K < 0), so Euclidean distances there carry a coordinate artifact (the hyperbolic clouds are about half as wide) that a max-distance read-out exploits. The gym regenerates the same construction (unit geodesic disks, 500 points, 300 clouds per slice) with intrinsic geodesic distances, and feeds the SVR the rank-normalised score; MSEs are therefore not on exactly the paper's footing.",
+      "_paper_reported": {"table1_mse": {"vendi_l1": "0.229 +- 0.042", "vendi_rbf": "0.053 +- 0.004", "dcscore_l1": "0.134 +- 0.019", "dcscore_rbf": "0.052 +- 0.004", "magarea": "0.120 +- 0.010", "pldiv": "0.039 +- 0.001", "sparse_pldiv": "0.040 +- 0.001"}}
     }
   }
 }

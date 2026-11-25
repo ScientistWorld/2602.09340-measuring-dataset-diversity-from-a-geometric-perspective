@@ -1,28 +1,13 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# General evaluation entry point (visible train slice) -> scoring/scores.json.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# candidate method code is hidden from a scientist agent.
+# Self-contained in eval/: it never imports method/. Every outputs/<name>/
+# directory is a method; its scorer.json names the command the evaluator runs
+# on the benchmark inputs (see briefing/evaluation.md).
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Candidate artifacts are discovered from outputs/*/results.json by default.
-# Each artifact should contain synthetic_pair_scores, toy_diversity_scores,
-# axiom_checks, and curvature scores as described in briefing/evaluation.md.
-#
-# Example usage:
-#   ./evaluate.sh
-#   ./evaluate.sh --method-output outputs/my_method/results.json
-#
-# Called from run.sh after training, or independently.
+# Usage:
+#   bash scripts/evaluate.sh                 # every method under outputs/
+#   bash scripts/evaluate.sh --only pldiv    # a subset
 
 set -e
 
@@ -30,4 +15,4 @@ cd /home/user
 
 mkdir -p scoring
 
-python -m eval.evaluate_outputs "$@"
+python -m eval.train.evaluate --scores scoring/scores.json "$@"

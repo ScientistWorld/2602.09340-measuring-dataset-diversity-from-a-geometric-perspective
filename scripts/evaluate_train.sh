@@ -1,9 +1,9 @@
 #!/bin/bash
-# Visible train-slice evaluation entry point.
+# Visible train-slice evaluation -> scoring/scores_train.json.
 #
-# Mirrors scripts/evaluate.sh: read method artifacts from outputs/ and write
-# a scoring JSON file. By default, all outputs/*/results.json method artifacts
-# are enumerated; pass --method-output to restrict to one or more artifacts.
+# Scores every outputs/<name>/ method (pass --only NAME ... for a subset). The
+# evaluator generates the train inputs from a public seed, runs each method's
+# scorer once, and recomputes every metric from the raw per-instance scores.
 
 set -e
 

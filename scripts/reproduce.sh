@@ -1,18 +1,9 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the paper's comparison end-to-end on the visible train slice:
+# register the baselines and PLDiv, then score them all with scripts/evaluate.sh.
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes the container is built (environment/) and the working directory is
+# /home/user. No downloads are needed: the evaluators generate every input.
 
 set -e
 

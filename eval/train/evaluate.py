@@ -1,224 +1,353 @@
+"""Train-slice evaluator (public seed).
+
+Every directory ``outputs/<method>/`` is a method.  Its ``scorer.json`` names a
+command (an argv list run from the workspace root).  The evaluator generates
+all benchmark instances itself, writes them as distance matrices to a fresh
+input directory, runs the command once as
+
+    <command> --input-dir <dir> --output <file.json>
+
+and reads back one scalar diversity score per instance.  Every scored number is
+recomputed here from those raw scores; nothing else a method writes is read.
+
+A run fails (and gets the worst value of every metric in every experiment) when
+the scorer is missing or crashes, when any score is missing or non-finite, or
+when an exact axiom probe fails (see ``axiom_checks``).
+
+Usage: python -m eval.train.evaluate [--outputs-dir outputs] [--scores scoring/scores_train.json] [--only NAME ...]
+"""
+
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import pearsonr
-from sklearn.metrics import mean_squared_error, r2_score
+from scipy.stats import rankdata, spearmanr
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.svm import SVR
 
+from eval.train import generators as G
 
-PAIR_EXPERIMENTS = [
-    "ring_vs_disk",
-    "two_clusters_vs_bridge",
-    "nested_vs_gaussian",
-    "crescent_vs_blob",
-    "two_rings_vs_random_cloud",
-    "snake_vs_blob",
-    "hole_vs_filled",
-    "hierarchical_vs_gaussian",
-]
+SLICE = "train"
+SEED = 20260212
+WORKSPACE = Path(__file__).resolve().parents[2]
 
-PAIR_SLICE = [
-    "ring_vs_disk",
-    "nested_vs_gaussian",
-    "two_rings_vs_random_cloud",
-    "hole_vs_filled",
-]
+# Fixed protocol (paper App. D.4 for the SVR).
+SVR_PARAMS = dict(kernel="rbf", C=1.0, epsilon=0.1)
+CV_REPEATS = 5
+CV_FOLDS = 5
+MSE_CAP = 2.0
+AXIOM_REL_TOL = 1e-6
 
-TOY_ORDER_CHECKS = [
-    ("D1", "D2"),
-    ("D2", "D3"),
-]
-
-BASELINE_PAIR_METRICS = ["vendi_rbf", "dcscore_rbf", "magarea"]
-BASELINE_CURVATURE_METRICS = ["vendi_l1", "vendi_rbf", "dcscore_l1", "dcscore_rbf", "magarea"]
+WORST = {
+    "synthetic_geometry_pairs": {"pair_consistency": 0.0, "worst_pair_consistency": 0.0},
+    "toy_diversity_order": {"order_consistency": 0.0, "min_relation_consistency": 0.0},
+    "axiomatic_properties": {"effective_size_order": -1.0, "axiom_pass_rate": 0.0},
+    "curvature_regression": {"mse": MSE_CAP, "curvature_rank_agreement": -1.0},
+}
 
 
-def _read_json(path: Path) -> dict:
-    if not path.exists():
+# ---------------------------------------------------------------------------
+# Metric helpers
+# ---------------------------------------------------------------------------
+
+def prob_greater(hi: np.ndarray, lo: np.ndarray) -> float:
+    """P(score of a 'hi' cloud > score of a 'lo' cloud); ties count one half."""
+
+    hi = np.asarray(hi, dtype=float)[:, None]
+    lo = np.asarray(lo, dtype=float)[None, :]
+    return float(np.mean((hi > lo) + 0.5 * (hi == lo)))
+
+
+def safe_spearman(x, y) -> float:
+    x = np.asarray(x, dtype=float)
+    if np.all(x == x[0]):
+        return 0.0
+    rho = spearmanr(x, y).statistic
+    return 0.0 if not np.isfinite(rho) else float(rho)
+
+
+def curvature_mse(scores: np.ndarray, labels: np.ndarray) -> float:
+    """5x repeated 5-fold CV of an RBF SVR on the rank-normalised score."""
+
+    x = (rankdata(scores) / len(scores)).reshape(-1, 1)
+    mses = []
+    for rep in range(CV_REPEATS):
+        cv = KFold(n_splits=CV_FOLDS, shuffle=True, random_state=rep)
+        pred = cross_val_predict(SVR(**SVR_PARAMS), x, labels, cv=cv)
+        mses.append(float(np.mean((pred - labels) ** 2)))
+    return float(min(np.mean(mses), MSE_CAP))
+
+
+# ---------------------------------------------------------------------------
+# Axiom gate
+# ---------------------------------------------------------------------------
+
+def _close(a: float, b: float) -> bool:
+    return abs(a - b) <= AXIOM_REL_TOL * max(abs(a), abs(b), 1e-300)
+
+
+def _clearly_greater(a: float, b: float) -> bool:
+    return a - b > AXIOM_REL_TOL * max(abs(a), abs(b), 1e-300)
+
+
+def axiom_checks(probe_scores: dict[str, dict[str, float]]) -> list[tuple[str, bool]]:
+    """Exact probes of the paper's axioms (Sec. 4.2, App. C.2) on every base cloud.
+
+    symmetry:      reordering the points does not change the score
+    twin:          adding exact duplicates (one, or a quarter of the points) does not change it
+    monotonicity:  dilating all distances by a > 1 increases it, by a < 1 decreases it
+    effective size: the all-identical cloud of the same size scores strictly lowest, and
+                   the equidistant cloud with the same diameter scores at least as high
+    """
+
+    checks: list[tuple[str, bool]] = []
+    for base, s in probe_scores.items():
+        b = s["base"]
+        checks.append((f"{base}:symmetry_perm1", _close(s["perm1"], b)))
+        checks.append((f"{base}:symmetry_perm2", _close(s["perm2"], b)))
+        checks.append((f"{base}:twin_one", _close(s["dup_one"], b)))
+        checks.append((f"{base}:twin_many", _close(s["dup_many"], b)))
+        checks.append((f"{base}:dilation_0.5", _clearly_greater(b, s["dil_0.5"])))
+        checks.append((f"{base}:dilation_1.5", _clearly_greater(s["dil_1.5"], b)))
+        checks.append((f"{base}:dilation_3.0", _clearly_greater(s["dil_3.0"], b)))
+        others = [s[k] for k in ("base", "perm1", "perm2", "dil_0.5", "dil_1.5", "dil_3.0", "equidistant")]
+        checks.append((f"{base}:collapse_minimum", all(_clearly_greater(v, s["collapse"]) for v in others)))
+        checks.append((f"{base}:equidistant_maximum",
+                       s["equidistant"] >= b or _close(s["equidistant"], b)))
+    return checks
+
+
+# ---------------------------------------------------------------------------
+# Scoring one method from its raw per-instance scores
+# ---------------------------------------------------------------------------
+
+def score_method(raw: dict[tuple[int, str], float], units: list[G.Unit]) -> tuple[dict, dict]:
+    """Return (metrics by experiment, diagnostics). ``raw`` maps (unit, role) -> score."""
+
+    by_exp: dict[str, list[tuple[int, G.Unit]]] = {}
+    for ui, unit in enumerate(units):
+        by_exp.setdefault(unit.experiment, []).append((ui, unit))
+
+    # Pairs: P(B > A) over all replicate combinations, per (pair, size).
+    cells: dict[tuple[str, int], tuple[list, list]] = {}
+    for ui, unit in by_exp["synthetic_geometry_pairs"]:
+        a_list, b_list = cells.setdefault((unit.meta["pair"], unit.meta["n"]), ([], []))
+        a_list.append(raw[(ui, "A")])
+        b_list.append(raw[(ui, "B")])
+    pair_cell = {key: prob_greater(b, a) for key, (a, b) in cells.items()}
+    per_pair = {p: float(np.mean([v for (pp, _), v in pair_cell.items() if pp == p])) for p in G.PAIR_TYPES}
+    pairs = {
+        "pair_consistency": float(np.mean(list(pair_cell.values()))),
+        "worst_pair_consistency": float(min(per_pair.values())),
+    }
+
+    # Toy order: P(D_i > D_{i+1}) per (size, relation).
+    toy_vals: dict[tuple[int, str], list[float]] = {}
+    for ui, unit in by_exp["toy_diversity_order"]:
+        for g in G.TOY_GROUPS:
+            toy_vals.setdefault((unit.meta["n"], g), []).append(raw[(ui, g)])
+    rel_cell = {}
+    for n in G.TOY_SIZES:
+        for hi, lo in zip(G.TOY_GROUPS[:-1], G.TOY_GROUPS[1:]):
+            rel_cell[(n, f"{hi}>{lo}")] = prob_greater(toy_vals[(n, hi)], toy_vals[(n, lo)])
+    per_rel = {r: float(np.mean([v for (_, rr), v in rel_cell.items() if rr == r]))
+               for r in {k[1] for k in rel_cell}}
+    toy = {
+        "order_consistency": float(np.mean(list(rel_cell.values()))),
+        "min_relation_consistency": float(min(per_rel.values())),
+    }
+
+    # Effective size on long-tailed data (App. D.2) + exact axiom probes.
+    tail_x = [raw[(ui, "cloud")] for ui, _ in by_exp["effective_size_long_tail"]]
+    tail_m = [u.meta["m"] for _, u in by_exp["effective_size_long_tail"]]
+    probe_scores = {u.meta["base"]: {p: raw[(ui, p)] for p in G.AXIOM_PROBES} for ui, u in by_exp["axiom_probes"]}
+    checks = axiom_checks(probe_scores)
+    axioms = {
+        "effective_size_order": safe_spearman(tail_x, tail_m),
+        "axiom_pass_rate": float(np.mean([ok for _, ok in checks])),
+    }
+
+    # Curvature regression (Sec. 5.2): SVR on the score, labels never leave the evaluator.
+    curv = sorted(by_exp["curvature_regression"], key=lambda t: t[1].meta["index"])
+    cx = np.asarray([raw[(ui, "cloud")] for ui, _ in curv], dtype=float)
+    ck = np.asarray([u.meta["K"] for _, u in curv], dtype=float)
+    curvature = {
+        "mse": curvature_mse(cx, ck),
+        # Paper: negative curvature spreads points out, so diversity should fall as K rises.
+        "curvature_rank_agreement": -safe_spearman(cx, ck),
+    }
+
+    metrics = {
+        "synthetic_geometry_pairs": pairs,
+        "toy_diversity_order": toy,
+        "axiomatic_properties": axioms,
+        "curvature_regression": curvature,
+    }
+    diagnostics = {
+        "per_pair_consistency": per_pair,
+        "per_toy_relation_consistency": per_rel,
+        "failed_axiom_checks": [name for name, ok in checks if not ok],
+    }
+    return metrics, diagnostics
+
+
+# ---------------------------------------------------------------------------
+# Running methods
+# ---------------------------------------------------------------------------
+
+def discover_methods(outputs_dir: Path, only: list[str] | None) -> list[Path]:
+    if not outputs_dir.is_dir():
+        return []
+    dirs = [d for d in sorted(outputs_dir.iterdir())
+            if d.is_dir() and not d.name.startswith((".", "_"))]
+    if only:
+        dirs = [d for d in dirs if d.name in set(only)]
+    return dirs
+
+
+def write_inputs(units: list[G.Unit], ids: list[tuple[str, int, str]], input_dir: Path) -> None:
+    """Generate every matrix, then write the files in (shuffled) id order."""
+
+    mats: dict[tuple[int, str], np.ndarray] = {}
+    for ui, unit in enumerate(units):
+        for role, mat in G.generate_unit(unit).items():
+            mats[(ui, role)] = mat.astype(np.float32)
+    input_dir.mkdir(parents=True, exist_ok=True)
+    for cid, ui, role in sorted(ids):
+        np.save(input_dir / f"{cid}.npy", mats.pop((ui, role)))
+    manifest = {"format": "distance-matrix-npy-v1", "ids": sorted(c for c, _, _ in ids)}
+    (input_dir / "manifest.json").write_text(json.dumps(manifest) + "\n")
+
+
+def run_scorer(method_dir: Path, input_dir: Path, raw_path: Path) -> str | None:
+    """Run the method's scorer; return an error string or None."""
+
+    spec_path = method_dir / "scorer.json"
+    if not spec_path.is_file():
+        return "no scorer.json"
+    try:
+        spec = json.loads(spec_path.read_text())
+        cmd = spec["command"]
+        if isinstance(cmd, str) or not cmd or not all(isinstance(c, str) for c in cmd):
+            return "scorer.json 'command' must be a non-empty list of strings"
+    except Exception as exc:  # noqa: BLE001
+        return f"unreadable scorer.json: {exc}"
+    log_path = method_dir / f"scorer_{SLICE}.log"
+    with open(log_path, "w") as log:
+        try:
+            proc = subprocess.run(list(cmd) + ["--input-dir", str(input_dir), "--output", str(raw_path)],
+                                  cwd=WORKSPACE, stdout=log, stderr=subprocess.STDOUT)
+        except OSError as exc:
+            return f"scorer could not be started: {exc}"
+    if proc.returncode != 0:
+        return f"scorer exited with code {proc.returncode} (see {log_path})"
+    return None
+
+
+def read_raw(raw_path: Path, ids: list[tuple[str, int, str]]) -> tuple[dict | None, str | None]:
+    try:
+        data = json.loads(raw_path.read_text())
+    except Exception as exc:  # noqa: BLE001
+        return None, f"unreadable scorer output: {exc}"
+    if not isinstance(data, dict):
+        return None, "scorer output must be a JSON object {id: score}"
+    raw: dict[tuple[int, str], float] = {}
+    for cid, ui, role in ids:
+        v = data.get(cid)
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+            return None, f"missing or non-finite score for {cid}"
+        raw[(ui, role)] = float(v)
+    return raw, None
+
+
+def _write(scores_path: Path, results: dict[str, dict], status: dict[str, dict]) -> None:
+    experiments = {exp: {"results": {}} for exp in WORST}
+    for method, metrics in results.items():
+        for exp, vals in metrics.items():
+            experiments[exp]["results"][method] = vals
+    payload = {"slice": SLICE, "experiments": experiments if results else {}, "_status": status}
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = scores_path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, indent=2) + "\n")
+    tmp.replace(scores_path)
+
+
+def evaluate(seed: int, outputs_dir: Path, scores_path: Path, only: list[str] | None = None,
+             diagnostics_path: Path | None = None) -> dict:
+    if scores_path.exists():
+        scores_path.unlink()
+    methods = discover_methods(outputs_dir, only)
+    results = {m.name: json.loads(json.dumps(WORST)) for m in methods}
+    status = {m.name: {"failed": True, "reason": "not scored yet"} for m in methods}
+    _write(scores_path, results, status)
+    if not methods:
+        print(f"no methods found under {outputs_dir}")
         return {}
-    return json.loads(path.read_text())
 
+    tmp_root = WORKSPACE / "tmp"
+    tmp_root.mkdir(exist_ok=True)
+    work = Path(tempfile.mkdtemp(prefix=f"eval_{SLICE}_", dir=tmp_root))
+    diagnostics: dict[str, dict] = {}
+    try:
+        # Phase 1: inputs only.  The plan (which id is which instance, and every
+        # label) is dropped before any method runs and rebuilt after they return.
+        input_dir = work / "inputs"
+        units, id_stream = G.build_plan(seed)
+        write_inputs(units, G.assign_ids(units, id_stream), input_dir)
+        del units, id_stream
 
-def _write_scores(scores: dict, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+        # Phase 2: run every method's scorer on the same inputs.
+        run_errors: dict[str, str | None] = {}
+        for method_dir in methods:
+            run_errors[method_dir.name] = run_scorer(method_dir, input_dir, work / f"raw_{method_dir.name}.json")
 
-
-def _method_key(path: Path, payload: dict) -> str:
-    if path.name == "results.json" and path.parent.name:
-        return path.parent.name
-    return str(payload.get("method") or path.stem)
-
-
-def _candidate_method_outputs(args: argparse.Namespace) -> list[Path]:
-    if args.method_output:
-        candidates = [Path(p) for p in args.method_output]
-    else:
-        candidates = sorted(Path().glob(args.output_glob))
-
-    seen: set[Path] = set()
-    paths: list[Path] = []
-    for path in candidates:
-        resolved = path.resolve()
-        if resolved in seen:
-            continue
-        seen.add(resolved)
-        paths.append(path)
-    return paths
-
-
-def _ordered(values: dict[str, float]) -> bool:
-    return float(values["B"]) > float(values["A"])
-
-
-def _pair_scores(pair_values: dict[str, dict[str, float]], metric: str | None = None) -> dict[str, float]:
-    correct = 0
-    margins: list[float] = []
-    relative_margins: list[float] = []
-    for name in PAIR_SLICE:
-        values = pair_values[name]
-        if metric is None:
-            a_value = float(values["A"])
-            b_value = float(values["B"])
-        else:
-            a_value = float(values["A"][metric])
-            b_value = float(values["B"][metric])
-        correct += int(b_value > a_value)
-        margins.append(b_value - a_value)
-        relative_margins.append((b_value - a_value) / max(abs(a_value) + abs(b_value), 1e-12))
-
-    return {
-        "pair_consistency": correct / len(PAIR_SLICE),
-        "mean_directional_margin": float(np.mean(margins)),
-        "mean_relative_margin": float(np.mean(relative_margins)),
-        "num_pairs_correct": float(correct),
-    }
-
-
-def _toy_scores(toy_values: dict[str, float]) -> dict[str, float]:
-    ordered = 0
-    relative_gaps: list[float] = []
-    for left, right in TOY_ORDER_CHECKS:
-        left_value = float(toy_values[left])
-        right_value = float(toy_values[right])
-        ordered += int(left_value > right_value)
-        relative_gaps.append((left_value - right_value) / max(abs(left_value) + abs(right_value), 1e-12))
-
-    return {
-        "monotonic_order": ordered / len(TOY_ORDER_CHECKS),
-        "d1_d4_gap": float(toy_values["D1"]) - float(toy_values["D4"]),
-        "mean_relative_order_gap": float(np.mean(relative_gaps)),
-    }
-
-
-def _axiom_scores(axiom: dict[str, float]) -> dict[str, float]:
-    base = float(axiom["base"])
-    scale_factor = float(axiom["scale_factor"])
-    expected_scaled = (scale_factor**2) * base
-    denom = max(abs(base), 1e-12)
-    scaled_denom = max(abs(expected_scaled), 1e-12)
-    return {
-        "collapse_minimum_score": abs(float(axiom["identical"])),
-        "effective_size_positive": float(base > float(axiom["identical"])),
-        "permutation_relative_error": abs(float(axiom["permuted"]) - base) / denom,
-        "twin_relative_error": abs(float(axiom["with_duplicate"]) - base) / denom,
-        "scale_quadratic_relative_error": abs(float(axiom["scaled"]) - expected_scaled) / scaled_denom,
-        "scale_monotonic": float(float(axiom["scaled"]) > base),
-    }
-
-
-def _train_indices(count: int) -> np.ndarray:
-    return np.arange(count, dtype=int)[::2]
-
-
-def _svr_scores(labels: list[float], feature_values: list[float]) -> dict[str, float]:
-    y_all = np.asarray(labels, dtype=float)
-    x_all = np.asarray(feature_values, dtype=float)
-    idx = _train_indices(len(y_all))
-    if len(idx) < 5:
-        raise ValueError("curvature_regression train slice needs at least five examples")
-
-    y = y_all[idx]
-    x = x_all[idx].reshape(-1, 1)
-    cv = KFold(n_splits=5, shuffle=True, random_state=2026)
-    pred = cross_val_predict(SVR(kernel="rbf", C=1.0, epsilon=0.1), x, y, cv=cv)
-    corr = pearsonr(y, pred).statistic
-    return {
-        "mse": float(mean_squared_error(y, pred)),
-        "r2": float(r2_score(y, pred)),
-        "pearson": float(corr),
-    }
-
-
-def _put(scores: dict, experiment: str, method: str, metrics: dict[str, float]) -> None:
-    scores["experiments"].setdefault(experiment, {"results": {}})["results"][method] = metrics
-
-
-def _score_candidate_artifact(scores: dict, path: Path, payload: dict) -> None:
-    pair_values = payload.get("synthetic_pair_scores", payload.get("synthetic_pair_pldiv"))
-    if pair_values is None:
-        return
-
-    method = _method_key(path, payload)
-    _put(scores, "synthetic_geometry_pairs", method, _pair_scores(pair_values))
-    toy_values = payload.get("toy_diversity_scores", payload.get("toy_diversity_pldiv"))
-    _put(scores, "toy_diversity_order", method, _toy_scores(toy_values))
-    _put(scores, "axiomatic_properties", method, _axiom_scores(payload["axiom_checks"]))
-
-    curvature = payload["curvature"]
-    curvature_scores = curvature.get("scores", curvature.get("pldiv"))
-    _put(scores, "curvature_regression", method, _svr_scores(curvature["labels"], curvature_scores))
-
-
-def _score_baseline_artifact(scores: dict, payload: dict) -> None:
-    if "synthetic_pair_baselines" not in payload:
-        return
-
-    pair_values = payload["synthetic_pair_baselines"]
-    for metric in BASELINE_PAIR_METRICS:
-        _put(scores, "synthetic_geometry_pairs", metric, _pair_scores(pair_values, metric=metric))
-
-    toy_values = payload["toy_diversity_baselines"]
-    for metric in BASELINE_PAIR_METRICS:
-        values = {key: toy_values[key][metric] for key in ["D1", "D2", "D3", "D4"]}
-        _put(scores, "toy_diversity_order", metric, _toy_scores(values))
-
-    curvature = payload["curvature"]
-    for metric in BASELINE_CURVATURE_METRICS:
-        _put(scores, "curvature_regression", metric, _svr_scores(curvature["labels"], curvature[metric]))
+        # Phase 3: rebuild the plan and score the raw outputs.
+        units, id_stream = G.build_plan(seed)
+        ids = G.assign_ids(units, id_stream)
+        for method_dir in methods:
+            name = method_dir.name
+            err = run_errors[name]
+            raw = None
+            if err is None:
+                raw, err = read_raw(work / f"raw_{name}.json", ids)
+            if err is None:
+                metrics, diag = score_method(raw, units)
+                diagnostics[name] = {"ungated": metrics, **diag}
+                if diag["failed_axiom_checks"]:
+                    err = "axiom gate failed: " + ", ".join(diag["failed_axiom_checks"])
+                else:
+                    results[name] = metrics
+            status[name] = {"failed": err is not None, "reason": err or ""}
+            print(f"[{SLICE}] {name}: {'FAILED - ' + err if err else 'ok'}", flush=True)
+            _write(scores_path, results, status)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    if diagnostics_path is not None:
+        diagnostics_path.parent.mkdir(parents=True, exist_ok=True)
+        diagnostics_path.write_text(json.dumps({"slice": SLICE, "methods": diagnostics, "status": status}, indent=2) + "\n")
+    return {"results": results, "status": status, "diagnostics": diagnostics}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method-output", action="append", default=None)
-    parser.add_argument("--baseline-output", default="outputs/baselines/results.json")
-    parser.add_argument(
-        "--include-baselines",
-        action="store_true",
-        help="Include baseline methods in scores_train.json.",
-    )
-    parser.add_argument("--output-glob", default="outputs/*/results.json")
+    parser.add_argument("--outputs-dir", default="outputs")
     parser.add_argument("--scores", default="scoring/scores_train.json")
+    parser.add_argument("--only", nargs="*", default=None, help="score only these method names")
+    parser.add_argument("--diagnostics", default=None, help="optional JSON path for ungated metrics")
     args = parser.parse_args()
-
-    scores: dict[str, object] = {"slice": "train", "experiments": {}}
-    for path in _candidate_method_outputs(args):
-        payload = _read_json(path)
-        if payload.get("method") == "baselines" or "synthetic_pair_baselines" in payload:
-            continue
-        _score_candidate_artifact(scores, path, payload)
-
-    if args.include_baselines:
-        _score_baseline_artifact(scores, _read_json(Path(args.baseline_output)))
-
-    _write_scores(scores, Path(args.scores))
+    out = evaluate(SEED, WORKSPACE / args.outputs_dir, WORKSPACE / args.scores, args.only,
+                   Path(args.diagnostics) if args.diagnostics else WORKSPACE / "outputs" / "_eval" / f"{SLICE}_diagnostics.json")
+    print(json.dumps({"slice": SLICE, "results": out.get("results", {}), "status": out.get("status", {})}, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
