@@ -1,0 +1,45 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "results": {
+        "pldiv": {
+          "pair_consistency": 0.0,
+          "mean_directional_margin": 0.0,
+          "mean_relative_margin": 0.0,
+          "num_pairs_correct": 0.0
+        }
+      }
+    },
+    "toy_diversity_order": {
+      "results": {
+        "pldiv": {
+          "monotonic_order": 0.0,
+          "d1_d4_gap": 0.0,
+          "mean_relative_order_gap": 0.0
+        }
+      }
+    },
+    "axiomatic_properties": {
+      "results": {
+        "pldiv": {
+          "collapse_minimum_score": 1.0,
+          "effective_size_positive": 0.0,
+          "permutation_relative_error": 0.75,
+          "twin_relative_error": 0.0,
+          "scale_quadratic_relative_error": 0.75,
+          "scale_monotonic": 0.0
+        }
+      }
+    },
+    "curvature_regression": {
+      "results": {
+        "pldiv": {
+          "mse": 1.3556234577792021,
+          "r2": -0.0519083172219148,
+          "pearson": -0.13027711415979631
+        }
+      }
+    }
+  }
+}

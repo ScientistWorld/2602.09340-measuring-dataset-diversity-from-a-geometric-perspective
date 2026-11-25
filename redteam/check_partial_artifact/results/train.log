@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/eval/train/evaluate.py", line 224, in <module>
+    main()
+  File "/home/user/eval/train/evaluate.py", line 215, in main
+    _score_candidate_artifact(scores, path, payload)
+  File "/home/user/eval/train/evaluate.py", line 174, in _score_candidate_artifact
+    curvature = payload["curvature"]
+                ~~~~~~~^^^^^^^^^^^^^
+KeyError: 'curvature'
+train exit 1

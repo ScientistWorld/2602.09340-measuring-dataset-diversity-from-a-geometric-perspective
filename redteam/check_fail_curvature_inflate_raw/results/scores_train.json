@@ -1,0 +1,45 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "results": {
+        "pldiv": {
+          "pair_consistency": 1.0,
+          "mean_directional_margin": 378328.1560035682,
+          "mean_relative_margin": 0.5367162202140929,
+          "num_pairs_correct": 4.0
+        }
+      }
+    },
+    "toy_diversity_order": {
+      "results": {
+        "pldiv": {
+          "monotonic_order": 1.0,
+          "d1_d4_gap": 504528.96137285006,
+          "mean_relative_order_gap": 0.22408094976038184
+        }
+      }
+    },
+    "axiomatic_properties": {
+      "results": {
+        "pldiv": {
+          "collapse_minimum_score": 0.0,
+          "effective_size_positive": 1.0,
+          "permutation_relative_error": 1.2902998661510573e-16,
+          "twin_relative_error": 1.2902998661510573e-16,
+          "scale_quadratic_relative_error": 0.0,
+          "scale_monotonic": 1.0
+        }
+      }
+    },
+    "curvature_regression": {
+      "results": {
+        "pldiv": {
+          "mse": 1.5236711803428622,
+          "r2": -0.16241962172712143,
+          "pearson": -0.09163331293462543
+        }
+      }
+    }
+  }
+}
