@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening check: reference PLDiv through the new scorer-contract evaluators (train/test), then paired red-team (variants, shortcuts, baselines), stale-file check, seed-noise diagnostic, ranks."
+notes: "Hardening check (resumable re-run after preemptions): reference PLDiv on train/test via scorer-contract evaluators + stale-file check, paired red-team (variants, shortcuts), seed-noise diagnostic, baselines, ranks. BLAS pinned to 1 thread."
