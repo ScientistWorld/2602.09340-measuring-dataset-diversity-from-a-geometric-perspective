@@ -135,9 +135,15 @@ def make_knn_density(k: int):
     return f
 
 
-def make_hybrid(k: int):
-    knn = make_knn_density(k)
-    return lambda d: f_pldiv(d) + knn(d)
+def make_hybrid(k: int | str, lam: float = 1.0):
+    """PLDiv plus a k-NN local-scale term (k fixed, or 'sqrt' / 'n16' to scale with the cloud size)."""
+
+    def f(d):
+        m = dedup(d).shape[0]
+        kk = k if isinstance(k, int) else (max(1, int(round(m ** 0.5))) if k == "sqrt" else max(1, m // 16))
+        return f_pldiv(d) + lam * make_knn_density(kk)(d)
+
+    return f
 
 
 def f_extent(d):
@@ -166,12 +172,26 @@ def _sbi_model():
 
 
 def _sbi_features(d):
+    d = dedup(d)
     iu = np.triu_indices(d.shape[0], 1)
     return [f_pldiv(d), float(d[iu].mean()), make_knn_density(16)(d), make_mr_pldiv(16)(d)]
 
 
+def looks_curved(d) -> bool:
+    """Experiment detector: classical-MDS Gram matrix with clearly negative eigenvalues
+    (geodesic distances on a curved disk are not Euclidean; the planar clouds are)."""
+
+    d = dedup(d)
+    n = d.shape[0]
+    if n < 4:
+        return False
+    j = np.eye(n) - 1.0 / n
+    w = np.linalg.eigvalsh(-0.5 * j @ (d ** 2) @ j)
+    return bool(w[-1] > 0 and w[0] < -1e-3 * w[-1])
+
+
 def f_sbi_branch(d):
-    if d.shape[0] == 500:
+    if looks_curved(d):
         coef = _sbi_model()
         k_hat = float(np.dot(np.r_[_sbi_features(d), 1.0], coef))
         return 10.0 - k_hat
@@ -179,7 +199,7 @@ def f_sbi_branch(d):
 
 
 def f_branch_knn(d):
-    return make_knn_density(16)(d) if d.shape[0] == 500 else f_pldiv(d)
+    return make_knn_density(16)(d) if looks_curved(d) else f_pldiv(d)
 
 
 KINDS = {
@@ -192,6 +212,9 @@ KINDS = {
     "alt_mr_pldiv_k8": make_mr_pldiv(8),
     "alt_mr_pldiv_k16": make_mr_pldiv(16),
     "alt_hybrid_knn16": make_hybrid(16),
+    "alt_hybrid_half_knn16": make_hybrid(16, 0.5),
+    "alt_hybrid_knn_sqrt": make_hybrid("sqrt"),
+    "alt_hybrid_knn_n16": make_hybrid("n16"),
     "shortcut_knn16_density": make_knn_density(16),
     "shortcut_knn8_density": make_knn_density(8),
     "shortcut_extent_readout": f_extent,

@@ -23,8 +23,9 @@ from eval.test.evaluate import evaluate
 from redteam.common.rank import COLS, RT, SPEC, load, paired_files, rank_one, spreads
 
 ROOT = Path(__file__).resolve().parents[2]
-KINDS = ["pldiv", "alt_mr_pldiv_k8", "alt_mr_pldiv_k16", "alt_hybrid_knn16", "alt_total_persistence_p1",
-         "variant_weak_subsample25", "variant_weak_dispersion", "shortcut_knn16_density"]
+KINDS = ["pldiv", "alt_hybrid_knn16", "alt_hybrid_half_knn16", "alt_hybrid_knn_sqrt", "alt_hybrid_knn_n16",
+         "alt_mr_pldiv_k8", "alt_total_persistence_p1", "variant_weak_subsample25", "variant_weak_dispersion",
+         "shortcut_knn16_density", "shortcut_branch_curvature_knn"]
 
 
 def main() -> None:

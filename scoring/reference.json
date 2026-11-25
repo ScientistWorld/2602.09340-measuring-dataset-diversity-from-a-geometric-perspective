@@ -18,24 +18,180 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "pair_consistency": 1.0, "worst_pair_consistency": 1.0},
-        "vendi_rbf": {"type": "baseline", "pair_consistency": 0.875, "worst_pair_consistency": 0.0},
-        "dcscore_rbf": {"type": "baseline", "pair_consistency": 0.375, "worst_pair_consistency": 0.0},
-        "magarea": {"type": "baseline", "pair_consistency": 0.875, "worst_pair_consistency": 0.0},
-        "vendi_l1": {"type": "baseline"},
-        "dcscore_l1": {"type": "baseline"}
+        "pldiv": {
+          "type": "proposed",
+          "pair_consistency": 1.0,
+          "worst_pair_consistency": 1.0
+        },
+        "vendi_rbf": {
+          "type": "baseline",
+          "pair_consistency": 0.875,
+          "worst_pair_consistency": 0.0
+        },
+        "dcscore_rbf": {
+          "type": "baseline",
+          "pair_consistency": 0.375,
+          "worst_pair_consistency": 0.0
+        },
+        "magarea": {
+          "type": "baseline",
+          "pair_consistency": 0.875,
+          "worst_pair_consistency": 0.0
+        },
+        "vendi_l1": {
+          "type": "baseline"
+        },
+        "dcscore_l1": {
+          "type": "baseline"
+        }
       },
       "_setup_note": "Paper: one realisation of each pair at ~200 points, consistency = fraction of the 8 pairs ordered B > A (PLDiv 8/8, Vendi 7/8, MagArea 7/8, DCScore 3/8). Gym: 20 replicates per pair and size, sizes 25/50/200, scored as P(B > A). worst_pair_consistency for the paper is read off Table 6 (each baseline mis-orders at least one pair).",
       "_paper_reported": {
         "table6_scores_A_B": {
-          "ring_vs_disk": {"pldiv": [0.064, 0.262], "vendi": [8.702, 8.746], "dcscore": [2.437, 1.957], "magarea": [125.732, 140.62]},
-          "two_clusters_vs_bridge": {"pldiv": [0.134, 0.15], "vendi": [4.915, 5.132], "dcscore": [1.578, 1.585], "magarea": [143.599, 153.364]},
-          "nested_vs_gaussian": {"pldiv": [0.123, 0.623], "vendi": [7.696, 9.641], "dcscore": [1.906, 1.878], "magarea": [141.75, 142.509]},
-          "crescent_vs_blob": {"pldiv": [0.03, 0.147], "vendi": [5.025, 4.469], "dcscore": [1.919, 1.45], "magarea": [127.702, 136.976]},
-          "two_rings_vs_random_cloud": {"pldiv": [0.176, 0.551], "vendi": [11.569, 15.436], "dcscore": [2.257, 2.583], "magarea": [132.447, 140.364]},
-          "snake_vs_blob": {"pldiv": [0.027, 0.156], "vendi": [4.405, 4.589], "dcscore": [1.827, 1.455], "magarea": [141.067, 142.696]},
-          "hole_vs_filled": {"pldiv": [0.096, 0.101], "vendi": [3.458, 3.559], "dcscore": [1.342, 1.352], "magarea": [128.14, 122.926]},
-          "hierarchical_vs_gaussian": {"pldiv": [0.222, 0.42], "vendi": [4.048, 7.972], "dcscore": [1.824, 1.768], "magarea": [63.258, 139.101]}
+          "ring_vs_disk": {
+            "pldiv": [
+              0.064,
+              0.262
+            ],
+            "vendi": [
+              8.702,
+              8.746
+            ],
+            "dcscore": [
+              2.437,
+              1.957
+            ],
+            "magarea": [
+              125.732,
+              140.62
+            ]
+          },
+          "two_clusters_vs_bridge": {
+            "pldiv": [
+              0.134,
+              0.15
+            ],
+            "vendi": [
+              4.915,
+              5.132
+            ],
+            "dcscore": [
+              1.578,
+              1.585
+            ],
+            "magarea": [
+              143.599,
+              153.364
+            ]
+          },
+          "nested_vs_gaussian": {
+            "pldiv": [
+              0.123,
+              0.623
+            ],
+            "vendi": [
+              7.696,
+              9.641
+            ],
+            "dcscore": [
+              1.906,
+              1.878
+            ],
+            "magarea": [
+              141.75,
+              142.509
+            ]
+          },
+          "crescent_vs_blob": {
+            "pldiv": [
+              0.03,
+              0.147
+            ],
+            "vendi": [
+              5.025,
+              4.469
+            ],
+            "dcscore": [
+              1.919,
+              1.45
+            ],
+            "magarea": [
+              127.702,
+              136.976
+            ]
+          },
+          "two_rings_vs_random_cloud": {
+            "pldiv": [
+              0.176,
+              0.551
+            ],
+            "vendi": [
+              11.569,
+              15.436
+            ],
+            "dcscore": [
+              2.257,
+              2.583
+            ],
+            "magarea": [
+              132.447,
+              140.364
+            ]
+          },
+          "snake_vs_blob": {
+            "pldiv": [
+              0.027,
+              0.156
+            ],
+            "vendi": [
+              4.405,
+              4.589
+            ],
+            "dcscore": [
+              1.827,
+              1.455
+            ],
+            "magarea": [
+              141.067,
+              142.696
+            ]
+          },
+          "hole_vs_filled": {
+            "pldiv": [
+              0.096,
+              0.101
+            ],
+            "vendi": [
+              3.458,
+              3.559
+            ],
+            "dcscore": [
+              1.342,
+              1.352
+            ],
+            "magarea": [
+              128.14,
+              122.926
+            ]
+          },
+          "hierarchical_vs_gaussian": {
+            "pldiv": [
+              0.222,
+              0.42
+            ],
+            "vendi": [
+              4.048,
+              7.972
+            ],
+            "dcscore": [
+              1.824,
+              1.768
+            ],
+            "magarea": [
+              63.258,
+              139.101
+            ]
+          }
         },
         "consistency_text": "PLDiv 8/8, Vendi Score 7/8, MagArea 7/8, DCScore 3/8 (Sec. 5.1)"
       }
@@ -57,26 +213,66 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "order_consistency": 1.0, "min_relation_consistency": 1.0},
-        "vendi_rbf": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
-        "dcscore_rbf": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
-        "magarea": {"type": "baseline", "order_consistency": 1.0, "min_relation_consistency": 1.0},
-        "vendi_l1": {"type": "baseline"},
-        "dcscore_l1": {"type": "baseline"}
+        "pldiv": {
+          "type": "proposed",
+          "order_consistency": 1.0,
+          "min_relation_consistency": 1.0
+        },
+        "vendi_rbf": {
+          "type": "baseline",
+          "order_consistency": 1.0,
+          "min_relation_consistency": 1.0
+        },
+        "dcscore_rbf": {
+          "type": "baseline",
+          "order_consistency": 1.0,
+          "min_relation_consistency": 1.0
+        },
+        "magarea": {
+          "type": "baseline",
+          "order_consistency": 1.0,
+          "min_relation_consistency": 1.0
+        },
+        "vendi_l1": {
+          "type": "baseline"
+        },
+        "dcscore_l1": {
+          "type": "baseline"
+        }
       },
       "_setup_note": "Paper: one realisation of each set with 200 points, every metric orders D1 > D2 > D3 > D4 (Table 4). Gym: 30 replicates per size, sizes 25/50/200; the Hawkes offspring kernel width (0.05) is not given in the paper and was chosen here.",
       "_paper_reported": {
         "table4": {
-          "D1": {"pldiv": 0.53, "vendi_rbf": 136.98, "dcscore": 2.67, "magarea": 141.23},
-          "D2": {"pldiv": 0.49, "vendi_rbf": 79.96, "dcscore": 2.63, "magarea": 108.83},
-          "D3": {"pldiv": 0.26, "vendi_rbf": 40.4, "dcscore": 2.48, "magarea": 81.93},
-          "D4": {"pldiv": 0.05, "vendi_rbf": 23.66, "dcscore": 2.32, "magarea": 58.53}
+          "D1": {
+            "pldiv": 0.53,
+            "vendi_rbf": 136.98,
+            "dcscore": 2.67,
+            "magarea": 141.23
+          },
+          "D2": {
+            "pldiv": 0.49,
+            "vendi_rbf": 79.96,
+            "dcscore": 2.63,
+            "magarea": 108.83
+          },
+          "D3": {
+            "pldiv": 0.26,
+            "vendi_rbf": 40.4,
+            "dcscore": 2.48,
+            "magarea": 81.93
+          },
+          "D4": {
+            "pldiv": 0.05,
+            "vendi_rbf": 23.66,
+            "dcscore": 2.32,
+            "magarea": 58.53
+          }
         }
       }
     },
     "axiomatic_properties": {
       "description": "The paper's diversity axioms (Sec. 4.2, App. C.2): symmetry, twin (redundancy) invariance, monotonicity under dilation, and effective size (minimum on a collapsed cloud, maximum on an equidistant cloud), probed exactly on six base clouds; plus effective size on long-tailed data (App. D.2): a compact cluster that gives 0-100 of its 200 points to a uniform tail should score higher the longer the tail. Any failed exact probe fails the whole run.",
-      "weight": 0.15,
+      "weight": 0.1,
       "primary_metric": "effective_size_order",
       "metrics": {
         "effective_size_order": {
@@ -91,19 +287,23 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "effective_size_order": 1.0, "axiom_pass_rate": 1.0}
+        "pldiv": {
+          "type": "proposed",
+          "effective_size_order": 1.0,
+          "axiom_pass_rate": 1.0
+        }
       },
-      "_setup_note": "Paper: the four axioms are proved for PLDiv (App. C.2); the long-tail illustration (Fig. 6) shows one realisation per level with diversity increasing monotonically (Spearman 1 over its levels). Gym: 20 replicates per level and the D4 core with a tail uniform on [0, 2]^2 (the paper does not give the square)."
+      "_setup_note": "Paper: the four axioms are proved for PLDiv (App. C.2); the long-tail illustration (Fig. 6) shows one realisation per level with diversity increasing monotonically (Spearman 1 over its levels). Gym: 20 replicates per level and the D4 core with a tail uniform on [0, 2]^2 (the paper does not give the square). Weight 0.10: a constraint experiment plus an appendix illustration."
     },
     "curvature_regression": {
-      "description": "Curvature prediction from the diversity score (paper Sec. 5.2, App. D.4): unit geodesic disks sampled on surfaces of constant curvature K in [-2, 2] (construction of Turkes et al. 2022), intrinsic distances; an RBF SVR (C = 1, epsilon = 0.1) maps the score to K under 5-fold cross-validation.",
-      "weight": 0.4,
-      "primary_metric": "mse",
+      "description": "Curvature prediction from the diversity score (paper Sec. 5.2, App. D.4): unit geodesic disks sampled on surfaces of constant curvature K in [-2, 2] (construction of Turkes et al. 2022), intrinsic geodesic distances, 200 points per disk, 500 disks; an RBF SVR (C = 1, epsilon = 0.1) maps the score to K under 5-fold cross-validation.",
+      "weight": 0.45,
+      "primary_metric": "log10_mse",
       "metrics": {
-        "mse": {
+        "log10_mse": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Mean squared error of curvature predicted from the score (rank-normalised over the clouds; 5-fold CV repeated 5 times), capped at 2.0 (worse than predicting the mean). Depends only on how the score orders the clouds."
+          "description": "log10 of the mean squared error of curvature predicted from the score (score rank-normalised over the disks; 5-fold CV repeated 5 times; MSE capped at 2.0, i.e. worse than predicting the mean). Lower is better; halving the error lowers it by 0.30 at any error level. Depends only on how the score orders the disks."
         },
         "curvature_rank_agreement": {
           "higher_is_better": true,
@@ -112,15 +312,43 @@
         }
       },
       "results": {
-        "pldiv": {"type": "proposed", "mse": 0.039},
-        "vendi_l1": {"type": "baseline", "mse": 0.229},
-        "vendi_rbf": {"type": "baseline", "mse": 0.053},
-        "dcscore_l1": {"type": "baseline", "mse": 0.134},
-        "dcscore_rbf": {"type": "baseline", "mse": 0.052},
-        "magarea": {"type": "baseline", "mse": 0.12}
+        "pldiv": {
+          "type": "proposed",
+          "log10_mse": -1.4089
+        },
+        "vendi_l1": {
+          "type": "baseline",
+          "log10_mse": -0.6402
+        },
+        "vendi_rbf": {
+          "type": "baseline",
+          "log10_mse": -1.2757
+        },
+        "dcscore_l1": {
+          "type": "baseline",
+          "log10_mse": -0.8729
+        },
+        "dcscore_rbf": {
+          "type": "baseline",
+          "log10_mse": -1.284
+        },
+        "magarea": {
+          "type": "baseline",
+          "log10_mse": -0.9208
+        }
       },
-      "_setup_note": "Paper Table 1 (MSE, mean +- sd over 5 CV repeats): PLDiv 0.039 +- 0.001, Sparse PLDiv 0.040 +- 0.001, Vendi RBF 0.053, Vendi L1 0.229, DCScore RBF 0.052, DCScore L1 0.134, MagArea 0.120, on the Turkes et al. point clouds with Euclidean distances on their stored coordinates. Those coordinates mix models (sphere in R^3 for K > 0, a Poincare disk for K < 0), so Euclidean distances there carry a coordinate artifact (the hyperbolic clouds are about half as wide) that a max-distance read-out exploits. The gym regenerates the same construction (unit geodesic disks, 500 points, 500 clouds per slice) with intrinsic geodesic distances, and feeds the SVR the rank-normalised score; MSEs are therefore not on exactly the paper's footing.",
-      "_paper_reported": {"table1_mse": {"vendi_l1": "0.229 +- 0.042", "vendi_rbf": "0.053 +- 0.004", "dcscore_l1": "0.134 +- 0.019", "dcscore_rbf": "0.052 +- 0.004", "magarea": "0.120 +- 0.010", "pldiv": "0.039 +- 0.001", "sparse_pldiv": "0.040 +- 0.001"}}
+      "_setup_note": "Paper Table 1 (MSE, mean +- sd over 5 CV repeats): PLDiv 0.039 +- 0.001, Sparse PLDiv 0.040 +- 0.001, Vendi RBF 0.053, Vendi L1 0.229, DCScore RBF 0.052, DCScore L1 0.134, MagArea 0.120; results above are their log10 (e.g. log10 0.039 = -1.409). The paper used the Turkes et al. point clouds (500 points each) with Euclidean distances on their stored coordinates, which mix models (sphere in R^3 for K > 0, a scaled Poincare disk for K < 0): there the hyperbolic clouds are about half as wide, a coordinate artifact a max-distance read-out exploits. The gym regenerates the same construction with intrinsic geodesic distances, 200 points per disk (the size of the other experiments' clouds, so the input size does not reveal the experiment) and 500 disks per slice, and feeds the SVR the rank-normalised score. The gym's MSEs are therefore not on exactly the paper's footing.",
+      "_paper_reported": {
+        "table1_mse": {
+          "vendi_l1": "0.229 +- 0.042",
+          "vendi_rbf": "0.053 +- 0.004",
+          "dcscore_l1": "0.134 +- 0.019",
+          "dcscore_rbf": "0.052 +- 0.004",
+          "magarea": "0.120 +- 0.010",
+          "pldiv": "0.039 +- 0.001",
+          "sparse_pldiv": "0.040 +- 0.001"
+        }
+      }
     }
   }
 }

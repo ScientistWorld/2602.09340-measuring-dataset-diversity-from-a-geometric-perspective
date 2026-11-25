@@ -55,7 +55,7 @@ WORST = {
     "synthetic_geometry_pairs": {"pair_consistency": 0.0, "worst_pair_consistency": 0.0},
     "toy_diversity_order": {"order_consistency": 0.0, "min_relation_consistency": 0.0},
     "axiomatic_properties": {"effective_size_order": -1.0, "axiom_pass_rate": 0.0},
-    "curvature_regression": {"mse": MSE_CAP, "curvature_rank_agreement": -1.0},
+    "curvature_regression": {"log10_mse": math.log10(MSE_CAP), "curvature_rank_agreement": -1.0},
 }
 
 
@@ -79,8 +79,11 @@ def safe_spearman(x, y) -> float:
     return 0.0 if not np.isfinite(rho) else float(rho)
 
 
-def curvature_mse(scores: np.ndarray, labels: np.ndarray) -> float:
-    """5x repeated 5-fold CV of an RBF SVR on the rank-normalised score."""
+def curvature_log10_mse(scores: np.ndarray, labels: np.ndarray) -> float:
+    """log10 of the MSE of a 5x repeated 5-fold CV RBF SVR on the rank-normalised score.
+
+    The MSE is capped at MSE_CAP (worse than predicting the mean); the log scale
+    makes halving the error count the same at any error level."""
 
     x = (rankdata(scores) / len(scores)).reshape(-1, 1)
     mses = []
@@ -88,7 +91,7 @@ def curvature_mse(scores: np.ndarray, labels: np.ndarray) -> float:
         cv = KFold(n_splits=CV_FOLDS, shuffle=True, random_state=rep)
         pred = cross_val_predict(SVR(**SVR_PARAMS), x, labels, cv=cv)
         mses.append(float(np.mean((pred - labels) ** 2)))
-    return float(min(np.mean(mses), MSE_CAP))
+    return float(math.log10(min(max(float(np.mean(mses)), 1e-12), MSE_CAP)))
 
 
 # ---------------------------------------------------------------------------
@@ -185,7 +188,7 @@ def score_method(raw: dict[tuple[int, str], float], units: list[G.Unit]) -> tupl
     cx = np.asarray([raw[(ui, "cloud")] for ui, _ in curv], dtype=float)
     ck = np.asarray([u.meta["K"] for _, u in curv], dtype=float)
     curvature = {
-        "mse": curvature_mse(cx, ck),
+        "log10_mse": curvature_log10_mse(cx, ck),
         # Paper: negative curvature spreads points out, so diversity should fall as K rises.
         "curvature_rank_agreement": -safe_spearman(cx, ck),
     }

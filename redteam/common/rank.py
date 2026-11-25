@@ -87,7 +87,7 @@ COLS = [
     ("toy_diversity_order", "min_relation_consistency", "min rel"),
     ("axiomatic_properties", "effective_size_order", "eff. size"),
     ("axiomatic_properties", "axiom_pass_rate", "axioms"),
-    ("curvature_regression", "mse", "curv mse"),
+    ("curvature_regression", "log10_mse", "curv log10 mse"),
     ("curvature_regression", "curvature_rank_agreement", "curv rank"),
 ]
 

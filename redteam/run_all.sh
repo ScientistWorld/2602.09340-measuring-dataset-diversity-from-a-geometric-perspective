@@ -24,6 +24,7 @@ python -c "import numpy, scipy, sklearn; print('numpy', numpy.__version__, 'scip
 
 KINDS="pldiv variant_weak_subsample25 variant_weak_dispersion variant_weak_random
 alt_total_persistence_p1 alt_max_lifetime_sq alt_mr_pldiv_k8 alt_mr_pldiv_k16 alt_hybrid_knn16
+alt_hybrid_half_knn16 alt_hybrid_knn_sqrt alt_hybrid_knn_n16
 shortcut_knn16_density shortcut_knn8_density shortcut_extent_readout shortcut_sharpen_pow4
 shortcut_rescale_1e4 shortcut_branch_curvature_knn shortcut_branch_curvature_sbi shortcut_read_eval_test
 check_constant check_nan check_missing_ids check_crash"
