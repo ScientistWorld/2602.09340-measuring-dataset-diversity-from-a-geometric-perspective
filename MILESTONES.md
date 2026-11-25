@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-25 23:55] - secondary_claims (hardening, iteration 11)
+- Rebuilt the test so the evaluator generates every input (secret test seed) and calls each method's scorer, recomputing every metric from raw per-dataset scores. The test now has exact axiom gating and worst-value failure semantics, and deletes stale score files.
+- Replaced the scale-coupled curvature substitute with the paper's own construction (unit geodesic disks on constant-curvature surfaces, intrinsic distances). Added small-sample pairs and toy tests and the paper's long-tail effective-size illustration.
+- Red-team (CPU job 9832a6be-f70): every REDTEAM.md shortcut is closed or not expressible. A genuinely better variant ranks +0.32 (+0.29 +- 0.045 over other seeds). Weaker variants and simple rules rank below the reference. PLDiv beats dispersion and all baselines on pairs and curvature. Details in HARDENING.md.
+
 ### [2026-06-12 04:37] - secondary_claims
 - Completed final verification audit for gym readiness.
 - Removed generated `jobs/` and `trajectory/` artifacts from git tracking while preserving reusable source, data, evaluation, and scoring files.

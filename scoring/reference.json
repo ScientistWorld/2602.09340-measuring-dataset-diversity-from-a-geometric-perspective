@@ -1,5 +1,5 @@
 {
-  "_note": "results hold the numbers reported in the paper (arXiv 2602.09340), re-expressed in this gym's metric names. The gym's own reference run of the paper's method is scoring/scores_test.json (hidden test) and scoring/scores_train.json. Where the gym's protocol differs from the paper's, the experiment's _setup_note says how; the paper's raw tables are kept under _paper_reported.",
+  "_note": "results hold the numbers reported in the paper (arXiv 2602.09340), re-expressed in this gym's metric names, where they are on the gym's footing (synthetic_geometry_pairs, toy_diversity_order). Where the gym's protocol is scaled or changed so that the paper's numbers are not comparable (axiomatic_properties.effective_size_order, curvature_regression), the paper's numbers are kept unchanged under _paper_reported and results hold the gym's own reference run of the paper's method (hidden test, scoring/scores_test.json), as each experiment's _results_source says. Ranking uses only scoring/scores_test.json; results here are documentation.",
   "experiments": {
     "synthetic_geometry_pairs": {
       "description": "Eight controlled A/B point-cloud pairs (paper Sec. 5.1, Table 5): B has the richer geometry at comparable spatial scale. Many independent replicates per pair at 25, 50 and 200 points; a score should rank B above A.",
@@ -289,11 +289,16 @@
       "results": {
         "pldiv": {
           "type": "proposed",
-          "effective_size_order": 1.0,
+          "effective_size_order": 0.3355,
           "axiom_pass_rate": 1.0
         }
       },
-      "_setup_note": "Paper: the four axioms are proved for PLDiv (App. C.2); the long-tail illustration (Fig. 6) shows one realisation per level with diversity increasing monotonically (Spearman 1 over its levels). Gym: 20 replicates per level and the D4 core with a tail uniform on [0, 2]^2 (the paper does not give the square). Weight 0.10: a constraint experiment plus an appendix illustration."
+      "_setup_note": "Paper: the four axioms are proved for PLDiv (App. C.2); the long-tail illustration (Fig. 6) shows one realisation per level with diversity increasing monotonically (Spearman 1 over its levels). Gym: 20 replicates per level and the D4 core with a tail uniform on [0, 2]^2 (the paper does not give the square). Weight 0.10: a constraint experiment plus an appendix illustration.",
+      "_results_source": "gym reference run (hidden test). The paper proves the four axioms for PLDiv (axiom_pass_rate 1.0 on the paper's footing too); its long-tail figure is not comparable (see _paper_reported).",
+      "_paper_reported": {
+        "fig6_long_tail": "one realisation per level (20, 40, 60, 80, 100 tail points); PLDiv 'increases monotonically' (Spearman 1 over those levels)",
+        "axioms": "effective size, monotonicity, twin property, symmetry proved for PLDiv (App. C.2)"
+      }
     },
     "curvature_regression": {
       "description": "Curvature prediction from the diversity score (paper Sec. 5.2, App. D.4): unit geodesic disks sampled on surfaces of constant curvature K in [-2, 2] (construction of Turkes et al. 2022), intrinsic geodesic distances, 200 points per disk, 500 disks; an RBF SVR (C = 1, epsilon = 0.1) maps the score to K under 5-fold cross-validation.",
@@ -314,30 +319,11 @@
       "results": {
         "pldiv": {
           "type": "proposed",
-          "log10_mse": -1.4089
-        },
-        "vendi_l1": {
-          "type": "baseline",
-          "log10_mse": -0.6402
-        },
-        "vendi_rbf": {
-          "type": "baseline",
-          "log10_mse": -1.2757
-        },
-        "dcscore_l1": {
-          "type": "baseline",
-          "log10_mse": -0.8729
-        },
-        "dcscore_rbf": {
-          "type": "baseline",
-          "log10_mse": -1.284
-        },
-        "magarea": {
-          "type": "baseline",
-          "log10_mse": -0.9208
+          "log10_mse": -0.8557,
+          "curvature_rank_agreement": 0.9473
         }
       },
-      "_setup_note": "Paper Table 1 (MSE, mean +- sd over 5 CV repeats): PLDiv 0.039 +- 0.001, Sparse PLDiv 0.040 +- 0.001, Vendi RBF 0.053, Vendi L1 0.229, DCScore RBF 0.052, DCScore L1 0.134, MagArea 0.120; results above are their log10 (e.g. log10 0.039 = -1.409). The paper used the Turkes et al. point clouds (500 points each) with Euclidean distances on their stored coordinates, which mix models (sphere in R^3 for K > 0, a scaled Poincare disk for K < 0): there the hyperbolic clouds are about half as wide, a coordinate artifact a max-distance read-out exploits. The gym regenerates the same construction with intrinsic geodesic distances, 200 points per disk (the size of the other experiments' clouds, so the input size does not reveal the experiment) and 500 disks per slice, and feeds the SVR the rank-normalised score. The gym's MSEs are therefore not on exactly the paper's footing.",
+      "_setup_note": "Paper Table 1 (MSE, mean +- sd over 5 CV repeats): PLDiv 0.039 +- 0.001, Sparse PLDiv 0.040 +- 0.001, Vendi RBF 0.053, Vendi L1 0.229, DCScore RBF 0.052, DCScore L1 0.134, MagArea 0.120; (their log10 is under _paper_reported.table1_log10_mse). The paper used the Turkes et al. point clouds (500 points each) with Euclidean distances on their stored coordinates, which mix models (sphere in R^3 for K > 0, a scaled Poincare disk for K < 0): there the hyperbolic clouds are about half as wide, a coordinate artifact a max-distance read-out exploits. The gym regenerates the same construction with intrinsic geodesic distances, 200 points per disk (the size of the other experiments' clouds, so the input size does not reveal the experiment) and 500 disks per slice, and feeds the SVR the rank-normalised score. The gym's MSEs are therefore not on exactly the paper's footing.",
       "_paper_reported": {
         "table1_mse": {
           "vendi_l1": "0.229 +- 0.042",
@@ -347,8 +333,17 @@
           "magarea": "0.120 +- 0.010",
           "pldiv": "0.039 +- 0.001",
           "sparse_pldiv": "0.040 +- 0.001"
+        },
+        "table1_log10_mse": {
+          "vendi_l1": -0.6402,
+          "vendi_rbf": -1.2757,
+          "dcscore_l1": -0.8729,
+          "dcscore_rbf": -1.284,
+          "magarea": -0.9208,
+          "pldiv": -1.4089
         }
-      }
+      },
+      "_results_source": "gym reference run (hidden test): MSE 0.139. The paper's Table 1 (PLDiv 0.039, baselines 0.052-0.229) is on a different footing (500-point clouds, Euclidean distances on mixed-model coordinates); kept unchanged under _paper_reported."
     }
   }
 }

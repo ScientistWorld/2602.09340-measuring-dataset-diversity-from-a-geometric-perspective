@@ -40,3 +40,10 @@
 
 - The paper evaluates curvature on the Turkes et al. dataset. This workspace uses a procedural curvature point-cloud substitute because the paper did not provide the dataset files. The evaluation protocol remains the same: scalar diversity score, RBF SVR, 5-fold cross-validation, and MSE/R2/Pearson metrics.
 - Text and image embedding experiments are not included in the first submission to avoid large model and dataset downloads. The core geometric PLDiv method and the paper's synthetic/curvature evaluation logic are implemented.
+
+## Iteration 11 (hardening)
+
+- **New design.** Evaluator-owned inputs and a scorer contract (`data/cloud_io.py`). Curvature uses the paper's construction (Turkes et al.) with intrinsic distances. The axioms are an exact gate. The pairs and toy tests use replicates at 25, 50 and 200 points. The long-tail effective-size test is added.
+- **Reference (hidden test).** Pairs 0.971 / 0.864. Toy 0.920 / 0.766. Axioms pass, long tail 0.336. Curvature log10 MSE -0.856 (MSE 0.139).
+- **Red-team.** The adaptive PLDiv + k-NN hybrid ranks +0.32; full results in `HARDENING.md` and `redteam/summary.md`.
+- **Superseded.** The "procedural curvature substitute" notes above describe the pre-hardening gym.

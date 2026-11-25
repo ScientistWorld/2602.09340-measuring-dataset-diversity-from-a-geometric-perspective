@@ -1,12 +1,13 @@
 #!/bin/bash
-# Compute job: reproduce the reference end to end, then (hardening only) the red-team.
+# Compute job: reproduce the reference (the paper's method, PLDiv) end to end.
 #
 #   1. Register PLDiv and score it on the visible train slice
 #      (scoring/scores_train.json, scoring/scores.json) and on the hidden test
 #      (scoring/scores_test.json) - the reference every attempt is ranked against.
 #      A forged scoring/scores_test.json is planted first; the hidden test must replace it.
-#   2. redteam/run_all.sh (if present): paired runs of variants, shortcuts and
-#      baselines, seed noise, ranks. Resumable; does not touch outputs/ or scoring/.
+#   2. Only with RUN_REDTEAM=1: redteam/run_all.sh - paired runs of variants,
+#      shortcuts and baselines, seed noise, ranks (see HARDENING.md). Resumable;
+#      does not touch outputs/ or scoring/.
 # Both stages are skipped when already completed for the same code (jobs can be preempted).
 
 cd /home/user
@@ -34,7 +35,7 @@ else
   echo "== reference already done for code $STAMP"
 fi
 
-if [ "${SKIP_REDTEAM:-0}" != "1" ] && [ -f redteam/run_all.sh ]; then
+if [ "${RUN_REDTEAM:-0}" = "1" ] && [ -f redteam/run_all.sh ]; then
   echo "== red-team $(date -u +%FT%TZ)"
   bash redteam/run_all.sh
 fi

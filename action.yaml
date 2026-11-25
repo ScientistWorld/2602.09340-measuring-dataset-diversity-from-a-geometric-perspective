@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening check v2: curvature disks at 200 points (size no longer identifies the experiment), log10 MSE, weights pairs .30 toy .15 axioms .10 curvature .45; reference + stale check, paired red-team incl. adaptive hybrids and structural branch shortcuts, seed noise, baselines, ranks."
+notes: "Hardened: evaluator-owned inputs + scorer contract, exact axiom gate, worst-value failures, intrinsic curvature disks (log10 MSE); all REDTEAM shortcuts closed; better variant +0.32 (+0.29±0.045 other seeds); see HARDENING.md."

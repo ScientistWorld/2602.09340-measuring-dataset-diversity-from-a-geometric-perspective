@@ -1,21 +1,26 @@
 # Evaluation Targets
 
-## Primary: synthetic_geometry_pairs
-Tests whether a diversity score detects the intended richer geometry in controlled paired point clouds.
-- **Metric**: `mean_relative_margin` (higher is better), with `pair_consistency` and `num_pairs_correct` as supporting checks.
-- **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
+All targets are scored by the evaluators from a method's raw per-dataset scores. Each method registers `outputs/<name>/scorer.json` (contract in `briefing/evaluation.md`).
+- `bash scripts/evaluate_train.sh` scores the visible train slice.
+- `bash scripts/evaluate_test.sh` (no arguments) scores the hidden test.
 
-## Primary: toy_diversity_order
-Tests whether a diversity score ranks simple point-cloud examples from most to least diverse.
-- **Metric**: `mean_relative_order_gap` (higher is better), with `monotonic_order` as the ordering check.
-- **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
+## Primary: synthetic_geometry_pairs (weight 0.30)
+Rank the richer-geometry member of eight controlled pairs above its partner, at 25, 50 and 200 points.
+- **Metrics**: `pair_consistency` (primary, ↑), `worst_pair_consistency` (↑).
+- **Reference (PLDiv, hidden test)**: 0.971 / 0.864. Paper: 8/8 pairs.
 
-## Constraint: axiomatic_properties
-Tests whether the diversity score satisfies basic effective-size, invariance, and scaling properties.
-- **Metrics**: `collapse_minimum_score`, `permutation_relative_error`, `twin_relative_error`, and `scale_quadratic_relative_error` (lower is better); `effective_size_positive` and `scale_monotonic` (higher is better)
-- **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
+## Primary: curvature_regression (weight 0.45)
+Predict the curvature K ∈ [−2, 2] of unit geodesic disks (200 points, intrinsic distances) from the score with a fixed RBF-SVR protocol.
+- **Metrics**: `log10_mse` (primary, ↓), `curvature_rank_agreement` (↑).
+- **Reference (PLDiv, hidden test)**: −0.856 (MSE 0.139) / 0.947. Paper: MSE 0.039, on 500-point clouds with a different distance representation, so not directly comparable.
 
-## Primary: curvature_regression
-Tests whether the diversity score preserves enough geometry to predict known curvature labels, not merely broad dispersion.
-- **Metric**: `mse` (lower is better)
-- **Run**: `bash scripts/evaluate.sh` after candidate artifacts are written under `outputs/`.
+## Secondary: toy_diversity_order (weight 0.15)
+Order uniform > self-exciting clustered > two clusters > one cluster, at 25, 50 and 200 points.
+- **Metrics**: `order_consistency` (primary, ↑), `min_relation_consistency` (↑).
+- **Reference (PLDiv, hidden test)**: 0.920 / 0.766.
+
+## Constraint: axiomatic_properties (weight 0.10)
+Exact diversity axioms (symmetry, twin invariance, monotonicity under dilation, minimum on a collapsed cloud, maximum on an equidistant cloud), plus graded effective size on long-tailed data.
+- **Metrics**: `effective_size_order` (primary, ↑), `axiom_pass_rate` (↑).
+- **Reference (PLDiv, hidden test)**: 0.336 / 1.0.
+- Any failed exact probe fails the whole run: every metric of every experiment takes its worst value.
