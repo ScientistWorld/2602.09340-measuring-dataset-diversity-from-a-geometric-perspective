@@ -1,6 +1,42 @@
 {
   "slice": "test",
   "methods": {
+    "alt_hybrid_half_knn16": {
+      "ungated": {
+        "synthetic_geometry_pairs": {
+          "pair_consistency": 0.9316666666666666,
+          "worst_pair_consistency": 0.7775
+        },
+        "toy_diversity_order": {
+          "order_consistency": 0.9119753086419754,
+          "min_relation_consistency": 0.7837037037037037
+        },
+        "axiomatic_properties": {
+          "effective_size_order": 0.4869666186227885,
+          "axiom_pass_rate": 1.0
+        },
+        "curvature_regression": {
+          "log10_mse": -1.0207273847923253,
+          "curvature_rank_agreement": 0.9644582578330314
+        }
+      },
+      "per_pair_consistency": {
+        "ring_vs_disk": 0.9958333333333332,
+        "two_clusters_vs_bridge": 1.0,
+        "nested_vs_gaussian": 1.0,
+        "crescent_vs_blob": 0.9758333333333334,
+        "two_rings_vs_random_cloud": 1.0,
+        "snake_vs_blob": 0.8033333333333333,
+        "hole_vs_filled": 0.9008333333333334,
+        "hierarchical_vs_gaussian": 0.7775
+      },
+      "per_toy_relation_consistency": {
+        "D3>D4": 1.0,
+        "D1>D2": 0.7837037037037037,
+        "D2>D3": 0.9522222222222222
+      },
+      "failed_axiom_checks": []
+    },
     "alt_hybrid_knn16": {
       "ungated": {
         "synthetic_geometry_pairs": {
@@ -16,8 +52,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.02930798333717937,
-          "curvature_rank_agreement": 0.9892950931803727
+          "log10_mse": -1.1013718616588273,
+          "curvature_rank_agreement": 0.9705123300493204
         }
       },
       "per_pair_consistency": {
@@ -32,8 +68,80 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9022222222222221,
-        "D1>D2": 0.7818518518518518
+        "D1>D2": 0.7818518518518518,
+        "D2>D3": 0.9022222222222221
+      },
+      "failed_axiom_checks": []
+    },
+    "alt_hybrid_knn_n16": {
+      "ungated": {
+        "synthetic_geometry_pairs": {
+          "pair_consistency": 0.9811458333333333,
+          "worst_pair_consistency": 0.9158333333333334
+        },
+        "toy_diversity_order": {
+          "order_consistency": 0.9396296296296297,
+          "min_relation_consistency": 0.8192592592592592
+        },
+        "axiomatic_properties": {
+          "effective_size_order": 0.4842902038834675,
+          "axiom_pass_rate": 1.0
+        },
+        "curvature_regression": {
+          "log10_mse": -1.072843830225853,
+          "curvature_rank_agreement": 0.9683033612134448
+        }
+      },
+      "per_pair_consistency": {
+        "ring_vs_disk": 1.0,
+        "two_clusters_vs_bridge": 0.9824999999999999,
+        "nested_vs_gaussian": 1.0,
+        "crescent_vs_blob": 1.0,
+        "two_rings_vs_random_cloud": 1.0,
+        "snake_vs_blob": 0.9758333333333334,
+        "hole_vs_filled": 0.9158333333333334,
+        "hierarchical_vs_gaussian": 0.975
+      },
+      "per_toy_relation_consistency": {
+        "D3>D4": 1.0,
+        "D1>D2": 0.8192592592592592,
+        "D2>D3": 0.9996296296296295
+      },
+      "failed_axiom_checks": []
+    },
+    "alt_hybrid_knn_sqrt": {
+      "ungated": {
+        "synthetic_geometry_pairs": {
+          "pair_consistency": 0.9369791666666667,
+          "worst_pair_consistency": 0.6975000000000001
+        },
+        "toy_diversity_order": {
+          "order_consistency": 0.9250617283950616,
+          "min_relation_consistency": 0.7751851851851853
+        },
+        "axiomatic_properties": {
+          "effective_size_order": 0.5402131855419132,
+          "axiom_pass_rate": 1.0
+        },
+        "curvature_regression": {
+          "log10_mse": -1.0901753545938102,
+          "curvature_rank_agreement": 0.9696417985671941
+        }
+      },
+      "per_pair_consistency": {
+        "ring_vs_disk": 1.0,
+        "two_clusters_vs_bridge": 0.9941666666666666,
+        "nested_vs_gaussian": 1.0,
+        "crescent_vs_blob": 1.0,
+        "two_rings_vs_random_cloud": 1.0,
+        "snake_vs_blob": 0.8766666666666666,
+        "hole_vs_filled": 0.9274999999999999,
+        "hierarchical_vs_gaussian": 0.6975000000000001
+      },
+      "per_toy_relation_consistency": {
+        "D3>D4": 1.0,
+        "D1>D2": 0.7751851851851853,
+        "D2>D3": 1.0
       },
       "failed_axiom_checks": []
     },
@@ -52,8 +160,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.9200945512130729,
-          "curvature_rank_agreement": 0.5810095880383521
+          "log10_mse": 0.021685489128379216,
+          "curvature_rank_agreement": 0.47774322297289185
         }
       },
       "per_pair_consistency": {
@@ -68,8 +176,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.012962962962962963,
-        "D1>D2": 0.27555555555555555
+        "D1>D2": 0.27555555555555555,
+        "D2>D3": 0.012962962962962963
       },
       "failed_axiom_checks": []
     },
@@ -88,8 +196,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.032013604510021075,
-          "curvature_rank_agreement": 0.9882499369997478
+          "log10_mse": -1.0985237093496805,
+          "curvature_rank_agreement": 0.9703173532694129
         }
       },
       "per_pair_consistency": {
@@ -104,8 +212,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.7329629629629629,
-        "D1>D2": 0.7237037037037037
+        "D1>D2": 0.7237037037037037,
+        "D2>D3": 0.7329629629629629
       },
       "failed_axiom_checks": []
     },
@@ -124,8 +232,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.03604198717145907,
-          "curvature_rank_agreement": 0.9868142512570048
+          "log10_mse": -1.0088532601629032,
+          "curvature_rank_agreement": 0.9635087180348721
         }
       },
       "per_pair_consistency": {
@@ -140,8 +248,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 1.0,
-        "D1>D2": 0.7703703703703703
+        "D1>D2": 0.7703703703703703,
+        "D2>D3": 1.0
       },
       "failed_axiom_checks": []
     },
@@ -160,8 +268,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.07387843267465036,
-          "curvature_rank_agreement": 0.9725441781767127
+          "log10_mse": -0.7427728092225272,
+          "curvature_rank_agreement": 0.9311065724262898
         }
       },
       "per_pair_consistency": {
@@ -176,8 +284,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 1.0,
-        "D1>D2": 0.8992592592592592
+        "D1>D2": 0.8992592592592592,
+        "D2>D3": 1.0
       },
       "failed_axiom_checks": []
     },
@@ -196,7 +304,7 @@
           "axiom_pass_rate": 0.5555555555555556
         },
         "curvature_regression": {
-          "mse": 1.3479862378062735,
+          "log10_mse": 0.12968545831554407,
           "curvature_rank_agreement": -0.0
         }
       },
@@ -212,8 +320,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 0.5,
-        "D2>D3": 0.5,
-        "D1>D2": 0.5
+        "D1>D2": 0.5,
+        "D2>D3": 0.5
       },
       "failed_axiom_checks": [
         "uniform_2d:dilation_0.5",
@@ -257,8 +365,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.0533088815296349,
-          "curvature_rank_agreement": 0.980188400753603
+          "log10_mse": -0.8557432909719822,
+          "curvature_rank_agreement": 0.9473385093540373
         }
       },
       "per_pair_consistency": {
@@ -273,8 +381,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -293,8 +401,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.03280135049138737,
-          "curvature_rank_agreement": 0.98799831999328
+          "log10_mse": -0.9286656537329958,
+          "curvature_rank_agreement": 0.9499112236448946
         }
       },
       "per_pair_consistency": {
@@ -309,8 +417,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -329,8 +437,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.02209540826403527,
-          "curvature_rank_agreement": 0.9920520322081287
+          "log10_mse": -0.9633158911057789,
+          "curvature_rank_agreement": 0.9546959787839151
         }
       },
       "per_pair_consistency": {
@@ -345,8 +453,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -365,8 +473,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 1.2221791679785046,
-          "curvature_rank_agreement": 0.33352415009660036
+          "log10_mse": 0.09719195721835877,
+          "curvature_rank_agreement": 0.288813699254797
         }
       },
       "per_pair_consistency": {
@@ -381,8 +489,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9888888888888889,
-        "D1>D2": 0.6951851851851852
+        "D1>D2": 0.6951851851851852,
+        "D2>D3": 0.9888888888888889
       },
       "failed_axiom_checks": []
     },
@@ -401,8 +509,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.03280135049138737,
-          "curvature_rank_agreement": 0.98799831999328
+          "log10_mse": -1.0921633172952911,
+          "curvature_rank_agreement": 0.969882183528734
         }
       },
       "per_pair_consistency": {
@@ -417,8 +525,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.73,
-        "D1>D2": 0.7307407407407407
+        "D1>D2": 0.7307407407407407,
+        "D2>D3": 0.73
       },
       "failed_axiom_checks": []
     },
@@ -437,8 +545,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.03870231688871205,
-          "curvature_rank_agreement": 0.9857895431581727
+          "log10_mse": -0.994528274623279,
+          "curvature_rank_agreement": 0.9622503450013798
         }
       },
       "per_pair_consistency": {
@@ -453,8 +561,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 0.9981481481481481,
-        "D2>D3": 1.0,
-        "D1>D2": 0.7718518518518519
+        "D1>D2": 0.7718518518518519,
+        "D2>D3": 1.0
       },
       "failed_axiom_checks": []
     },
@@ -473,8 +581,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.0533088815296349,
-          "curvature_rank_agreement": 0.980188400753603
+          "log10_mse": -0.8557432909719822,
+          "curvature_rank_agreement": 0.9473385093540373
         }
       },
       "per_pair_consistency": {
@@ -489,8 +597,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -509,8 +617,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.0533088815296349,
-          "curvature_rank_agreement": 0.980188400753603
+          "log10_mse": -0.8557432909719822,
+          "curvature_rank_agreement": 0.9473385093540373
         }
       },
       "per_pair_consistency": {
@@ -525,8 +633,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -545,8 +653,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.0533088815296349,
-          "curvature_rank_agreement": 0.980188400753603
+          "log10_mse": -0.8557432909719822,
+          "curvature_rank_agreement": 0.9473385093540373
         }
       },
       "per_pair_consistency": {
@@ -561,8 +669,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.9948148148148149,
-        "D1>D2": 0.7662962962962964
+        "D1>D2": 0.7662962962962964,
+        "D2>D3": 0.9948148148148149
       },
       "failed_axiom_checks": []
     },
@@ -581,8 +689,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.10672567402863246,
-          "curvature_rank_agreement": 0.9601532166128663
+          "log10_mse": -0.5518485033900136,
+          "curvature_rank_agreement": 0.8933303253213012
         }
       },
       "per_pair_consistency": {
@@ -597,8 +705,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 1.0,
-        "D2>D3": 0.8607407407407407,
-        "D1>D2": 0.6840740740740742
+        "D1>D2": 0.6840740740740742,
+        "D2>D3": 0.8607407407407407
       },
       "failed_axiom_checks": []
     },
@@ -617,8 +725,8 @@
           "axiom_pass_rate": 0.2777777777777778
         },
         "curvature_regression": {
-          "mse": 1.3853235199800953,
-          "curvature_rank_agreement": -0.008760323041292165
+          "log10_mse": 0.1446505689661646,
+          "curvature_rank_agreement": 0.012763731054924218
         }
       },
       "per_pair_consistency": {
@@ -633,8 +741,8 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 0.4525925925925926,
-        "D2>D3": 0.4985185185185185,
-        "D1>D2": 0.5351851851851852
+        "D1>D2": 0.5351851851851852,
+        "D2>D3": 0.4985185185185185
       },
       "failed_axiom_checks": [
         "uniform_2d:symmetry_perm1",
@@ -693,8 +801,8 @@
           "axiom_pass_rate": 1.0
         },
         "curvature_regression": {
-          "mse": 0.16889838278075947,
-          "curvature_rank_agreement": 0.9357863991455966
+          "log10_mse": -0.4022382077284005,
+          "curvature_rank_agreement": 0.8449390277561111
         }
       },
       "per_pair_consistency": {
@@ -709,14 +817,26 @@
       },
       "per_toy_relation_consistency": {
         "D3>D4": 0.9888888888888889,
-        "D2>D3": 0.9407407407407407,
-        "D1>D2": 0.5918518518518519
+        "D1>D2": 0.5918518518518519,
+        "D2>D3": 0.9407407407407407
       },
       "failed_axiom_checks": []
     }
   },
   "status": {
+    "alt_hybrid_half_knn16": {
+      "failed": false,
+      "reason": ""
+    },
     "alt_hybrid_knn16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_hybrid_knn_n16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_hybrid_knn_sqrt": {
       "failed": false,
       "reason": ""
     },

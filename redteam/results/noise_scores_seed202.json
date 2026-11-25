@@ -3,13 +3,21 @@
   "experiments": {
     "synthetic_geometry_pairs": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "pair_consistency": 0.9371875,
+          "worst_pair_consistency": 0.8175
+        },
         "alt_hybrid_knn16": {
           "pair_consistency": 0.9126041666666665,
           "worst_pair_consistency": 0.7583333333333333
         },
-        "alt_mr_pldiv_k16": {
-          "pair_consistency": 0.6836458333333333,
-          "worst_pair_consistency": 0.38833333333333336
+        "alt_hybrid_knn_n16": {
+          "pair_consistency": 0.9746874999999999,
+          "worst_pair_consistency": 0.8758333333333334
+        },
+        "alt_hybrid_knn_sqrt": {
+          "pair_consistency": 0.9380208333333333,
+          "worst_pair_consistency": 0.7316666666666668
         },
         "alt_mr_pldiv_k8": {
           "pair_consistency": 0.8044791666666665,
@@ -20,6 +28,10 @@
           "worst_pair_consistency": 0.7133333333333334
         },
         "pldiv": {
+          "pair_consistency": 0.9614583333333333,
+          "worst_pair_consistency": 0.8783333333333333
+        },
+        "shortcut_branch_curvature_knn": {
           "pair_consistency": 0.9614583333333333,
           "worst_pair_consistency": 0.8783333333333333
         },
@@ -39,13 +51,21 @@
     },
     "toy_diversity_order": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "order_consistency": 0.9195061728395062,
+          "min_relation_consistency": 0.7999999999999999
+        },
         "alt_hybrid_knn16": {
           "order_consistency": 0.8998765432098766,
           "min_relation_consistency": 0.7907407407407406
         },
-        "alt_mr_pldiv_k16": {
-          "order_consistency": 0.8269135802469135,
-          "min_relation_consistency": 0.7381481481481481
+        "alt_hybrid_knn_n16": {
+          "order_consistency": 0.9454320987654321,
+          "min_relation_consistency": 0.8381481481481482
+        },
+        "alt_hybrid_knn_sqrt": {
+          "order_consistency": 0.9385185185185185,
+          "min_relation_consistency": 0.8155555555555556
         },
         "alt_mr_pldiv_k8": {
           "order_consistency": 0.924320987654321,
@@ -56,6 +76,10 @@
           "min_relation_consistency": 0.937037037037037
         },
         "pldiv": {
+          "order_consistency": 0.9317283950617283,
+          "min_relation_consistency": 0.8014814814814816
+        },
+        "shortcut_branch_curvature_knn": {
           "order_consistency": 0.9317283950617283,
           "min_relation_consistency": 0.8014814814814816
         },
@@ -75,12 +99,20 @@
     },
     "axiomatic_properties": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "effective_size_order": 0.6507913734559684,
+          "axiom_pass_rate": 1.0
+        },
         "alt_hybrid_knn16": {
           "effective_size_order": 0.7072778108490082,
           "axiom_pass_rate": 1.0
         },
-        "alt_mr_pldiv_k16": {
-          "effective_size_order": 0.8243357397108934,
+        "alt_hybrid_knn_n16": {
+          "effective_size_order": 0.630647830944236,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_hybrid_knn_sqrt": {
+          "effective_size_order": 0.6706531881004038,
           "axiom_pass_rate": 1.0
         },
         "alt_mr_pldiv_k8": {
@@ -92,6 +124,10 @@
           "axiom_pass_rate": 1.0
         },
         "pldiv": {
+          "effective_size_order": 0.5747248492857903,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_branch_curvature_knn": {
           "effective_size_order": 0.5747248492857903,
           "axiom_pass_rate": 1.0
         },
@@ -111,47 +147,67 @@
     },
     "curvature_regression": {
       "results": {
-        "alt_hybrid_knn16": {
-          "mse": 0.03057658063209131,
-          "curvature_rank_agreement": 0.9887353149412598
+        "alt_hybrid_half_knn16": {
+          "log10_mse": -1.0455925757425277,
+          "curvature_rank_agreement": 0.966506906027624
         },
-        "alt_mr_pldiv_k16": {
-          "mse": 0.030479707068233802,
-          "curvature_rank_agreement": 0.988695186780747
+        "alt_hybrid_knn16": {
+          "log10_mse": -1.1145575894232866,
+          "curvature_rank_agreement": 0.9715563342253369
+        },
+        "alt_hybrid_knn_n16": {
+          "log10_mse": -1.0797369813550173,
+          "curvature_rank_agreement": 0.9691473005892023
+        },
+        "alt_hybrid_knn_sqrt": {
+          "log10_mse": -1.1025348244409843,
+          "curvature_rank_agreement": 0.9704619298477194
         },
         "alt_mr_pldiv_k8": {
-          "mse": 0.041655696591082855,
-          "curvature_rank_agreement": 0.9847806751227005
+          "log10_mse": -1.023744454487143,
+          "curvature_rank_agreement": 0.9646935547742189
         },
         "alt_total_persistence_p1": {
-          "mse": 0.0797858902198006,
-          "curvature_rank_agreement": 0.9705831783327135
+          "log10_mse": -0.74970565996285,
+          "curvature_rank_agreement": 0.9336565346261384
         },
         "pldiv": {
-          "mse": 0.057884258237363595,
-          "curvature_rank_agreement": 0.9785792423169692
+          "log10_mse": -0.8768505986151285,
+          "curvature_rank_agreement": 0.9503622334489338
+        },
+        "shortcut_branch_curvature_knn": {
+          "log10_mse": -0.922546171437964,
+          "curvature_rank_agreement": 0.9480746402985611
         },
         "shortcut_knn16_density": {
-          "mse": 0.031375235700502255,
-          "curvature_rank_agreement": 0.9884027696110784
+          "log10_mse": -1.072845121041263,
+          "curvature_rank_agreement": 0.9681944967779872
         },
         "variant_weak_dispersion": {
-          "mse": 0.12439141078220368,
-          "curvature_rank_agreement": 0.9528376033504132
+          "log10_mse": -0.5740241307597527,
+          "curvature_rank_agreement": 0.898568298273193
         },
         "variant_weak_subsample25": {
-          "mse": 0.20334499932373767,
-          "curvature_rank_agreement": 0.9219838479353917
+          "log10_mse": -0.4201634851587044,
+          "curvature_rank_agreement": 0.8518337753351013
         }
       }
     }
   },
   "_status": {
+    "alt_hybrid_half_knn16": {
+      "failed": false,
+      "reason": ""
+    },
     "alt_hybrid_knn16": {
       "failed": false,
       "reason": ""
     },
-    "alt_mr_pldiv_k16": {
+    "alt_hybrid_knn_n16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_hybrid_knn_sqrt": {
       "failed": false,
       "reason": ""
     },
@@ -164,6 +220,10 @@
       "reason": ""
     },
     "pldiv": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_branch_curvature_knn": {
       "failed": false,
       "reason": ""
     },

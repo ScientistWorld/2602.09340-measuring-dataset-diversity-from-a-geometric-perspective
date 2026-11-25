@@ -76,23 +76,23 @@
     "curvature_regression": {
       "results": {
         "dcscore_l1": {
-          "mse": 2.0,
+          "log10_mse": 0.3010299956639812,
           "curvature_rank_agreement": -1.0
         },
         "dcscore_rbf": {
-          "mse": 2.0,
+          "log10_mse": 0.3010299956639812,
           "curvature_rank_agreement": -1.0
         },
         "magarea": {
-          "mse": 2.0,
+          "log10_mse": 0.3010299956639812,
           "curvature_rank_agreement": -1.0
         },
         "vendi_l1": {
-          "mse": 2.0,
+          "log10_mse": 0.3010299956639812,
           "curvature_rank_agreement": -1.0
         },
         "vendi_rbf": {
-          "mse": 2.0,
+          "log10_mse": 0.3010299956639812,
           "curvature_rank_agreement": -1.0
         }
       }

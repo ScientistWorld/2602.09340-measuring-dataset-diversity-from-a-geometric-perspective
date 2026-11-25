@@ -28,8 +28,8 @@
     "curvature_regression": {
       "results": {
         "pldiv": {
-          "mse": 0.0533088815296349,
-          "curvature_rank_agreement": 0.980188400753603
+          "log10_mse": -0.8557432909719822,
+          "curvature_rank_agreement": 0.9473385093540373
         }
       }
     }

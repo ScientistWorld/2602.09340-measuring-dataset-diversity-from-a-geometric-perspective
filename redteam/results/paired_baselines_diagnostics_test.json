@@ -16,8 +16,8 @@
           "axiom_pass_rate": 0.4444444444444444
         },
         "curvature_regression": {
-          "mse": 1.2840609044845253,
-          "curvature_rank_agreement": 0.26398041592166366
+          "log10_mse": 0.12083705936673836,
+          "curvature_rank_agreement": 0.2058056232224929
         }
       },
       "per_pair_consistency": {
@@ -32,8 +32,8 @@
       },
       "per_toy_relation_consistency": {
         "D1>D2": 0.8762962962962962,
-        "D3>D4": 0.0,
-        "D2>D3": 1.0
+        "D2>D3": 1.0,
+        "D3>D4": 0.0
       },
       "failed_axiom_checks": [
         "uniform_2d:twin_one",
@@ -83,8 +83,8 @@
           "axiom_pass_rate": 0.4444444444444444
         },
         "curvature_regression": {
-          "mse": 0.9086354450066283,
-          "curvature_rank_agreement": 0.5647071868287472
+          "log10_mse": 0.05371623440340985,
+          "curvature_rank_agreement": 0.43386720746882984
         }
       },
       "per_pair_consistency": {
@@ -99,8 +99,8 @@
       },
       "per_toy_relation_consistency": {
         "D1>D2": 0.592962962962963,
-        "D3>D4": 0.0,
-        "D2>D3": 1.0
+        "D2>D3": 1.0,
+        "D3>D4": 0.0
       },
       "failed_axiom_checks": [
         "uniform_2d:twin_one",
@@ -150,8 +150,8 @@
           "axiom_pass_rate": 0.3148148148148148
         },
         "curvature_regression": {
-          "mse": 0.17432870564929967,
-          "curvature_rank_agreement": 0.9323063852255407
+          "log10_mse": -0.3505467830607987,
+          "curvature_rank_agreement": 0.8180692882771531
         }
       },
       "per_pair_consistency": {
@@ -166,8 +166,8 @@
       },
       "per_toy_relation_consistency": {
         "D1>D2": 0.3974074074074074,
-        "D3>D4": 0.0,
-        "D2>D3": 0.8707407407407408
+        "D2>D3": 0.8707407407407408,
+        "D3>D4": 0.0
       },
       "failed_axiom_checks": [
         "uniform_2d:twin_one",
@@ -224,8 +224,8 @@
           "axiom_pass_rate": 0.4444444444444444
         },
         "curvature_regression": {
-          "mse": 0.9927419730672365,
-          "curvature_rank_agreement": 0.5007744830979324
+          "log10_mse": 0.06497338226218843,
+          "curvature_rank_agreement": 0.3938614474457897
         }
       },
       "per_pair_consistency": {
@@ -240,8 +240,8 @@
       },
       "per_toy_relation_consistency": {
         "D1>D2": 0.8407407407407407,
-        "D3>D4": 0.0,
-        "D2>D3": 1.0
+        "D2>D3": 1.0,
+        "D3>D4": 0.0
       },
       "failed_axiom_checks": [
         "uniform_2d:twin_one",
@@ -291,8 +291,8 @@
           "axiom_pass_rate": 0.4444444444444444
         },
         "curvature_regression": {
-          "mse": 0.19255313985398972,
-          "curvature_rank_agreement": 0.9256536546146185
+          "log10_mse": -0.402672011775463,
+          "curvature_rank_agreement": 0.8425450661802647
         }
       },
       "per_pair_consistency": {
@@ -307,8 +307,8 @@
       },
       "per_toy_relation_consistency": {
         "D1>D2": 0.5759259259259258,
-        "D3>D4": 0.0,
-        "D2>D3": 1.0
+        "D2>D3": 1.0,
+        "D3>D4": 0.0
       },
       "failed_axiom_checks": [
         "uniform_2d:twin_one",

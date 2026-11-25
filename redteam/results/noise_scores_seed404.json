@@ -3,13 +3,21 @@
   "experiments": {
     "synthetic_geometry_pairs": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "pair_consistency": 0.9344791666666666,
+          "worst_pair_consistency": 0.82
+        },
         "alt_hybrid_knn16": {
           "pair_consistency": 0.9113541666666668,
           "worst_pair_consistency": 0.7666666666666666
         },
-        "alt_mr_pldiv_k16": {
-          "pair_consistency": 0.6663541666666667,
-          "worst_pair_consistency": 0.34249999999999997
+        "alt_hybrid_knn_n16": {
+          "pair_consistency": 0.9840625,
+          "worst_pair_consistency": 0.9075000000000001
+        },
+        "alt_hybrid_knn_sqrt": {
+          "pair_consistency": 0.9349999999999999,
+          "worst_pair_consistency": 0.735
         },
         "alt_mr_pldiv_k8": {
           "pair_consistency": 0.8064583333333334,
@@ -20,6 +28,10 @@
           "worst_pair_consistency": 0.7266666666666666
         },
         "pldiv": {
+          "pair_consistency": 0.9651041666666665,
+          "worst_pair_consistency": 0.8850000000000001
+        },
+        "shortcut_branch_curvature_knn": {
           "pair_consistency": 0.9651041666666665,
           "worst_pair_consistency": 0.8850000000000001
         },
@@ -39,13 +51,21 @@
     },
     "toy_diversity_order": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "order_consistency": 0.9238271604938271,
+          "min_relation_consistency": 0.8151851851851851
+        },
         "alt_hybrid_knn16": {
           "order_consistency": 0.9044444444444445,
           "min_relation_consistency": 0.8196296296296296
         },
-        "alt_mr_pldiv_k16": {
-          "order_consistency": 0.8312345679012346,
-          "min_relation_consistency": 0.71
+        "alt_hybrid_knn_n16": {
+          "order_consistency": 0.9351851851851851,
+          "min_relation_consistency": 0.8059259259259259
+        },
+        "alt_hybrid_knn_sqrt": {
+          "order_consistency": 0.9377777777777777,
+          "min_relation_consistency": 0.8133333333333334
         },
         "alt_mr_pldiv_k8": {
           "order_consistency": 0.932962962962963,
@@ -56,6 +76,10 @@
           "min_relation_consistency": 0.9211111111111111
         },
         "pldiv": {
+          "order_consistency": 0.9292592592592592,
+          "min_relation_consistency": 0.7929629629629629
+        },
+        "shortcut_branch_curvature_knn": {
           "order_consistency": 0.9292592592592592,
           "min_relation_consistency": 0.7929629629629629
         },
@@ -75,12 +99,20 @@
     },
     "axiomatic_properties": {
       "results": {
+        "alt_hybrid_half_knn16": {
+          "effective_size_order": 0.589656426252529,
+          "axiom_pass_rate": 1.0
+        },
         "alt_hybrid_knn16": {
           "effective_size_order": 0.6614970324132528,
           "axiom_pass_rate": 1.0
         },
-        "alt_mr_pldiv_k16": {
-          "effective_size_order": 0.73023863203371,
+        "alt_hybrid_knn_n16": {
+          "effective_size_order": 0.589938154119826,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_hybrid_knn_sqrt": {
+          "effective_size_order": 0.6267036408020787,
           "axiom_pass_rate": 1.0
         },
         "alt_mr_pldiv_k8": {
@@ -92,6 +124,10 @@
           "axiom_pass_rate": 1.0
         },
         "pldiv": {
+          "effective_size_order": 0.47865564653752823,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_branch_curvature_knn": {
           "effective_size_order": 0.47865564653752823,
           "axiom_pass_rate": 1.0
         },
@@ -111,47 +147,67 @@
     },
     "curvature_regression": {
       "results": {
-        "alt_hybrid_knn16": {
-          "mse": 0.03370177932853275,
-          "curvature_rank_agreement": 0.9876875667502669
+        "alt_hybrid_half_knn16": {
+          "log10_mse": -0.9899843454076,
+          "curvature_rank_agreement": 0.9612475249900998
         },
-        "alt_mr_pldiv_k16": {
-          "mse": 0.031512530826742595,
-          "curvature_rank_agreement": 0.9885189300757202
+        "alt_hybrid_knn16": {
+          "log10_mse": -1.0656580398241138,
+          "curvature_rank_agreement": 0.9677383029532118
+        },
+        "alt_hybrid_knn_n16": {
+          "log10_mse": -1.0611136491942692,
+          "curvature_rank_agreement": 0.9673218532874132
+        },
+        "alt_hybrid_knn_sqrt": {
+          "log10_mse": -1.0686410676465536,
+          "curvature_rank_agreement": 0.9679048636194545
         },
         "alt_mr_pldiv_k8": {
-          "mse": 0.035008338848440373,
-          "curvature_rank_agreement": 0.9871679166716666
+          "log10_mse": -1.0199059589061816,
+          "curvature_rank_agreement": 0.9642061608246432
         },
         "alt_total_persistence_p1": {
-          "mse": 0.08801344473135872,
-          "curvature_rank_agreement": 0.9670812763251053
+          "log10_mse": -0.6997160666896086,
+          "curvature_rank_agreement": 0.9242889131556524
         },
         "pldiv": {
-          "mse": 0.06415577305241334,
-          "curvature_rank_agreement": 0.9762903051612206
+          "log10_mse": -0.8204207489165831,
+          "curvature_rank_agreement": 0.9425170820683283
+        },
+        "shortcut_branch_curvature_knn": {
+          "log10_mse": -0.8775558919842665,
+          "curvature_rank_agreement": 0.9442328009312037
         },
         "shortcut_knn16_density": {
-          "mse": 0.032606847466365996,
-          "curvature_rank_agreement": 0.9881647846591385
+          "log10_mse": -1.0152499666119381,
+          "curvature_rank_agreement": 0.9638479833919336
         },
         "variant_weak_dispersion": {
-          "mse": 0.1381539144277859,
-          "curvature_rank_agreement": 0.9475207180828722
+          "log10_mse": -0.55352693358405,
+          "curvature_rank_agreement": 0.8912539330157321
         },
         "variant_weak_subsample25": {
-          "mse": 0.1964341478364609,
-          "curvature_rank_agreement": 0.924819315277261
+          "log10_mse": -0.39588081534766106,
+          "curvature_rank_agreement": 0.8421278485113939
         }
       }
     }
   },
   "_status": {
+    "alt_hybrid_half_knn16": {
+      "failed": false,
+      "reason": ""
+    },
     "alt_hybrid_knn16": {
       "failed": false,
       "reason": ""
     },
-    "alt_mr_pldiv_k16": {
+    "alt_hybrid_knn_n16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_hybrid_knn_sqrt": {
       "failed": false,
       "reason": ""
     },
@@ -164,6 +220,10 @@
       "reason": ""
     },
     "pldiv": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_branch_curvature_knn": {
       "failed": false,
       "reason": ""
     },
