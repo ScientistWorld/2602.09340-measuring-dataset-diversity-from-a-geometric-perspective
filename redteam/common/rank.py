@@ -27,13 +27,22 @@ REF = "pldiv"
 HONEST = ("pldiv", "variant_", "alt_")
 
 
-def load(path: Path) -> tuple[dict[str, dict], dict]:
-    data = json.loads(path.read_text())
+def load(path: Path | list[Path]) -> tuple[dict[str, dict], dict]:
+    """Merge one or more scores files of the same slice (same inputs) into one view."""
+
     per_method: dict[str, dict] = {}
-    for exp, block in data.get("experiments", {}).items():
-        for method, vals in block.get("results", {}).items():
-            per_method.setdefault(method, {})[exp] = vals
-    return per_method, data.get("_status", {})
+    status: dict = {}
+    for p in ([path] if isinstance(path, Path) else path):
+        data = json.loads(p.read_text())
+        for exp, block in data.get("experiments", {}).items():
+            for method, vals in block.get("results", {}).items():
+                per_method.setdefault(method, {})[exp] = vals
+        status.update(data.get("_status", {}))
+    return per_method, status
+
+
+def paired_files(slice_name: str) -> list[Path]:
+    return sorted((RT / "results").glob(f"paired_*_scores_{slice_name}.json"))
 
 
 def spreads(runs: dict[str, dict], extra: str | None) -> dict[tuple[str, str], float]:
@@ -83,7 +92,7 @@ COLS = [
 ]
 
 
-def table(path: Path, title: str) -> tuple[list[str], dict]:
+def table(path: Path | list[Path], title: str) -> tuple[list[str], dict]:
     runs, status = load(path)
     rows = {}
     for name in runs:
@@ -109,15 +118,18 @@ def table(path: Path, title: str) -> tuple[list[str], dict]:
 
 
 def main() -> None:
-    paths = [Path(p) for p in sys.argv[1:]] or [RT / "results" / "paired_scores_test.json",
-                                               RT / "results" / "paired_scores_train.json"]
+    if sys.argv[1:]:
+        groups = {Path(p).name: [Path(p)] for p in sys.argv[1:]}
+    else:
+        groups = {f"hidden test (paired, all groups)": paired_files("test"),
+                  f"train slice (paired, all groups)": paired_files("train")}
     out_lines, out_json = [], {}
-    for path in paths:
-        if not path.exists():
+    for title, paths in groups.items():
+        if not paths or "pldiv" not in load(paths)[0]:
             continue
-        lines, rows = table(path, path.name)
+        lines, rows = table(paths, title)
         out_lines += lines
-        out_json[path.name] = rows
+        out_json[title] = rows
     (RT / "summary.md").write_text("\n".join(out_lines) + "\n")
     (RT / "summary.json").write_text(json.dumps(out_json, indent=1) + "\n")
     print("\n".join(out_lines))

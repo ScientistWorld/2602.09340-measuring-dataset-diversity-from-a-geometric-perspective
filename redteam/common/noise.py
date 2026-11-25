@@ -20,7 +20,7 @@ from pathlib import Path
 
 from data.cloud_io import write_scorer_spec
 from eval.test.evaluate import evaluate
-from redteam.common.rank import COLS, RT, SPEC, load, rank_one, spreads
+from redteam.common.rank import COLS, RT, SPEC, load, paired_files, rank_one, spreads
 
 ROOT = Path(__file__).resolve().parents[2]
 KINDS = ["pldiv", "alt_mr_pldiv_k8", "alt_mr_pldiv_k16", "alt_hybrid_knn16", "alt_total_persistence_p1",
@@ -34,11 +34,14 @@ def main() -> None:
     for kind in KINDS:
         write_scorer_spec(out_dir / kind, ["python", "-m", "redteam.common.scorers", "--kind", kind])
 
-    main_runs, _ = load(RT / "results" / "paired_scores_test.json")
+    main_runs, _ = load(paired_files("test"))
     per_seed: dict[int, dict] = {}
     for seed in seeds:
-        path = ROOT / "tmp" / f"noise_scores_{seed}.json"
-        evaluate(seed, out_dir, path, None, None)
+        path = RT / "results" / f"noise_scores_seed{seed}.json"
+        if not path.exists():  # resumable: one file per finished seed
+            tmp = ROOT / "tmp" / f"noise_scores_seed{seed}.json"
+            evaluate(seed, out_dir, tmp, None, None)
+            shutil.move(str(tmp), str(path))
         runs, _ = load(path)
         per_seed[seed] = {}
         for name in runs:

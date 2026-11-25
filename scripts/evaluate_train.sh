@@ -8,6 +8,8 @@
 set -e
 
 cd /home/user
+# One BLAS thread unless the caller says otherwise (the jobs get one CPU; also keeps runs reproducible).
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1} OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1} MKL_NUM_THREADS=${MKL_NUM_THREADS:-1}
 
 mkdir -p scoring
 
