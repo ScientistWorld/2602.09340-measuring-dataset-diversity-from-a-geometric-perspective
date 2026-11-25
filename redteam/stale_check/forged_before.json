@@ -1,0 +1,1 @@
+{"slice": "test", "experiments": {"curvature_regression": {"results": {"pldiv": {"mse": 0.0001}, "ghost_method": {"mse": 0.0}}}}}

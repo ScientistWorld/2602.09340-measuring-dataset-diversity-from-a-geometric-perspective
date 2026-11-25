@@ -1,0 +1,123 @@
+{
+  "slice": "train",
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "results": {
+        "dcscore_l1": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "dcscore_rbf": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "magarea": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "vendi_l1": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "vendi_rbf": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        }
+      }
+    },
+    "toy_diversity_order": {
+      "results": {
+        "dcscore_l1": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "dcscore_rbf": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "magarea": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "vendi_l1": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "vendi_rbf": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        }
+      }
+    },
+    "axiomatic_properties": {
+      "results": {
+        "dcscore_l1": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "dcscore_rbf": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "magarea": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "vendi_l1": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "vendi_rbf": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        }
+      }
+    },
+    "curvature_regression": {
+      "results": {
+        "dcscore_l1": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "dcscore_rbf": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "magarea": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "vendi_l1": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "vendi_rbf": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        }
+      }
+    }
+  },
+  "_status": {
+    "dcscore_l1": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+    },
+    "dcscore_rbf": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+    },
+    "magarea": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, gaussian_5d:equidistant_maximum, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+    },
+    "vendi_l1": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+    },
+    "vendi_rbf": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+    }
+  }
+}

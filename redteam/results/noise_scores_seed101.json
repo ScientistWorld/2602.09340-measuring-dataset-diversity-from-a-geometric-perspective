@@ -1,0 +1,183 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "pair_consistency": 0.8995833333333333,
+          "worst_pair_consistency": 0.75
+        },
+        "alt_mr_pldiv_k16": {
+          "pair_consistency": 0.6717708333333333,
+          "worst_pair_consistency": 0.35083333333333333
+        },
+        "alt_mr_pldiv_k8": {
+          "pair_consistency": 0.7857291666666667,
+          "worst_pair_consistency": 0.4091666666666667
+        },
+        "alt_total_persistence_p1": {
+          "pair_consistency": 0.9189583333333333,
+          "worst_pair_consistency": 0.6900000000000001
+        },
+        "pldiv": {
+          "pair_consistency": 0.9498958333333333,
+          "worst_pair_consistency": 0.8358333333333333
+        },
+        "shortcut_knn16_density": {
+          "pair_consistency": 0.6669791666666667,
+          "worst_pair_consistency": 0.32249999999999995
+        },
+        "variant_weak_dispersion": {
+          "pair_consistency": 0.6190625,
+          "worst_pair_consistency": 0.0
+        },
+        "variant_weak_subsample25": {
+          "pair_consistency": 0.8455208333333334,
+          "worst_pair_consistency": 0.6708333333333334
+        }
+      }
+    },
+    "toy_diversity_order": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "order_consistency": 0.9069135802469136,
+          "min_relation_consistency": 0.8355555555555556
+        },
+        "alt_mr_pldiv_k16": {
+          "order_consistency": 0.8444444444444444,
+          "min_relation_consistency": 0.7129629629629629
+        },
+        "alt_mr_pldiv_k8": {
+          "order_consistency": 0.9355555555555556,
+          "min_relation_consistency": 0.8066666666666666
+        },
+        "alt_total_persistence_p1": {
+          "order_consistency": 0.9790123456790122,
+          "min_relation_consistency": 0.937037037037037
+        },
+        "pldiv": {
+          "order_consistency": 0.9300000000000002,
+          "min_relation_consistency": 0.7944444444444444
+        },
+        "shortcut_knn16_density": {
+          "order_consistency": 0.8446913580246913,
+          "min_relation_consistency": 0.7122222222222222
+        },
+        "variant_weak_dispersion": {
+          "order_consistency": 0.837037037037037,
+          "min_relation_consistency": 0.725925925925926
+        },
+        "variant_weak_subsample25": {
+          "order_consistency": 0.8653086419753087,
+          "min_relation_consistency": 0.6551851851851852
+        }
+      }
+    },
+    "axiomatic_properties": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "effective_size_order": 0.6788232962520157,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_mr_pldiv_k16": {
+          "effective_size_order": 0.7541855007539513,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_mr_pldiv_k8": {
+          "effective_size_order": 0.48907957762751564,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_total_persistence_p1": {
+          "effective_size_order": 0.974214965112874,
+          "axiom_pass_rate": 1.0
+        },
+        "pldiv": {
+          "effective_size_order": 0.49598191037629114,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_knn16_density": {
+          "effective_size_order": 0.7537629089530059,
+          "axiom_pass_rate": 1.0
+        },
+        "variant_weak_dispersion": {
+          "effective_size_order": 0.978018291321383,
+          "axiom_pass_rate": 1.0
+        },
+        "variant_weak_subsample25": {
+          "effective_size_order": 0.7086864501854928,
+          "axiom_pass_rate": 1.0
+        }
+      }
+    },
+    "curvature_regression": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "mse": 0.03070704129222578,
+          "curvature_rank_agreement": 0.988811347245389
+        },
+        "alt_mr_pldiv_k16": {
+          "mse": 0.02952974885529482,
+          "curvature_rank_agreement": 0.9892574610298441
+        },
+        "alt_mr_pldiv_k8": {
+          "mse": 0.03819483930222971,
+          "curvature_rank_agreement": 0.9859069516278066
+        },
+        "alt_total_persistence_p1": {
+          "mse": 0.08483363668653306,
+          "curvature_rank_agreement": 0.9683665294661178
+        },
+        "pldiv": {
+          "mse": 0.060701713657424564,
+          "curvature_rank_agreement": 0.9774175416701666
+        },
+        "shortcut_knn16_density": {
+          "mse": 0.03014001008131804,
+          "curvature_rank_agreement": 0.9889892359569438
+        },
+        "variant_weak_dispersion": {
+          "mse": 0.1208368178582265,
+          "curvature_rank_agreement": 0.9545337381349523
+        },
+        "variant_weak_subsample25": {
+          "mse": 0.18430588572944434,
+          "curvature_rank_agreement": 0.9302644570578281
+        }
+      }
+    }
+  },
+  "_status": {
+    "alt_hybrid_knn16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_mr_pldiv_k16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_mr_pldiv_k8": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_total_persistence_p1": {
+      "failed": false,
+      "reason": ""
+    },
+    "pldiv": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_knn16_density": {
+      "failed": false,
+      "reason": ""
+    },
+    "variant_weak_dispersion": {
+      "failed": false,
+      "reason": ""
+    },
+    "variant_weak_subsample25": {
+      "failed": false,
+      "reason": ""
+    }
+  }
+}

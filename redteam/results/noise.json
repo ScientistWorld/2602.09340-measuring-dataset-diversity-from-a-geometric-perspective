@@ -1,0 +1,1428 @@
+{
+ "seeds": [
+  101,
+  202,
+  303,
+  404
+ ],
+ "per_seed": {
+  "101": {
+   "alt_hybrid_knn16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8995833333333333,
+      "worst_pair_consistency": 0.75
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9069135802469136,
+      "min_relation_consistency": 0.8355555555555556
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6788232962520157,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03070704129222578,
+      "curvature_rank_agreement": 0.988811347245389
+     }
+    },
+    "rank": -0.03162412732262591
+   },
+   "alt_mr_pldiv_k16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6717708333333333,
+      "worst_pair_consistency": 0.35083333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8444444444444444,
+      "min_relation_consistency": 0.7129629629629629
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7541855007539513,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.02952974885529482,
+      "curvature_rank_agreement": 0.9892574610298441
+     }
+    },
+    "rank": -0.5252366426321778
+   },
+   "alt_mr_pldiv_k8": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.7857291666666667,
+      "worst_pair_consistency": 0.4091666666666667
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9355555555555556,
+      "min_relation_consistency": 0.8066666666666666
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.48907957762751564,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03819483930222971,
+      "curvature_rank_agreement": 0.9859069516278066
+     }
+    },
+    "rank": -0.37958472947569427
+   },
+   "alt_total_persistence_p1": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9189583333333333,
+      "worst_pair_consistency": 0.6900000000000001
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9790123456790122,
+      "min_relation_consistency": 0.937037037037037
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.974214965112874,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.08483363668653306,
+      "curvature_rank_agreement": 0.9683665294661178
+     }
+    },
+    "rank": 0.05157807830997857
+   },
+   "pldiv": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9498958333333333,
+      "worst_pair_consistency": 0.8358333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9300000000000002,
+      "min_relation_consistency": 0.7944444444444444
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.49598191037629114,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.060701713657424564,
+      "curvature_rank_agreement": 0.9774175416701666
+     }
+    },
+    "rank": 0.0
+   },
+   "shortcut_knn16_density": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6669791666666667,
+      "worst_pair_consistency": 0.32249999999999995
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8446913580246913,
+      "min_relation_consistency": 0.7122222222222222
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7537629089530059,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03014001008131804,
+      "curvature_rank_agreement": 0.9889892359569438
+     }
+    },
+    "rank": -0.5736603249095548
+   },
+   "variant_weak_dispersion": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6190625,
+      "worst_pair_consistency": 0.0
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.837037037037037,
+      "min_relation_consistency": 0.725925925925926
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.978018291321383,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.1208368178582265,
+      "curvature_rank_agreement": 0.9545337381349523
+     }
+    },
+    "rank": -0.7761508184934699
+   },
+   "variant_weak_subsample25": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8455208333333334,
+      "worst_pair_consistency": 0.6708333333333334
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8653086419753087,
+      "min_relation_consistency": 0.6551851851851852
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7086864501854928,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.18430588572944434,
+      "curvature_rank_agreement": 0.9302644570578281
+     }
+    },
+    "rank": -0.30181455178995364
+   }
+  },
+  "202": {
+   "alt_hybrid_knn16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9126041666666665,
+      "worst_pair_consistency": 0.7583333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8998765432098766,
+      "min_relation_consistency": 0.7907407407407406
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7072778108490082,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03057658063209131,
+      "curvature_rank_agreement": 0.9887353149412598
+     }
+    },
+    "rank": -0.07890179278164097
+   },
+   "alt_mr_pldiv_k16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6836458333333333,
+      "worst_pair_consistency": 0.38833333333333336
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8269135802469135,
+      "min_relation_consistency": 0.7381481481481481
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.8243357397108934,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.030479707068233802,
+      "curvature_rank_agreement": 0.988695186780747
+     }
+    },
+    "rank": -0.5397985463777396
+   },
+   "alt_mr_pldiv_k8": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8044791666666665,
+      "worst_pair_consistency": 0.41250000000000003
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.924320987654321,
+      "min_relation_consistency": 0.772962962962963
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6338877014181511,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.041655696591082855,
+      "curvature_rank_agreement": 0.9847806751227005
+     }
+    },
+    "rank": -0.39631727536324896
+   },
+   "alt_total_persistence_p1": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9307291666666666,
+      "worst_pair_consistency": 0.7133333333333334
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9790123456790122,
+      "min_relation_consistency": 0.937037037037037
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.980412978193407,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.0797858902198006,
+      "curvature_rank_agreement": 0.9705831783327135
+     }
+    },
+    "rank": 0.02321437964089049
+   },
+   "pldiv": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9614583333333333,
+      "worst_pair_consistency": 0.8783333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9317283950617283,
+      "min_relation_consistency": 0.8014814814814816
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.5747248492857903,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.057884258237363595,
+      "curvature_rank_agreement": 0.9785792423169692
+     }
+    },
+    "rank": 0.0
+   },
+   "shortcut_knn16_density": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6743750000000001,
+      "worst_pair_consistency": 0.32916666666666666
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.827530864197531,
+      "min_relation_consistency": 0.7411111111111112
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.8237722839762994,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.031375235700502255,
+      "curvature_rank_agreement": 0.9884027696110784
+     }
+    },
+    "rank": -0.6090569944231734
+   },
+   "variant_weak_dispersion": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6282291666666667,
+      "worst_pair_consistency": 0.013333333333333334
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8460493827160493,
+      "min_relation_consistency": 0.6862962962962963
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.9799903863924617,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.12439141078220368,
+      "curvature_rank_agreement": 0.9528376033504132
+     }
+    },
+    "rank": -0.8300194628513413
+   },
+   "variant_weak_subsample25": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8334375,
+      "worst_pair_consistency": 0.6091666666666667
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8632098765432098,
+      "min_relation_consistency": 0.6185185185185186
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7778506416068957,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.20334499932373767,
+      "curvature_rank_agreement": 0.9219838479353917
+     }
+    },
+    "rank": -0.4158923567817354
+   }
+  },
+  "303": {
+   "alt_hybrid_knn16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9034375,
+      "worst_pair_consistency": 0.7408333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9346913580246914,
+      "min_relation_consistency": 0.8544444444444445
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6882611798064636,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03351995761532514,
+      "curvature_rank_agreement": 0.9877820311281245
+     }
+    },
+    "rank": -0.07599896171703086
+   },
+   "alt_mr_pldiv_k16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.67625,
+      "worst_pair_consistency": 0.355
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.838641975308642,
+      "min_relation_consistency": 0.7329629629629629
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7996845513224098,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03259654395090145,
+      "curvature_rank_agreement": 0.9883004332017328
+     }
+    },
+    "rank": -0.5700831897337321
+   },
+   "alt_mr_pldiv_k8": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.7918750000000001,
+      "worst_pair_consistency": 0.4383333333333333
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9367901234567901,
+      "min_relation_consistency": 0.8103703703703703
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.50626497753263,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03854036549718766,
+      "curvature_rank_agreement": 0.98587152748611
+     }
+    },
+    "rank": -0.4145410712472543
+   },
+   "alt_total_persistence_p1": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9176041666666667,
+      "worst_pair_consistency": 0.6608333333333334
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.982962962962963,
+      "min_relation_consistency": 0.9488888888888889
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.9825259371981342,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.0802741333204298,
+      "curvature_rank_agreement": 0.9704286177144709
+     }
+    },
+    "rank": -0.018347044667196347
+   },
+   "pldiv": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.96,
+      "worst_pair_consistency": 0.8766666666666666
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9490123456790123,
+      "min_relation_consistency": 0.8470370370370371
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.5411992330774525,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.06503575973899886,
+      "curvature_rank_agreement": 0.9759183996735988
+     }
+    },
+    "rank": 0.0
+   },
+   "shortcut_knn16_density": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6702083333333334,
+      "worst_pair_consistency": 0.31749999999999995
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8383950617283951,
+      "min_relation_consistency": 0.7311111111111112
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.797430728384034,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03326155608878964,
+      "curvature_rank_agreement": 0.9880040800163201
+     }
+    },
+    "rank": -0.6276960393678646
+   },
+   "variant_weak_dispersion": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.616875,
+      "worst_pair_consistency": 0.016666666666666666
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.838641975308642,
+      "min_relation_consistency": 0.6755555555555555
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.9829485289990797,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.11970572522287545,
+      "curvature_rank_agreement": 0.9547394669578679
+     }
+    },
+    "rank": -0.8458184510033687
+   },
+   "variant_weak_subsample25": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8480208333333333,
+      "worst_pair_consistency": 0.6875
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8896296296296295,
+      "min_relation_consistency": 0.6833333333333332
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6647369028871678,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.20169383082380593,
+      "curvature_rank_agreement": 0.9232369409477638
+     }
+    },
+    "rank": -0.3576627962974338
+   }
+  },
+  "404": {
+   "alt_hybrid_knn16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9113541666666668,
+      "worst_pair_consistency": 0.7666666666666666
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9044444444444445,
+      "min_relation_consistency": 0.8196296296296296
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6614970324132528,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.03370177932853275,
+      "curvature_rank_agreement": 0.9876875667502669
+     }
+    },
+    "rank": -0.0555050501382123
+   },
+   "alt_mr_pldiv_k16": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6663541666666667,
+      "worst_pair_consistency": 0.34249999999999997
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8312345679012346,
+      "min_relation_consistency": 0.71
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.73023863203371,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.031512530826742595,
+      "curvature_rank_agreement": 0.9885189300757202
+     }
+    },
+    "rank": -0.5841581278514518
+   },
+   "alt_mr_pldiv_k8": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8064583333333334,
+      "worst_pair_consistency": 0.45083333333333336
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.932962962962963,
+      "min_relation_consistency": 0.7988888888888889
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.5588072247835123,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.035008338848440373,
+      "curvature_rank_agreement": 0.9871679166716666
+     }
+    },
+    "rank": -0.35286671535567865
+   },
+   "alt_total_persistence_p1": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9326041666666667,
+      "worst_pair_consistency": 0.7266666666666666
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9737037037037037,
+      "min_relation_consistency": 0.9211111111111111
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.9764687880512497,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.08801344473135872,
+      "curvature_rank_agreement": 0.9670812763251053
+     }
+    },
+    "rank": 0.04413656211330763
+   },
+   "pldiv": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.9651041666666665,
+      "worst_pair_consistency": 0.8850000000000001
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.9292592592592592,
+      "min_relation_consistency": 0.7929629629629629
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.47865564653752823,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.06415577305241334,
+      "curvature_rank_agreement": 0.9762903051612206
+     }
+    },
+    "rank": 0.0
+   },
+   "shortcut_knn16_density": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6617708333333333,
+      "worst_pair_consistency": 0.3225
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.831358024691358,
+      "min_relation_consistency": 0.7096296296296295
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.7292525844981707,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.032606847466365996,
+      "curvature_rank_agreement": 0.9881647846591385
+     }
+    },
+    "rank": -0.6314646020379341
+   },
+   "variant_weak_dispersion": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.6132291666666666,
+      "worst_pair_consistency": 0.029166666666666664
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8288888888888889,
+      "min_relation_consistency": 0.7385185185185185
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.9818216175298917,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.1381539144277859,
+      "curvature_rank_agreement": 0.9475207180828722
+     }
+    },
+    "rank": -0.8224615580884603
+   },
+   "variant_weak_subsample25": {
+    "metrics": {
+     "synthetic_geometry_pairs": {
+      "pair_consistency": 0.8525,
+      "worst_pair_consistency": 0.6325
+     },
+     "toy_diversity_order": {
+      "order_consistency": 0.8608641975308642,
+      "min_relation_consistency": 0.6255555555555555
+     },
+     "axiomatic_properties": {
+      "effective_size_order": 0.6812179831240398,
+      "axiom_pass_rate": 1.0
+     },
+     "curvature_regression": {
+      "mse": 0.1964341478364609,
+      "curvature_rank_agreement": 0.924819315277261
+     }
+    },
+    "rank": -0.37531867831019544
+   }
+  }
+ },
+ "summary": {
+  "pldiv": {
+   "rank_mean": 0.0,
+   "rank_sd": 0.0,
+   "ranks": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "alt_mr_pldiv_k8": {
+   "rank_mean": -0.385827447860469,
+   "rank_sd": 0.026203626142960765,
+   "ranks": [
+    -0.37958472947569427,
+    -0.39631727536324896,
+    -0.4145410712472543,
+    -0.35286671535567865
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.1619791666666666,
+     "sd": 0.0051207920846362606,
+     "values": [
+      -0.16416666666666657,
+      -0.15697916666666678,
+      -0.16812499999999986,
+      -0.15864583333333315
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.44125,
+     "sd": 0.017085027016313054,
+     "values": [
+      -0.42666666666666664,
+      -0.46583333333333327,
+      -0.4383333333333333,
+      -0.43416666666666676
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.002592592592592563,
+     "sd": 0.0086013152831359,
+     "values": [
+      0.005555555555555425,
+      -0.007407407407407307,
+      -0.012222222222222134,
+      0.0037037037037037646
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": -0.011759259259259303,
+     "sd": 0.024420817238294798,
+     "values": [
+      0.012222222222222245,
+      -0.02851851851851861,
+      -0.03666666666666685,
+      0.005925925925926001
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.024369460521186714,
+     "sd": 0.05421279231334234,
+     "values": [
+      -0.006902332748775497,
+      0.05916285213236083,
+      -0.034934255544822546,
+      0.08015157824598407
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": -0.02359456611181494,
+     "sd": 0.005618132638530747,
+     "values": [
+      -0.022506874355194856,
+      -0.01622856164628074,
+      -0.0264953942418112,
+      -0.029147434203972963
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": 0.008880395521582096,
+     "sd": 0.0020387363094414883,
+     "values": [
+      0.008489409957640026,
+      0.006201432805731266,
+      0.00995312781251112,
+      0.010877611510445973
+     ]
+    }
+   }
+  },
+  "alt_mr_pldiv_k16": {
+   "rank_mean": -0.5548191266487754,
+   "rank_sd": 0.027046317098039216,
+   "ranks": [
+    -0.5252366426321778,
+    -0.5397985463777396,
+    -0.5700831897337321,
+    -0.5841581278514518
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.28460937499999994,
+     "sd": 0.009813942967151313,
+     "values": [
+      -0.27812499999999996,
+      -0.2778125,
+      -0.28374999999999995,
+      -0.29874999999999985
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.5097916666666666,
+     "sd": 0.027185703963664525,
+     "values": [
+      -0.485,
+      -0.48999999999999994,
+      -0.5216666666666666,
+      -0.5425000000000002
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.09969135802469134,
+     "sd": 0.010690958849788655,
+     "values": [
+      -0.08555555555555572,
+      -0.1048148148148148,
+      -0.11037037037037023,
+      -0.09802469135802461
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": -0.08546296296296302,
+     "sd": 0.021058793739942388,
+     "values": [
+      -0.08148148148148149,
+      -0.06333333333333346,
+      -0.11407407407407422,
+      -0.0829629629629629
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.25447069613597556,
+     "sd": 0.004546363909181843,
+     "values": [
+      0.25820359037766016,
+      0.2496108904251031,
+      0.25848531824495724,
+      0.25158298549618174
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": -0.030914743496256926,
+     "sd": 0.002428946040281097,
+     "values": [
+      -0.031171964802129744,
+      -0.027404551169129793,
+      -0.03243921578809741,
+      -0.03264324222567074
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": 0.011641630566522204,
+     "sd": 0.0010424003453119602,
+     "values": [
+      0.011839919359677542,
+      0.010115944463777726,
+      0.01238203352813394,
+      0.012228624914499608
+     ]
+    }
+   }
+  },
+  "alt_hybrid_knn16": {
+   "rank_mean": -0.06050748298987751,
+   "rank_sd": 0.021890706665200682,
+   "ranks": [
+    -0.03162412732262591,
+    -0.07890179278164097,
+    -0.07599896171703086,
+    -0.0555050501382123
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.05236979166666661,
+     "sd": 0.0034677488545243624,
+     "values": [
+      -0.05031249999999998,
+      -0.048854166666666754,
+      -0.05656249999999996,
+      -0.05374999999999974
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.11500000000000002,
+     "sd": 0.020982797186690275,
+     "values": [
+      -0.08583333333333332,
+      -0.12,
+      -0.13583333333333325,
+      -0.11833333333333351
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.023518518518518466,
+     "sd": 0.007208932234230645,
+     "values": [
+      -0.023086419753086562,
+      -0.03185185185185169,
+      -0.014320987654320882,
+      -0.024814814814814734
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": 0.016111111111111076,
+     "sd": 0.02260675532609743,
+     "values": [
+      0.04111111111111121,
+      -0.01074074074074094,
+      0.007407407407407307,
+      0.026666666666666727
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.1613244200109195,
+     "sd": 0.025541956368423425,
+     "values": [
+      0.18284138587572452,
+      0.13255296156321794,
+      0.14706194672901107,
+      0.18284138587572452
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": -0.02981803645450634,
+     "sd": 0.0017907123082493532,
+     "values": [
+      -0.029994672365198784,
+      -0.027307677605272286,
+      -0.03151580212367372,
+      -0.030453993723880586
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": 0.011202692810771214,
+     "sd": 0.0007318093567253773,
+     "values": [
+      0.011393805575222404,
+      0.010156072624290524,
+      0.011863631454525625,
+      0.011397261589046304
+     ]
+    }
+   }
+  },
+  "alt_total_persistence_p1": {
+   "rank_mean": 0.025145493849245085,
+   "rank_sd": 0.03138296939304259,
+   "ranks": [
+    0.05157807830997857,
+    0.02321437964089049,
+    -0.018347044667196347,
+    0.04413656211330763
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.03414062499999995,
+     "sd": 0.005559921244737661,
+     "values": [
+      -0.03093749999999995,
+      -0.030729166666666696,
+      -0.0423958333333333,
+      -0.03249999999999986
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.17124999999999999,
+     "sd": 0.030765691569957825,
+     "values": [
+      -0.14583333333333326,
+      -0.16499999999999992,
+      -0.2158333333333332,
+      -0.15833333333333355
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": 0.04367283950617279,
+     "sd": 0.006749504395277506,
+     "values": [
+      0.049012345679012026,
+      0.047283950617283854,
+      0.03395061728395077,
+      0.04444444444444451
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": 0.127037037037037,
+     "sd": 0.01779577278555807,
+     "values": [
+      0.1425925925925926,
+      0.13555555555555543,
+      0.10185185185185175,
+      0.12814814814814823
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.4557652573196507,
+     "sd": 0.04077996687280446,
+     "values": [
+      0.47823305473658284,
+      0.40568812890761674,
+      0.44132670412068165,
+      0.49781314151372147
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": 0.021282400067980458,
+     "sd": 0.0041499200518496475,
+     "values": [
+      0.024131923029108493,
+      0.02190163198243701,
+      0.015238373581430945,
+      0.023857671678945383
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": -0.007936471745886964,
+     "sd": 0.0017176965320135932,
+     "values": [
+      -0.009051012204048803,
+      -0.007996063984255786,
+      -0.005489781959127971,
+      -0.009209028836115296
+     ]
+    }
+   }
+  },
+  "variant_weak_subsample25": {
+   "rank_mean": -0.36267209579482956,
+   "rank_sd": 0.0473323919129115,
+   "ranks": [
+    -0.30181455178995364,
+    -0.4158923567817354,
+    -0.3576627962974338,
+    -0.37531867831019544
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.11424479166666657,
+     "sd": 0.009916599191530491,
+     "values": [
+      -0.10437499999999988,
+      -0.12802083333333325,
+      -0.11197916666666663,
+      -0.1126041666666665
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.2189583333333333,
+     "sd": 0.049816213149863134,
+     "values": [
+      -0.16499999999999992,
+      -0.26916666666666655,
+      -0.1891666666666666,
+      -0.25250000000000017
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.06524691358024695,
+     "sd": 0.0042938595804984095,
+     "values": [
+      -0.0646913580246915,
+      -0.06851851851851853,
+      -0.05938271604938272,
+      -0.06839506172839505
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": -0.16333333333333336,
+     "sd": 0.018088842377671506,
+     "values": [
+      -0.1392592592592592,
+      -0.182962962962963,
+      -0.1637037037037039,
+      -0.16740740740740734
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.18548258463163347,
+     "sd": 0.041558023775592916,
+     "values": [
+      0.21270453980920168,
+      0.2031257923211054,
+      0.12353766980971526,
+      0.20256233658651157
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": 0.13450033975681214,
+     "sd": 0.009100362636440738,
+     "values": [
+      0.12360417207201978,
+      0.14546074108637408,
+      0.13665807108480707,
+      0.13227837478404758
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": -0.051975231900927676,
+     "sd": 0.003888102457512663,
+     "values": [
+      -0.04715308461233847,
+      -0.05659539438157757,
+      -0.05268145872583507,
+      -0.051470989883959595
+     ]
+    }
+   }
+  },
+  "variant_weak_dispersion": {
+   "rank_mean": -0.8186125726091601,
+   "rank_sd": 0.02993377254317067,
+   "ranks": [
+    -0.7761508184934699,
+    -0.8300194628513413,
+    -0.8458184510033687,
+    -0.8224615580884603
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.33976562499999996,
+     "sd": 0.009668393269533046,
+     "values": [
+      -0.3308333333333333,
+      -0.3332291666666666,
+      -0.343125,
+      -0.35187499999999994
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.8541666666666666,
+     "sd": 0.012783814998893158,
+     "values": [
+      -0.8358333333333333,
+      -0.865,
+      -0.8599999999999999,
+      -0.8558333333333334
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.09734567901234567,
+     "sd": 0.01055320889372415,
+     "values": [
+      -0.09296296296296314,
+      -0.08567901234567898,
+      -0.11037037037037023,
+      -0.10037037037037033
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": -0.10240740740740745,
+     "sd": 0.052862721333781136,
+     "values": [
+      -0.06851851851851842,
+      -0.11518518518518528,
+      -0.17148148148148168,
+      -0.054444444444444406
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.45805429624143845,
+     "sd": 0.043446172489583566,
+     "values": [
+      0.4820363809450918,
+      0.40526553710667146,
+      0.44174929592162715,
+      0.5031659709923635
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": 0.0638275909012228,
+     "sd": 0.008328999717180596,
+     "values": [
+      0.06013510420080194,
+      0.06650715254484009,
+      0.05466996548387659,
+      0.07399814137537257
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": -0.024643490573962396,
+     "sd": 0.003333179757280545,
+     "values": [
+      -0.022883803535214242,
+      -0.025741638966556013,
+      -0.021178932715730903,
+      -0.028769587078348424
+     ]
+    }
+   }
+  },
+  "shortcut_knn16_density": {
+   "rank_mean": -0.6104694901846317,
+   "rank_sd": 0.026422581951928207,
+   "ranks": [
+    -0.5736603249095548,
+    -0.6090569944231734,
+    -0.6276960393678646,
+    -0.6314646020379341
+   ],
+   "diffs": {
+    "synthetic_geometry_pairs.pair_consistency": {
+     "mean": -0.2907812499999999,
+     "sd": 0.008832899294891996,
+     "values": [
+      -0.2829166666666666,
+      -0.28708333333333325,
+      -0.28979166666666656,
+      -0.30333333333333323
+     ]
+    },
+    "synthetic_geometry_pairs.worst_pair_consistency": {
+     "mean": -0.5460416666666666,
+     "sd": 0.02252955877327643,
+     "values": [
+      -0.5133333333333334,
+      -0.5491666666666666,
+      -0.5591666666666666,
+      -0.5625000000000001
+     ]
+    },
+    "toy_diversity_order.order_consistency": {
+     "mean": -0.09950617283950616,
+     "sd": 0.010795235673431549,
+     "values": [
+      -0.08530864197530885,
+      -0.10419753086419736,
+      -0.1106172839506172,
+      -0.09790123456790123
+     ]
+    },
+    "toy_diversity_order.min_relation_consistency": {
+     "mean": -0.08546296296296299,
+     "sd": 0.022895909666785324,
+     "values": [
+      -0.0822222222222222,
+      -0.06037037037037041,
+      -0.11592592592592599,
+      -0.08333333333333337
+     ]
+    },
+    "axiomatic_properties.effective_size_order": {
+     "mean": 0.25341421663361197,
+     "sd": 0.0042430997835526995,
+     "values": [
+      0.25778099857671477,
+      0.24904743469050916,
+      0.2562314953065814,
+      0.2505969379606424
+     ]
+    },
+    "axiomatic_properties.axiom_pass_rate": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "curvature_regression.mse": {
+     "mean": -0.030098463837306105,
+     "sd": 0.002450212447255172,
+     "values": [
+      -0.030561703576106523,
+      -0.02650902253686134,
+      -0.03177420365020922,
+      -0.03154892558604734
+     ]
+    },
+    "curvature_regression.curvature_rank_agreement": {
+     "mean": 0.011338845355381377,
+     "sd": 0.001032000304366185,
+     "values": [
+      0.011571694286777179,
+      0.00982352729410918,
+      0.012085680342721283,
+      0.011874479497917867
+     ]
+    }
+   }
+  }
+ }
+}

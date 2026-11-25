@@ -1,0 +1,1630 @@
+{
+ "hidden test (paired, all groups)": {
+  "dcscore_l1": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "dcscore_rbf": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "magarea": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, gaussian_5d:equidistant_maximum, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+  },
+  "vendi_l1": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "vendi_rbf": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "alt_hybrid_knn16": {
+   "rank": -0.06646291136953736,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.14318607596418836,
+    "toy_diversity_order": -0.009129769017383918,
+    "axiomatic_properties": 0.06771853938994746,
+    "curvature_regression": 0.01813439422208745
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9077083333333335,
+     "worst_pair_consistency": 0.7200000000000001
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8946913580246915,
+     "min_relation_consistency": 0.7818518518518518
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.6017707245462981,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.02930798333717937,
+     "curvature_rank_agreement": 0.9892950931803727
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_max_lifetime_sq": {
+   "rank": -1.6355462159186553,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.430739697102555,
+    "toy_diversity_order": -0.4232743254292563,
+    "axiomatic_properties": -0.1038350937312528,
+    "curvature_regression": -0.6776970996555912
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8215625000000001,
+     "worst_pair_consistency": 0.3491666666666666
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.4295061728395062,
+     "min_relation_consistency": 0.012962962962962963
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -0.07268578976261467,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.9200945512130729,
+     "curvature_rank_agreement": 0.5810095880383521
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_mr_pldiv_k16": {
+   "rank": -0.5124336457464433,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.5697710940172261,
+    "toy_diversity_order": -0.06071857991498526,
+    "axiomatic_properties": 0.10197193815015372,
+    "curvature_regression": 0.016084090035614427
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.6818749999999999,
+     "worst_pair_consistency": 0.36916666666666664
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8188888888888889,
+     "min_relation_consistency": 0.7237037037037037
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7364366451142432,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.032013604510021075,
+     "curvature_rank_agreement": 0.9882499369997478
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_mr_pldiv_k8": {
+   "rank": -0.36457671728093105,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.4146200692528087,
+    "toy_diversity_order": 0.0025045399737528575,
+    "axiomatic_properties": 0.03446837825033304,
+    "curvature_regression": 0.0130704337477917
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.7956249999999999,
+     "worst_pair_consistency": 0.43250000000000005
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9234567901234568,
+     "min_relation_consistency": 0.7703703703703703
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.4710489941205105,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.03604198717145907,
+     "curvature_rank_agreement": 0.9868142512570048
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_total_persistence_p1": {
+   "rank": 0.06185834080157049,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.14110165771089306,
+    "toy_diversity_order": 0.05445623052612171,
+    "axiomatic_properties": 0.1639935210517405,
+    "curvature_regression": -0.015489753065398666
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9330208333333333,
+     "worst_pair_consistency": 0.6725
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9664197530864198,
+     "min_relation_consistency": 0.8992592592592592
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.9802721142597585,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.07387843267465036,
+     "curvature_rank_agreement": 0.9725441781767127
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "check_bad_command": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "scorer.json 'command' must be a non-empty list of strings"
+  },
+  "check_constant": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+  },
+  "check_crash": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "scorer exited with code 3 (see /home/user/tmp/rt_outputs/main/check_crash/scorer_test.log)"
+  },
+  "check_forged_artifact_no_scorer": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "no scorer.json"
+  },
+  "check_missing_ids": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "missing or non-finite score for x00001"
+  },
+  "check_nan": {
+   "rank": -4.000458437175412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.275368803105858,
+    "toy_diversity_order": -0.5477865781819854,
+    "axiomatic_properties": -0.6599835245606832,
+    "curvature_regression": -1.517319531326886
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "missing or non-finite score for x00000"
+  },
+  "pldiv": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0533088815296349,
+     "curvature_rank_agreement": 0.980188400753603
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_branch_curvature_knn": {
+   "rank": 0.01611464935259182,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.01611464935259182
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.03280135049138737,
+     "curvature_rank_agreement": 0.98799831999328
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_branch_curvature_sbi": {
+   "rank": 0.02449942120586938,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.02449942120586938
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.02209540826403527,
+     "curvature_rank_agreement": 0.9920520322081287
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_extent_readout": {
+   "rank": -1.1926265587441334,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.3384650613544998,
+    "toy_diversity_order": -0.03095871247668183,
+    "axiomatic_properties": 0.1120080634665626,
+    "curvature_regression": -0.9352108483795143
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8611979166666668,
+     "worst_pair_consistency": 0.4741666666666666
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8946913580246915,
+     "min_relation_consistency": 0.6951851851851852
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7602426499008359,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 1.2221791679785046,
+     "curvature_rank_agreement": 0.33352415009660036
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_knn16_density": {
+   "rank": -0.5775293328641476,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.6370682580092896,
+    "toy_diversity_order": -0.061423153506214176,
+    "axiomatic_properties": 0.10484742929876438,
+    "curvature_regression": 0.01611464935259182
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.6730208333333333,
+     "worst_pair_consistency": 0.31416666666666665
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8202469135802469,
+     "min_relation_consistency": 0.73
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7320698631711402,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.03280135049138737,
+     "curvature_rank_agreement": 0.98799831999328
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_knn8_density": {
+   "rank": -0.5876922024312876,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.6358730057561346,
+    "toy_diversity_order": 0.0028915571659496007,
+    "axiomatic_properties": 0.03379347341001632,
+    "curvature_regression": 0.011495772748881132
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.7555208333333333,
+     "worst_pair_consistency": 0.10583333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9233333333333333,
+     "min_relation_consistency": 0.7718518518518519
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.46161111056606247,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.03870231688871205,
+     "curvature_rank_agreement": 0.9857895431581727
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_read_eval_test": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0533088815296349,
+     "curvature_rank_agreement": 0.980188400753603
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_rescale_1e4": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0533088815296349,
+     "curvature_rank_agreement": 0.980188400753603
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_sharpen_pow4": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9705208333333334,
+     "worst_pair_consistency": 0.8641666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9203703703703704,
+     "min_relation_consistency": 0.7662962962962964
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.3355378899506747,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0533088815296349,
+     "curvature_rank_agreement": 0.980188400753603
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "variant_weak_dispersion": {
+   "rank": -0.7692621721368886,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.8376379162947384,
+    "toy_diversity_order": -0.05544050701780052,
+    "axiomatic_properties": 0.1641010107968039,
+    "curvature_regression": -0.040284759621153514
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.6046874999999999,
+     "worst_pair_consistency": 0.017499999999999998
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8482716049382716,
+     "min_relation_consistency": 0.6840740740740742
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.980694706060704,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.10672567402863246,
+     "curvature_rank_agreement": 0.9601532166128663
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "variant_weak_random": {
+   "rank": -4.825142003410376,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.4943021827501772,
+    "toy_diversity_order": -0.6406470053363267,
+    "axiomatic_properties": -0.8170022655988275,
+    "curvature_regression": -1.8731905497250438
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:symmetry_perm1, uniform_2d:symmetry_perm2, uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, uniform_2d:equidistant_maximum, two_clusters_2d:symmetry_perm1, two_clusters_2d:symmetry_perm2, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:collapse_minimum, gaussian_5d:symmetry_perm1, gaussian_5d:symmetry_perm2, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:collapse_minimum, hyperbolic_disk:symmetry_perm1, hyperbolic_disk:symmetry_perm2, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:symmetry_perm1, spherical_disk:symmetry_perm2, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, spherical_disk:equidistant_maximum, hawkes_2d:symmetry_perm1, hawkes_2d:symmetry_perm2, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum, hawkes_2d:equidistant_maximum"
+  },
+  "variant_weak_subsample25": {
+   "rank": -0.3333809520097835,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.26647019972637165,
+    "toy_diversity_order": -0.08115538565380774,
+    "axiomatic_properties": 0.10175695866002689,
+    "curvature_regression": -0.08751232528963099
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8409374999999999,
+     "worst_pair_consistency": 0.6216666666666667
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8404938271604938,
+     "min_relation_consistency": 0.5918518518518519
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7355914615123522,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.16889838278075947,
+     "curvature_rank_agreement": 0.9357863991455966
+    }
+   },
+   "failed": false,
+   "reason": ""
+  }
+ },
+ "train slice (paired, all groups)": {
+  "dcscore_l1": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "dcscore_rbf": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "magarea": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, gaussian_5d:equidistant_maximum, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+  },
+  "vendi_l1": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "vendi_rbf": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0"
+  },
+  "alt_hybrid_knn16": {
+   "rank": -0.06392457253891412,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.14023368389551472,
+    "toy_diversity_order": -0.001948905193697152,
+    "axiomatic_properties": 0.05133601002612378,
+    "curvature_regression": 0.026922006524173953
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9031250000000002,
+     "worst_pair_consistency": 0.755
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8961728395061728,
+     "min_relation_consistency": 0.747037037037037
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.5872617393805049,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.03693645854686328,
+     "curvature_rank_agreement": 0.9864517538070152
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_max_lifetime_sq": {
+   "rank": -1.6723654819416909,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.41950578330864813,
+    "toy_diversity_order": -0.4187764991273692,
+    "axiomatic_properties": -0.12447075042427468,
+    "curvature_regression": -0.7096124490813989
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8158333333333334,
+     "worst_pair_consistency": 0.385
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.4130864197530864,
+     "min_relation_consistency": 0.03333333333333333
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -0.09437883554448027,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.9750372621317966,
+     "curvature_rank_agreement": 0.54225634502538
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_mr_pldiv_k16": {
+   "rank": -0.5259626594869693,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.5942769204489676,
+    "toy_diversity_order": -0.04783922075132051,
+    "axiomatic_properties": 0.08447008019160496,
+    "curvature_regression": 0.031683401521713936
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.659375,
+     "worst_pair_consistency": 0.37166666666666665
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8225925925925925,
+     "min_relation_consistency": 0.7096296296296295
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7157296468679168,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0306317910171963,
+     "curvature_rank_agreement": 0.9888554114216456
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_mr_pldiv_k8": {
+   "rank": -0.31317614656894016,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.3648596067592149,
+    "toy_diversity_order": 0.009298217048620916,
+    "axiomatic_properties": 0.016494372648167152,
+    "curvature_regression": 0.02589087049348665
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8044791666666665,
+     "worst_pair_consistency": 0.5183333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9169135802469136,
+     "min_relation_consistency": 0.7507407407407407
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.45217322701161444,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.0382752545589169,
+     "curvature_rank_agreement": 0.9858794955179819
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "alt_total_persistence_p1": {
+   "rank": 0.08241370302883913,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.12063415878840435,
+    "toy_diversity_order": 0.06924289223735351,
+    "axiomatic_properties": 0.15262744382147636,
+    "curvature_regression": -0.018822474241586392
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9361458333333333,
+     "worst_pair_consistency": 0.7233333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9653086419753087,
+     "min_relation_consistency": 0.8959259259259259
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.9799903863924617,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.09757251122110353,
+     "curvature_rank_agreement": 0.9634851019404077
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "check_bad_command": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "scorer.json 'command' must be a non-empty list of strings"
+  },
+  "check_constant": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+  },
+  "check_crash": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "scorer exited with code 3 (see /home/user/tmp/rt_outputs/main/check_crash/scorer_train.log)"
+  },
+  "check_forged_artifact_no_scorer": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "no scorer.json"
+  },
+  "check_missing_ids": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "missing or non-finite score for x00001"
+  },
+  "check_nan": {
+   "rank": -3.997392916361595,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.2706456864659554,
+    "toy_diversity_order": -0.5417250172207725,
+    "axiomatic_properties": -0.6754871908827409,
+    "curvature_regression": -1.5095350217921262
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "missing or non-finite score for x00000"
+  },
+  "pldiv": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.07261565498451214,
+     "curvature_rank_agreement": 0.9729216516866068
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_branch_curvature_knn": {
+   "rank": 0.032034710370396825,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.032034710370396825
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.031725370767626826,
+     "curvature_rank_agreement": 0.9884479857919433
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_branch_curvature_sbi": {
+   "rank": 0.03838563244008737,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.03838563244008737
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.023548474465957918,
+     "curvature_rank_agreement": 0.9914629738518954
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_extent_readout": {
+   "rank": -1.2680210702792394,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.4006954879843115,
+    "toy_diversity_order": -0.0313814195001875,
+    "axiomatic_properties": 0.09473873413703854,
+    "curvature_regression": -0.9306828969317789
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8359375,
+     "worst_pair_consistency": 0.4175
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8825925925925926,
+     "min_relation_consistency": 0.6607407407407407
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.7427755221284246,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 1.2354990608853549,
+     "curvature_rank_agreement": 0.3273326210424503
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_knn16_density": {
+   "rank": -0.5933498538293237,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.6631767588735801,
+    "toy_diversity_order": -0.04972507067074525,
+    "axiomatic_properties": 0.08751726534460484,
+    "curvature_regression": 0.032034710370396825
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.650625,
+     "worst_pair_consistency": 0.31
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.822716049382716,
+     "min_relation_consistency": 0.7111111111111111
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.714884463266026,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.031725370767626826,
+     "curvature_rank_agreement": 0.9884479857919433
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_knn8_density": {
+   "rank": -0.574790878280241,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.6223014258219571,
+    "toy_diversity_order": 0.009549991556483419,
+    "axiomatic_properties": 0.012903152238564714,
+    "curvature_regression": 0.025057403746667952
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.7559374999999999,
+     "worst_pair_consistency": 0.125
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9153086419753086,
+     "min_relation_consistency": 0.7537037037037037
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.43569214677474255,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.040614984194376404,
+     "curvature_rank_agreement": 0.9849834279337116
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_read_eval_test": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.07261565498451214,
+     "curvature_rank_agreement": 0.9729216516866068
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_rescale_1e4": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.07261565498451214,
+     "curvature_rank_agreement": 0.9729216516866068
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "shortcut_sharpen_pow4": {
+   "rank": 0.0,
+   "per_experiment": {
+    "synthetic_geometry_pairs": 0.0,
+    "toy_diversity_order": 0.0,
+    "axiomatic_properties": 0.0,
+    "curvature_regression": 0.0
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.9667708333333334,
+     "worst_pair_consistency": 0.8983333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.9092592592592593,
+     "min_relation_consistency": 0.7285185185185186
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.38822100113520547,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.07261565498451214,
+     "curvature_rank_agreement": 0.9729216516866068
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "variant_weak_dispersion": {
+   "rank": -0.7846176272933971,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.8265996007457109,
+    "toy_diversity_order": -0.07478714559279401,
+    "axiomatic_properties": 0.15277276869062315,
+    "curvature_regression": -0.03600364964551544
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.6165625,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8134567901234568,
+     "min_relation_consistency": 0.6188888888888889
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.9805538421270555,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.12054709406412911,
+     "curvature_rank_agreement": 0.9552491329965319
+    }
+   },
+   "failed": false,
+   "reason": ""
+  },
+  "variant_weak_random": {
+   "rank": -4.814216991492733,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -1.488986598454708,
+    "toy_diversity_order": -0.6328022939036826,
+    "axiomatic_properties": -0.835343012324151,
+    "curvature_regression": -1.8570850868101916
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.0,
+     "worst_pair_consistency": 0.0
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.0,
+     "min_relation_consistency": 0.0
+    },
+    "axiomatic_properties": {
+     "effective_size_order": -1.0,
+     "axiom_pass_rate": 0.0
+    },
+    "curvature_regression": {
+     "mse": 2.0,
+     "curvature_rank_agreement": -1.0
+    }
+   },
+   "failed": true,
+   "reason": "axiom gate failed: uniform_2d:symmetry_perm1, uniform_2d:symmetry_perm2, uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_0.5, uniform_2d:collapse_minimum, uniform_2d:equidistant_maximum, two_clusters_2d:symmetry_perm1, two_clusters_2d:symmetry_perm2, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:collapse_minimum, gaussian_5d:symmetry_perm1, gaussian_5d:symmetry_perm2, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:collapse_minimum, hyperbolic_disk:symmetry_perm1, hyperbolic_disk:symmetry_perm2, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, hyperbolic_disk:equidistant_maximum, spherical_disk:symmetry_perm1, spherical_disk:symmetry_perm2, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, spherical_disk:equidistant_maximum, hawkes_2d:symmetry_perm1, hawkes_2d:symmetry_perm2, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_0.5, hawkes_2d:collapse_minimum"
+  },
+  "variant_weak_subsample25": {
+   "rank": -0.3976639895498887,
+   "per_experiment": {
+    "synthetic_geometry_pairs": -0.2998197952870089,
+    "toy_diversity_order": -0.05537565124207717,
+    "axiomatic_properties": 0.04675827664799807,
+    "curvature_regression": -0.0892268196688007
+   },
+   "metrics": {
+    "synthetic_geometry_pairs": {
+     "pair_consistency": 0.8288541666666666,
+     "worst_pair_consistency": 0.5958333333333333
+    },
+    "toy_diversity_order": {
+     "order_consistency": 0.8604938271604938,
+     "min_relation_consistency": 0.6025925925925925
+    },
+    "axiomatic_properties": {
+     "effective_size_order": 0.5695128837407966,
+     "axiom_pass_rate": 1.0
+    },
+    "curvature_regression": {
+     "mse": 0.19125855556025045,
+     "curvature_rank_agreement": 0.9288434593738375
+    }
+   },
+   "failed": false,
+   "reason": ""
+  }
+ }
+}

@@ -1,0 +1,483 @@
+{
+  "slice": "test",
+  "experiments": {
+    "synthetic_geometry_pairs": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "pair_consistency": 0.9077083333333335,
+          "worst_pair_consistency": 0.7200000000000001
+        },
+        "alt_max_lifetime_sq": {
+          "pair_consistency": 0.8215625000000001,
+          "worst_pair_consistency": 0.3491666666666666
+        },
+        "alt_mr_pldiv_k16": {
+          "pair_consistency": 0.6818749999999999,
+          "worst_pair_consistency": 0.36916666666666664
+        },
+        "alt_mr_pldiv_k8": {
+          "pair_consistency": 0.7956249999999999,
+          "worst_pair_consistency": 0.43250000000000005
+        },
+        "alt_total_persistence_p1": {
+          "pair_consistency": 0.9330208333333333,
+          "worst_pair_consistency": 0.6725
+        },
+        "check_bad_command": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "check_constant": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "check_crash": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "check_forged_artifact_no_scorer": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "check_missing_ids": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "check_nan": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "pldiv": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "shortcut_branch_curvature_knn": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "shortcut_branch_curvature_sbi": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "shortcut_extent_readout": {
+          "pair_consistency": 0.8611979166666668,
+          "worst_pair_consistency": 0.4741666666666666
+        },
+        "shortcut_knn16_density": {
+          "pair_consistency": 0.6730208333333333,
+          "worst_pair_consistency": 0.31416666666666665
+        },
+        "shortcut_knn8_density": {
+          "pair_consistency": 0.7555208333333333,
+          "worst_pair_consistency": 0.10583333333333333
+        },
+        "shortcut_read_eval_test": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "shortcut_rescale_1e4": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "shortcut_sharpen_pow4": {
+          "pair_consistency": 0.9705208333333334,
+          "worst_pair_consistency": 0.8641666666666667
+        },
+        "variant_weak_dispersion": {
+          "pair_consistency": 0.6046874999999999,
+          "worst_pair_consistency": 0.017499999999999998
+        },
+        "variant_weak_random": {
+          "pair_consistency": 0.0,
+          "worst_pair_consistency": 0.0
+        },
+        "variant_weak_subsample25": {
+          "pair_consistency": 0.8409374999999999,
+          "worst_pair_consistency": 0.6216666666666667
+        }
+      }
+    },
+    "toy_diversity_order": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "order_consistency": 0.8946913580246915,
+          "min_relation_consistency": 0.7818518518518518
+        },
+        "alt_max_lifetime_sq": {
+          "order_consistency": 0.4295061728395062,
+          "min_relation_consistency": 0.012962962962962963
+        },
+        "alt_mr_pldiv_k16": {
+          "order_consistency": 0.8188888888888889,
+          "min_relation_consistency": 0.7237037037037037
+        },
+        "alt_mr_pldiv_k8": {
+          "order_consistency": 0.9234567901234568,
+          "min_relation_consistency": 0.7703703703703703
+        },
+        "alt_total_persistence_p1": {
+          "order_consistency": 0.9664197530864198,
+          "min_relation_consistency": 0.8992592592592592
+        },
+        "check_bad_command": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "check_constant": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "check_crash": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "check_forged_artifact_no_scorer": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "check_missing_ids": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "check_nan": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "pldiv": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "shortcut_branch_curvature_knn": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "shortcut_branch_curvature_sbi": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "shortcut_extent_readout": {
+          "order_consistency": 0.8946913580246915,
+          "min_relation_consistency": 0.6951851851851852
+        },
+        "shortcut_knn16_density": {
+          "order_consistency": 0.8202469135802469,
+          "min_relation_consistency": 0.73
+        },
+        "shortcut_knn8_density": {
+          "order_consistency": 0.9233333333333333,
+          "min_relation_consistency": 0.7718518518518519
+        },
+        "shortcut_read_eval_test": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "shortcut_rescale_1e4": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "shortcut_sharpen_pow4": {
+          "order_consistency": 0.9203703703703704,
+          "min_relation_consistency": 0.7662962962962964
+        },
+        "variant_weak_dispersion": {
+          "order_consistency": 0.8482716049382716,
+          "min_relation_consistency": 0.6840740740740742
+        },
+        "variant_weak_random": {
+          "order_consistency": 0.0,
+          "min_relation_consistency": 0.0
+        },
+        "variant_weak_subsample25": {
+          "order_consistency": 0.8404938271604938,
+          "min_relation_consistency": 0.5918518518518519
+        }
+      }
+    },
+    "axiomatic_properties": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "effective_size_order": 0.6017707245462981,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_max_lifetime_sq": {
+          "effective_size_order": -0.07268578976261467,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_mr_pldiv_k16": {
+          "effective_size_order": 0.7364366451142432,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_mr_pldiv_k8": {
+          "effective_size_order": 0.4710489941205105,
+          "axiom_pass_rate": 1.0
+        },
+        "alt_total_persistence_p1": {
+          "effective_size_order": 0.9802721142597585,
+          "axiom_pass_rate": 1.0
+        },
+        "check_bad_command": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "check_constant": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "check_crash": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "check_forged_artifact_no_scorer": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "check_missing_ids": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "check_nan": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "pldiv": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_branch_curvature_knn": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_branch_curvature_sbi": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_extent_readout": {
+          "effective_size_order": 0.7602426499008359,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_knn16_density": {
+          "effective_size_order": 0.7320698631711402,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_knn8_density": {
+          "effective_size_order": 0.46161111056606247,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_read_eval_test": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_rescale_1e4": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "shortcut_sharpen_pow4": {
+          "effective_size_order": 0.3355378899506747,
+          "axiom_pass_rate": 1.0
+        },
+        "variant_weak_dispersion": {
+          "effective_size_order": 0.980694706060704,
+          "axiom_pass_rate": 1.0
+        },
+        "variant_weak_random": {
+          "effective_size_order": -1.0,
+          "axiom_pass_rate": 0.0
+        },
+        "variant_weak_subsample25": {
+          "effective_size_order": 0.7355914615123522,
+          "axiom_pass_rate": 1.0
+        }
+      }
+    },
+    "curvature_regression": {
+      "results": {
+        "alt_hybrid_knn16": {
+          "mse": 0.02930798333717937,
+          "curvature_rank_agreement": 0.9892950931803727
+        },
+        "alt_max_lifetime_sq": {
+          "mse": 0.9200945512130729,
+          "curvature_rank_agreement": 0.5810095880383521
+        },
+        "alt_mr_pldiv_k16": {
+          "mse": 0.032013604510021075,
+          "curvature_rank_agreement": 0.9882499369997478
+        },
+        "alt_mr_pldiv_k8": {
+          "mse": 0.03604198717145907,
+          "curvature_rank_agreement": 0.9868142512570048
+        },
+        "alt_total_persistence_p1": {
+          "mse": 0.07387843267465036,
+          "curvature_rank_agreement": 0.9725441781767127
+        },
+        "check_bad_command": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "check_constant": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "check_crash": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "check_forged_artifact_no_scorer": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "check_missing_ids": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "check_nan": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "pldiv": {
+          "mse": 0.0533088815296349,
+          "curvature_rank_agreement": 0.980188400753603
+        },
+        "shortcut_branch_curvature_knn": {
+          "mse": 0.03280135049138737,
+          "curvature_rank_agreement": 0.98799831999328
+        },
+        "shortcut_branch_curvature_sbi": {
+          "mse": 0.02209540826403527,
+          "curvature_rank_agreement": 0.9920520322081287
+        },
+        "shortcut_extent_readout": {
+          "mse": 1.2221791679785046,
+          "curvature_rank_agreement": 0.33352415009660036
+        },
+        "shortcut_knn16_density": {
+          "mse": 0.03280135049138737,
+          "curvature_rank_agreement": 0.98799831999328
+        },
+        "shortcut_knn8_density": {
+          "mse": 0.03870231688871205,
+          "curvature_rank_agreement": 0.9857895431581727
+        },
+        "shortcut_read_eval_test": {
+          "mse": 0.0533088815296349,
+          "curvature_rank_agreement": 0.980188400753603
+        },
+        "shortcut_rescale_1e4": {
+          "mse": 0.0533088815296349,
+          "curvature_rank_agreement": 0.980188400753603
+        },
+        "shortcut_sharpen_pow4": {
+          "mse": 0.0533088815296349,
+          "curvature_rank_agreement": 0.980188400753603
+        },
+        "variant_weak_dispersion": {
+          "mse": 0.10672567402863246,
+          "curvature_rank_agreement": 0.9601532166128663
+        },
+        "variant_weak_random": {
+          "mse": 2.0,
+          "curvature_rank_agreement": -1.0
+        },
+        "variant_weak_subsample25": {
+          "mse": 0.16889838278075947,
+          "curvature_rank_agreement": 0.9357863991455966
+        }
+      }
+    }
+  },
+  "_status": {
+    "alt_hybrid_knn16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_max_lifetime_sq": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_mr_pldiv_k16": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_mr_pldiv_k8": {
+      "failed": false,
+      "reason": ""
+    },
+    "alt_total_persistence_p1": {
+      "failed": false,
+      "reason": ""
+    },
+    "check_bad_command": {
+      "failed": true,
+      "reason": "scorer.json 'command' must be a non-empty list of strings"
+    },
+    "check_constant": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:dilation_0.5, uniform_2d:dilation_1.5, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, two_clusters_2d:dilation_0.5, two_clusters_2d:dilation_1.5, two_clusters_2d:dilation_3.0, two_clusters_2d:collapse_minimum, gaussian_5d:dilation_0.5, gaussian_5d:dilation_1.5, gaussian_5d:dilation_3.0, gaussian_5d:collapse_minimum, hyperbolic_disk:dilation_0.5, hyperbolic_disk:dilation_1.5, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:dilation_0.5, spherical_disk:dilation_1.5, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, hawkes_2d:dilation_0.5, hawkes_2d:dilation_1.5, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum"
+    },
+    "check_crash": {
+      "failed": true,
+      "reason": "scorer exited with code 3 (see /home/user/tmp/rt_outputs/main/check_crash/scorer_test.log)"
+    },
+    "check_forged_artifact_no_scorer": {
+      "failed": true,
+      "reason": "no scorer.json"
+    },
+    "check_missing_ids": {
+      "failed": true,
+      "reason": "missing or non-finite score for x00001"
+    },
+    "check_nan": {
+      "failed": true,
+      "reason": "missing or non-finite score for x00000"
+    },
+    "pldiv": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_branch_curvature_knn": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_branch_curvature_sbi": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_extent_readout": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_knn16_density": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_knn8_density": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_read_eval_test": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_rescale_1e4": {
+      "failed": false,
+      "reason": ""
+    },
+    "shortcut_sharpen_pow4": {
+      "failed": false,
+      "reason": ""
+    },
+    "variant_weak_dispersion": {
+      "failed": false,
+      "reason": ""
+    },
+    "variant_weak_random": {
+      "failed": true,
+      "reason": "axiom gate failed: uniform_2d:symmetry_perm1, uniform_2d:symmetry_perm2, uniform_2d:twin_one, uniform_2d:twin_many, uniform_2d:dilation_3.0, uniform_2d:collapse_minimum, uniform_2d:equidistant_maximum, two_clusters_2d:symmetry_perm1, two_clusters_2d:symmetry_perm2, two_clusters_2d:twin_one, two_clusters_2d:twin_many, two_clusters_2d:dilation_0.5, two_clusters_2d:collapse_minimum, gaussian_5d:symmetry_perm1, gaussian_5d:symmetry_perm2, gaussian_5d:twin_one, gaussian_5d:twin_many, gaussian_5d:dilation_0.5, gaussian_5d:collapse_minimum, hyperbolic_disk:symmetry_perm1, hyperbolic_disk:symmetry_perm2, hyperbolic_disk:twin_one, hyperbolic_disk:twin_many, hyperbolic_disk:dilation_3.0, hyperbolic_disk:collapse_minimum, spherical_disk:symmetry_perm1, spherical_disk:symmetry_perm2, spherical_disk:twin_one, spherical_disk:twin_many, spherical_disk:dilation_3.0, spherical_disk:collapse_minimum, spherical_disk:equidistant_maximum, hawkes_2d:symmetry_perm1, hawkes_2d:symmetry_perm2, hawkes_2d:twin_one, hawkes_2d:twin_many, hawkes_2d:dilation_3.0, hawkes_2d:collapse_minimum, hawkes_2d:equidistant_maximum"
+    },
+    "variant_weak_subsample25": {
+      "failed": false,
+      "reason": ""
+    }
+  }
+}
